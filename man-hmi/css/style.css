@@ -1,0 +1,47 @@
+/* Hướng dẫn dựng màn HMI: cùng màu với trang chính (nền xám vỏ tủ RAL 7035, chữ Barlow). */
+:root{color-scheme:light dark;
+  --bg:light-dark(#d7d9d3,#121518);--card:light-dark(#f8f9f6,#1b1f23);--ink:light-dark(#15181b,#e9ecee);
+  --mute:light-dark(#4a5259,#a9b2ba);--line:light-dark(#b6bab2,#343b42);--link:light-dark(#1c5fa8,#7cb4f0);
+  --red:#e03131;--go:#2f9e44}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,48px);margin:0}
+h2{font-size:clamp(24px,2.6vw,30px);margin:34px 0 10px}
+h3{font-size:21px;margin:26px 0 8px}
+a{color:var(--link)}
+code{font:600 .9em ui-monospace,Consolas,monospace;background:color-mix(in srgb,var(--ink) 9%,transparent);padding:1px 5px;border-radius:4px}
+main,.top,.foot{max-width:1180px;margin:0 auto}
+.band{padding:clamp(14px,2.2vw,26px) max(3vw,16px)}
+.small{color:var(--mute);font-size:14px}
+.top{padding-top:clamp(20px,3.5vw,40px)}
+.back{font-weight:600;text-decoration:none}
+.kicker{margin:14px 0 6px;font:600 14px Barlow,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.lead{margin:12px 0 0;color:var(--mute);max-width:78ch}
+.phases{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.phases a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px}
+.phases a b{color:var(--red);margin-right:2px}
+.band > h2:first-child{margin-top:0}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 max(3vw,16px) 20px;max-width:calc(1180px - 2*max(3vw,16px))}
+@media(min-width:1240px){.doc{margin-inline:auto}}
+.doc > h2:first-child{margin-top:4px}
+.doc p,.doc li{max-width:82ch}
+.doc ol,.doc ul{padding-left:24px}
+.doc li{margin:4px 0}
+.tbl{overflow-x:auto;margin:10px 0 14px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;font-size:15px;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:color-mix(in srgb,var(--ink) 8%,transparent);font-weight:600;white-space:nowrap}
+td:first-child{white-space:nowrap;font-weight:600}
+table.dl{background:var(--card)}
+table.dl td a{font-weight:600}
+figure{margin:12px 0 16px}
+figure img{display:block;width:100%;max-width:960px;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+figcaption{color:var(--mute);font-size:14px;margin-top:4px}
+li.chk{list-style:none;margin-left:-24px}
+li.chk label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+li.chk input{width:18px;height:18px;margin-top:3px;accent-color:var(--go);flex:none}
+li.chk.ok label{color:var(--mute);text-decoration:line-through}
+.foot{padding-bottom:40px}

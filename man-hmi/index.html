@@ -1,0 +1,2537 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn dựng màn HMI TG765-MT trong TouchWin · HTXLNT kho nông cơ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top band">
+  <a class="back" href="../">← Trang chính</a>
+  <p class="kicker">Hướng dẫn · màn TG765-MT · TouchWin</p>
+  <h1>Hướng dẫn dựng màn HMI TG765-MT trong TouchWin</h1>
+  <p class="lead">Dựng đủ 7 trang và 1 cửa sổ giống màn ảo ở <a href="../tu-plc/">trang tủ PLC</a>. Mỗi trang có bản vẽ đánh số và bảng tọa độ; mục Cài từng loại đối tượng chỉ nhập vào thẻ nào, ô nào.</p>
+  <nav class="phases"><a href="#cach-dung-tai-lieu"><b>1</b> Cách dùng tài liệu</a><a href="#chuan-bi-du-an"><b>2</b> Chuẩn bị dự án</a><a href="#cai-tung-loai-doi-tuong-lay-o-dau-nhap-vao-the-nao"><b>3</b> Cài từng loại đối tượng: lấy ở đâu, nhập vào thẻ nào</a><a href="#quy-uoc-chung-thanh-tieu-de-va-thanh-nut-day"><b>4</b> Quy ước chung, thanh tiêu đề và thanh nút đáy</a><a href="#trang-1-tong-quan-41-doi-tuong"><b>5</b> Trang 1 · Tổng quan (41 đối tượng)</a><a href="#trang-2-motor-55-doi-tuong"><b>6</b> Trang 2 · Motor (55 đối tượng)</a><a href="#trang-3-cai-dat-26-doi-tuong"><b>7</b> Trang 3 · Cài đặt (26 đối tượng)</a><a href="#trang-4-va-7-lich-bom-bun-43-doi-tuong-moi-trang"><b>8</b> Trang 4 và 7 · Lịch bơm bùn (43 đối tượng mỗi trang)</a><a href="#trang-5-bao-loi-6-doi-tuong-1-cua-so-27-bao-dong"><b>9</b> Trang 5 · Báo lỗi (6 đối tượng, 1 cửa sổ, 27 báo động)</a><a href="#trang-6-vao-ra-48-den"><b>10</b> Trang 6 · Vào / ra (48 đèn)</a><a href="#mat-khau-va-tat-man-sau-1-phut"><b>11</b> Mật khẩu và tắt màn sau 1 phút</a><a href="#chay-thu-nap-va-kiem-tra-tai-tu"><b>12</b> Chạy thử, nạp và kiểm tra tại tủ</a><a href="#bang-tong-hop-dia-chi-man-plc"><b>13</b> Bảng tổng hợp địa chỉ màn – PLC</a></nav>
+</header>
+<main>
+<section class="band">
+  <h2>Tải ảnh nền và bản vẽ</h2>
+  <p class="small">Ảnh nền 800 × 480 đặt bằng Insert map. Dùng BMP; JPG nhẹ hơn, dùng khi màn báo thiếu bộ nhớ. Cửa sổ 1: <a href="img/ban-ve/cua-so1.png" target="_blank">bản vẽ</a> · phần chung: <a href="img/ban-ve/chung.png" target="_blank">bản vẽ</a>.</p>
+  <div class="tbl"><table class="dl">
+    <thead><tr><th>Trang</th><th colspan="3">Ảnh nền</th><th>Đánh số</th></tr></thead>
+    <tbody><tr><td>Trang 1 · Tổng quan</td><td><a href="anh-nen/trang1-nen-800x480.bmp" download>BMP</a></td><td><a href="anh-nen/trang1-nen-800x480.jpg" download>JPG</a></td><td><a href="anh-nen/trang1-nen-800x480.png" target="_blank">PNG</a></td><td><a href="img/ban-ve/trang1.png" target="_blank">Bản vẽ</a></td></tr><tr><td>Trang 2 · Motor</td><td><a href="anh-nen/trang2-nen-800x480.bmp" download>BMP</a></td><td><a href="anh-nen/trang2-nen-800x480.jpg" download>JPG</a></td><td><a href="anh-nen/trang2-nen-800x480.png" target="_blank">PNG</a></td><td><a href="img/ban-ve/trang2.png" target="_blank">Bản vẽ</a></td></tr><tr><td>Trang 3 · Cài đặt</td><td><a href="anh-nen/trang3-nen-800x480.bmp" download>BMP</a></td><td><a href="anh-nen/trang3-nen-800x480.jpg" download>JPG</a></td><td><a href="anh-nen/trang3-nen-800x480.png" target="_blank">PNG</a></td><td><a href="img/ban-ve/trang3.png" target="_blank">Bản vẽ</a></td></tr><tr><td>Trang 4 · Lịch bùn 1–10</td><td><a href="anh-nen/trang4-nen-800x480.bmp" download>BMP</a></td><td><a href="anh-nen/trang4-nen-800x480.jpg" download>JPG</a></td><td><a href="anh-nen/trang4-nen-800x480.png" target="_blank">PNG</a></td><td><a href="img/ban-ve/trang4.png" target="_blank">Bản vẽ</a></td></tr><tr><td>Trang 5 · Báo lỗi</td><td><a href="anh-nen/trang5-nen-800x480.bmp" download>BMP</a></td><td><a href="anh-nen/trang5-nen-800x480.jpg" download>JPG</a></td><td><a href="anh-nen/trang5-nen-800x480.png" target="_blank">PNG</a></td><td><a href="img/ban-ve/trang5.png" target="_blank">Bản vẽ</a></td></tr><tr><td>Trang 6 · Vào / ra</td><td><a href="anh-nen/trang6-nen-800x480.bmp" download>BMP</a></td><td><a href="anh-nen/trang6-nen-800x480.jpg" download>JPG</a></td><td><a href="anh-nen/trang6-nen-800x480.png" target="_blank">PNG</a></td><td><a href="img/ban-ve/trang6.png" target="_blank">Bản vẽ</a></td></tr><tr><td>Trang 7 · Lịch bùn 11–20</td><td><a href="anh-nen/trang7-nen-800x480.bmp" download>BMP</a></td><td><a href="anh-nen/trang7-nen-800x480.jpg" download>JPG</a></td><td><a href="anh-nen/trang7-nen-800x480.png" target="_blank">PNG</a></td><td><a href="img/ban-ve/trang7.png" target="_blank">Bản vẽ</a></td></tr></tbody>
+  </table></div>
+</section>
+<article class="band doc">
+<h2 id="cach-dung-tai-lieu">Cách dùng tài liệu</h2>
+<p>Tài liệu này giúp bạn dựng màn TG765-MT trong TouchWin, trông và chạy giống màn ảo ở <a href="../tu-plc/">trang tủ PLC</a>. Màn gồm 7 trang. Bạn dựng lần lượt từng trang theo thứ tự trong tài liệu.</p>
+<ul>
+<li><strong>Bản vẽ và bảng đi cùng nhau.</strong> Mỗi trang có một bản vẽ đánh số và một bảng. Số đỏ trên bản vẽ là số dòng trong bảng.</li>
+<li><strong>Tọa độ.</strong> Cột x, y, Rộng, Cao tính bằng điểm ảnh trên khung 800 × 480 của màn, góc trên bên trái là (0, 0). Gõ thẳng các số này vào thẻ <strong>Position</strong> của đối tượng. Lệch vài điểm ảnh cũng không sao.</li>
+<li><strong>Cột Đối tượng</strong> ghi tên loại đối tượng trong TouchWin: Text, Lamp, Lamp button, Screen jump, Digital display, Digital input. <strong>Cột Địa chỉ</strong> ghi ô nhớ PLC cần nối, luôn ở trạm 1.</li>
+<li><strong>Ô sửa được</strong> (ô nhập, nút) có ghi giới hạn, kiểu bấm và mức mật khẩu.</li>
+<li><strong>Làm theo đợt.</strong> Nên dựng trang 1, chạy thử off-line, rồi mới sang trang tiếp. Với người mới, mỗi trang mất khoảng 1–3 giờ (ước đoán).</li>
+</ul>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Trang</th>
+<th>Tên</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Tổng quan</td>
+<td>Sơ đồ bể, 11 motor, 3 phao, phiên đang chạy</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Motor</td>
+<td>Bảng 11 motor: chế độ, trạng thái, giờ chạy, số lần</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Cài đặt</td>
+<td>Luân phiên, khuấy, cảnh báo, đồng hồ PLC</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Lịch bùn 1–10</td>
+<td>Lần 1–10: giờ, phút, số phút, bật/tắt</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Báo lỗi</td>
+<td>Danh sách báo lỗi, nút Reset 2 bước</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Vào / ra</td>
+<td>28 đèn ngõ vào X, 20 đèn ngõ ra Y</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Lịch bùn 11–20</td>
+<td>Lần 11–20, mở từ trang 4</td>
+</tr>
+</tbody>
+</table></div>
+<p>Trước khi làm, bạn đọc thêm 2 trang trên web: <a href="../phan-mem/">Cài và dùng phần mềm</a> (cài TouchWin, driver, cách đặt đối tượng) và <a href="../nap-plc/">Nạp PLC và màn</a> (nạp, thử tại tủ).</p>
+<h2 id="chuan-bi-du-an">Chuẩn bị dự án</h2>
+<p>Tạo dự án đúng loại màn và đúng cổng PLC trước, vì mọi đối tượng sau này đều đọc PLC qua cổng này.</p>
+<ol>
+<li>Cài TouchWin cho màn dòng TG và driver USB của màn (xem trang Cài và dùng phần mềm, phần A–C).</li>
+<li>Mở TouchWin → <strong>File → New</strong>.</li>
+<li><strong>HMI type</strong>: chọn <strong>TG765-MT</strong>, đúng mã in trên nhãn sau màn.</li>
+<li><strong>PLC port</strong>: thiết bị <strong>Xinje XD series</strong>, tốc độ <strong>19200</strong>, <strong>8</strong> bit dữ liệu, kiểm tra <strong>Even</strong>, <strong>1</strong> bit dừng. Thông số này phải giống cổng COM1 của PLC.</li>
+<li><strong>Download port</strong>: chọn không dùng.</li>
+<li>Tên dự án <code>HTXLNT-man-TG765</code> → <strong>Finish</strong> → <strong>File → Save</strong> vào <code>C:\HTXLNT</code>.</li>
+<li>Thêm đủ 7 trang: chuột phải mục <strong>Screen</strong> ở cây dự án → <strong>Insert</strong>. Ô <em>Screen number</em> gõ đúng số trang theo bảng ở phần Cách dùng tài liệu, ô <em>Screen name</em> gõ tên trang.</li>
+<li>Mọi đối tượng có địa chỉ: thẻ Object chọn thiết bị Xinje XD, <strong>trạm 1</strong>.</li>
+</ol>
+<h2 id="cai-tung-loai-doi-tuong-lay-o-dau-nhap-vao-the-nao">Cài từng loại đối tượng: lấy ở đâu, nhập vào thẻ nào</h2>
+<p>Mọi đối tượng làm theo một vòng: lấy đối tượng trên thanh công cụ → bấm vào trang để đặt → <strong>bấm đúp</strong> (hoặc chuột phải → attribute) mở hộp thuộc tính → bấm từng <strong>thẻ</strong> ở đầu hộp, điền các ô có số đỏ trong hình → <strong>OK</strong>. Bảng ở mỗi trang (Trang 1 đến 7) cho biết dùng loại nào, địa chỉ nào; phần này cho biết nhập các con số đó vào ô nào.</p>
+<p>Tên thẻ và tên ô lấy theo sổ tay TouchWin edit tool của Xinje. Bản bạn cài có thể viết hoa khác hoặc xếp ô khác chỗ, nhưng tên giữ nguyên. Hình là vẽ lại để chỉ chỗ, không phải ảnh chụp.</p>
+<p><strong>Thẻ Position có ở mọi loại:</strong> X position, Y position, Width (W), Height (H), Lock. Gõ đúng số ở cột "x, y · R×C" của bảng mỗi trang, rồi tick Lock để khỏi kéo lệch.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Thanh công cụ</th>
+<th>Đối tượng dùng trong màn này</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thanh vẽ (Drawing tool bar)</td>
+<td>Insert map (ảnh nền)</td>
+</tr>
+<tr>
+<td>Thanh đối tượng (Component tool bar)</td>
+<td>Text, Lamp, Lamp button, Screen jump, Digital display, Digital input, Window button</td>
+</tr>
+<tr>
+<td>Thanh hiển thị (Display tool bar)</td>
+<td>Alarm list, Display history event, Event button</td>
+</tr>
+</tbody>
+</table></div>
+<p>Không thấy thanh nào thì mở menu <strong>View</strong> và tick tên thanh đó. Các đối tượng cũng có trong menu <strong>Part</strong>.</p>
+<h3 id="1-anh-nen-insert-map-va-mau-nen-trang">1 · Ảnh nền (Insert map) và màu nền trang</h3>
+<p>Làm đầu tiên ở mỗi trang, trước mọi đối tượng khác, để ảnh nằm dưới cùng.</p>
+<figure><a href="img/hop-thoai/1-anh-nen.png" target="_blank"><img src="img/hop-thoai/1-anh-nen.png" alt="Screen attribute và Insert map" loading="lazy"></a><figcaption>Screen attribute và Insert map</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Số</th>
+<th>Ở đâu</th>
+<th>Ô</th>
+<th>Nhập</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Screen attribute</td>
+<td>Screen background</td>
+<td>màu #EEF1F4</td>
+</tr>
+<tr>
+<td>2–5</td>
+<td>Insert map, thẻ Position</td>
+<td>X, Y, Width, Height</td>
+<td>0, 0, 800, 480</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Insert map, thẻ Position</td>
+<td>Lock</td>
+<td>tick</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li>Screen attribute: chọn trang ở cây dự án → bấm biểu tượng <strong>Screen attribute</strong> trên thanh công cụ. Màu này chỉ để lót dưới ảnh.</li>
+<li>Thanh vẽ → <strong>Insert map</strong> → bấm vào trang → hộp chọn file mở ra → chọn <code>trangN-nen-800x480.bmp</code> của đúng trang.</li>
+<li>Bấm đúp ảnh → thẻ <strong>Position</strong> → gõ 0, 0, 800, 480 → tick Lock → OK.</li>
+</ol>
+<p>Sổ tay ghi Insert map nhận BMP và JPG, nên dùng file BMP; JPG nhẹ hơn, dùng khi màn báo thiếu bộ nhớ. Lỡ đặt ảnh sau các đối tượng khác thì ảnh che mất chúng: xóa ảnh, đặt các đối tượng lại sau ảnh.</p>
+<h3 id="2-text-chu-co-dinh">2 · Text (chữ cố định)</h3>
+<figure><a href="img/hop-thoai/2-text.png" target="_blank"><img src="img/hop-thoai/2-text.png" alt="Thuộc tính Text" loading="lazy"></a><figcaption>Thuộc tính Text</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Số</th>
+<th>Thẻ</th>
+<th>Ô</th>
+<th>Nhập (ví dụ dấu ":" ô C3)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Display</td>
+<td>Content</td>
+<td>:</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Display</td>
+<td>Align hor</td>
+<td>center</td>
+</tr>
+<tr>
+<td>3–5</td>
+<td>Font</td>
+<td>Font, Size, Bold</td>
+<td>Arial, 17, tick</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Color</td>
+<td>màu chữ</td>
+<td>trắng</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dùng cho dấu ":" trên thanh tiêu đề, chữ "h" sau giờ chạy ở trang 2, chữ "Lịch sử" ở trang 5.</p>
+<h3 id="3-lamp-den">3 · Lamp (đèn)</h3>
+<p>Bảng các trang ghi "Lamp (tròn)", "Lamp (bầu dục)", "Lamp (có chữ)": cả 3 là đối tượng <strong>Lamp</strong>, chỉ khác hình và có bật Use text hay không.</p>
+<figure><a href="img/hop-thoai/3-lamp.png" target="_blank"><img src="img/hop-thoai/3-lamp.png" alt="Thuộc tính Lamp" loading="lazy"></a><figcaption>Thuộc tính Lamp</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Số</th>
+<th>Thẻ</th>
+<th>Ô</th>
+<th>Nhập (ví dụ đèn P1, X15)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Object</td>
+<td>Station</td>
+<td>1 (Xinje XD)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Object</td>
+<td>Object</td>
+<td>chọn X, gõ 15</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Lamp</td>
+<td>trạng thái</td>
+<td>chọn ON trước</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Lamp</td>
+<td>Change aspect</td>
+<td>hình theo cột Đối tượng: tròn, bầu dục hoặc chữ nhật</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Lamp hoặc Color</td>
+<td>màu</td>
+<td>màu khi bật, theo cột Cài đặt</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Lamp</td>
+<td>Use text → Content</td>
+<td>chữ khi bật, ví dụ P1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sau đó chọn <strong>OFF</strong> và đặt màu, chữ khi tắt. Đèn lỗi M1–M11: thẻ <strong>Twinkle</strong> chọn nhấp nháy khi ON. Màu có thể nằm ở Change aspect hoặc ở thẻ Color, tùy bản TouchWin.</p>
+<h3 id="4-lamp-button-nut-bam">4 · Lamp button (nút bấm)</h3>
+<figure><a href="img/hop-thoai/4-lamp-button.png" target="_blank"><img src="img/hop-thoai/4-lamp-button.png" alt="Thuộc tính Lamp button" loading="lazy"></a><figcaption>Thuộc tính Lamp button</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Số</th>
+<th>Thẻ</th>
+<th>Ô</th>
+<th>Nhập (ví dụ nút Lấy giờ, M103)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Object</td>
+<td>Operate object</td>
+<td>M 103 (bit màn ghi vào PLC)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Object</td>
+<td>Watch object</td>
+<td>M 103 (bit màn đọc để đổi màu)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>General</td>
+<td>Button operate</td>
+<td>ON instant</td>
+</tr>
+<tr>
+<td>4–5</td>
+<td>General</td>
+<td>Password, Level</td>
+<td>tick, 2</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Aspect</td>
+<td>chữ, màu cho ON và OFF</td>
+<td>như cột Cài đặt</td>
+</tr>
+</tbody>
+</table></div>
+<p>Kiểu nút lấy ở cột Cài đặt: <strong>ON instant</strong> (nhấn bật, buông tắt) cho M100 Reset, M102 Ghi giờ, M103 Lấy giờ; <strong>reverse</strong> (bấm bật, bấm lại tắt) cho HM20–HM39 bật/tắt từng lần bơm bùn. Nút không ghi mật khẩu thì bỏ tick Password.</p>
+<h3 id="5-screen-jump-nut-chuyen-trang">5 · Screen jump (nút chuyển trang)</h3>
+<figure><a href="img/hop-thoai/5-screen-jump.png" target="_blank"><img src="img/hop-thoai/5-screen-jump.png" alt="Thuộc tính Screen jump" loading="lazy"></a><figcaption>Thuộc tính Screen jump</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Số</th>
+<th>Thẻ</th>
+<th>Ô</th>
+<th>Nhập (ví dụ nút Motor)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Operate</td>
+<td>Screen ID</td>
+<td>số trang muốn tới, ví dụ 2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Operate</td>
+<td>Mode</td>
+<td>log on (chuyển ngay, không hỏi mật khẩu)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Button</td>
+<td>Use text → Content</td>
+<td>Motor</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Button</td>
+<td>Password</td>
+<td>bỏ tick</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dùng cho 6 nút đáy màn (Screen ID 1 đến 6) và nút mở trang 7 ở trang 4.</p>
+<h3 id="6-digital-display-o-hien-so">6 · Digital display (ô hiện số)</h3>
+<figure><a href="img/hop-thoai/6-digital-display.png" target="_blank"><img src="img/hop-thoai/6-digital-display.png" alt="Thuộc tính Digital display" loading="lazy"></a><figcaption>Thuộc tính Digital display</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Số</th>
+<th>Thẻ</th>
+<th>Ô</th>
+<th>Nhập (ví dụ giờ D20)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Object</td>
+<td>Object</td>
+<td>chọn D, gõ 20</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Object</td>
+<td>Data</td>
+<td>Word (16 bit)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Display</td>
+<td>Type</td>
+<td>Decimal</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Display</td>
+<td>Length</td>
+<td>2 cho giờ, phút; 5 cho giờ chạy, số lần chạy</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Display</td>
+<td>0 lead</td>
+<td>tick cho giờ, phút; bỏ tick cho số khác</td>
+</tr>
+</tbody>
+</table></div>
+<p>Thẻ Font: Arial đậm, cỡ theo phần Quy ước chung. Thẻ Color: màu chữ theo cột Cài đặt.</p>
+<h3 id="7-digital-input-o-nhap-so">7 · Digital input (ô nhập số)</h3>
+<figure><a href="img/hop-thoai/7-digital-input.png" target="_blank"><img src="img/hop-thoai/7-digital-input.png" alt="Thuộc tính Digital input" loading="lazy"></a><figcaption>Thuộc tính Digital input</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Số</th>
+<th>Thẻ</th>
+<th>Ô</th>
+<th>Nhập (ví dụ HD0, luân phiên bơm điều hòa)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Object</td>
+<td>Operate object</td>
+<td>HD 0 (ô màn ghi vào)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Object</td>
+<td>Watch object</td>
+<td>HD 0 (ô màn đọc để hiện)</td>
+</tr>
+<tr>
+<td>3–4</td>
+<td>Input</td>
+<td>Password, Level</td>
+<td>tick, 2</td>
+</tr>
+<tr>
+<td>5–6</td>
+<td>Input</td>
+<td>Setting of the range: Min, Max</td>
+<td>1, 600</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Input</td>
+<td>Popup keyboard</td>
+<td>tick</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mỗi ô nhập có giới hạn riêng ghi ở cột Cài đặt (ví dụ HD1 là 10–1440); chữ <strong>MK 2</strong> trong bảng nghĩa là tick Password, Level 2. Thẻ Display: Decimal, Length bằng số chữ số lớn nhất của giới hạn. Trên màn thật, chạm ô sẽ hiện bàn phím; số ngoài giới hạn bị từ chối.</p>
+<h3 id="8-cua-so-va-window-button">8 · Cửa sổ và Window button</h3>
+<p>Tạo cửa sổ trước: cây dự án, chuột phải <strong>Window</strong> → <strong>Insert</strong> → số 1, tên "Xác nhận Reset". Kéo khung cửa sổ thành 420 × 170 trong vùng vẽ (sổ tay không nói rõ ô nhập cỡ cửa sổ; nếu thuộc tính cửa sổ có ô Width, Height thì gõ ở đó). Đặt W2–W4 vào trong cửa sổ.</p>
+<figure><a href="img/hop-thoai/8-window-button.png" target="_blank"><img src="img/hop-thoai/8-window-button.png" alt="Thuộc tính Window button" loading="lazy"></a><figcaption>Thuộc tính Window button</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Số</th>
+<th>Nút</th>
+<th>Thẻ</th>
+<th>Ô</th>
+<th>Nhập</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Reset lỗi (trang 5, số 1)</td>
+<td>Operate</td>
+<td>Window ID</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Reset lỗi</td>
+<td>Operate</td>
+<td>Function</td>
+<td>open</td>
+</tr>
+<tr>
+<td>3–4</td>
+<td>Reset lỗi</td>
+<td>Operate</td>
+<td>X position, Y position</td>
+<td>190, 150 (chỗ cửa sổ hiện ra)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Hủy (W4)</td>
+<td>Operate</td>
+<td>Window ID</td>
+<td>1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Hủy (W4)</td>
+<td>Operate</td>
+<td>Function</td>
+<td>close</td>
+</tr>
+</tbody>
+</table></div>
+<p>Chữ trên nút gõ ở thẻ Button. Cả 2 nút không đặt mật khẩu.</p>
+<h3 id="9-alarm-list-loi-dang-co-trang-5">9 · Alarm list (lỗi đang có, trang 5)</h3>
+<p>TouchWin không có bảng báo động chung ở cây dự án: từng câu báo gõ ngay trong đối tượng hiển thị. Alarm list hiện lỗi đang bật; bit tắt thì câu tự mất.</p>
+<figure><a href="img/hop-thoai/9-alarm-list.png" target="_blank"><img src="img/hop-thoai/9-alarm-list.png" alt="Thuộc tính Alarm list" loading="lazy"></a><figcaption>Thuộc tính Alarm list</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Số</th>
+<th>Thẻ</th>
+<th>Ô</th>
+<th>Nhập</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Common</td>
+<td>Title</td>
+<td>bỏ tick (ảnh nền đã có chữ "Lỗi đang có")</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Common</td>
+<td>Alarm width</td>
+<td>776</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Common</td>
+<td>Row count</td>
+<td>5</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Common</td>
+<td>Cell height</td>
+<td>26</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Alarm</td>
+<td>bảng No. / Control / Content</td>
+<td>27 dòng: bit ở Control, câu báo ở Content, lấy ở bảng 27 báo động của mục Trang 5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Thêm dòng: chuột phải cột No. Sửa ô: bấm đúp. Thẻ Font: Arial 15, chữ đỏ đậm.</p>
+<h3 id="10-display-history-event-va-event-button-lich-su-trang-5">10 · Display history event và Event button (lịch sử, trang 5)</h3>
+<figure><a href="img/hop-thoai/10-lich-su.png" target="_blank"><img src="img/hop-thoai/10-lich-su.png" alt="Thuộc tính Display history event" loading="lazy"></a><figcaption>Thuộc tính Display history event</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Số</th>
+<th>Thẻ</th>
+<th>Ô</th>
+<th>Nhập</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Event</td>
+<td>Add: Object, Descript, Spring</td>
+<td>27 dòng giống Alarm list; Spring chọn Rising (ghi khi bit chuyển từ tắt sang bật)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Aspect</td>
+<td>Rows per page</td>
+<td>5</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Aspect</td>
+<td>Row height</td>
+<td>24</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Aspect</td>
+<td>Event capacity</td>
+<td>50</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Save</td>
+<td>Auto locate</td>
+<td>tick</td>
+</tr>
+</tbody>
+</table></div>
+<p>Lịch sử lưu vào ô nhớ PFW của màn, nên mất điện không mất. Mỗi sự kiện chiếm 13 ô, 50 sự kiện cần khoảng 667 ô; TouchWin báo thiếu ô PFW thì giảm Event capacity xuống 30.</p>
+<p>Hai nút lật trang lịch sử là <strong>Event button</strong> ở thanh hiển thị:</p>
+<figure><a href="img/hop-thoai/11-event-button.png" target="_blank"><img src="img/hop-thoai/11-event-button.png" alt="Thuộc tính Event button" loading="lazy"></a><figcaption>Thuộc tính Event button</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Số</th>
+<th>Thẻ</th>
+<th>Ô</th>
+<th>Nhập</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Event</td>
+<td>Trend type</td>
+<td>trend/event</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Event</td>
+<td>Function</td>
+<td>Prev page cho nút "Trang trước", Next page cho nút "Trang sau"</td>
+</tr>
+</tbody>
+</table></div>
+<p>Không làm nút Reset content: nút đó xóa sạch lịch sử.</p>
+<p><strong>Mật khẩu và tắt màn</strong> cài một lần cho cả dự án ở <strong>File → Setting, thẻ Para</strong>, xem mục Mật khẩu và tắt màn.</p>
+<h2 id="quy-uoc-chung-thanh-tieu-de-va-thanh-nut-day">Quy ước chung, thanh tiêu đề và thanh nút đáy</h2>
+<p>Mỗi trang dùng một ảnh nền 800 × 480 có sẵn bể, đường ống, chữ cố định; bạn chỉ đặt lên trên các đối tượng đọc hoặc ghi PLC. Thanh tiêu đề và thanh 6 nút ở đáy giống nhau trên cả 7 trang.</p>
+<p><strong>Ảnh nền</strong></p>
+<ol>
+<li>Ảnh nền gửi kèm tài liệu, mỗi trang một file <code>trangN-nen-800x480</code> (BMP, JPG, PNG). Dùng BMP; JPG nhẹ hơn, dùng khi màn báo thiếu bộ nhớ.</li>
+<li>Đặt bằng <strong>Insert map</strong> ở X 0, Y 0, cỡ 800 × 480, tick Lock, làm đầu tiên ở mỗi trang (xem mục Cài từng loại đối tượng, phần 1).</li>
+<li>Không dùng ảnh nền thì vẽ lại bể, chữ bằng Text, Rectangle, Line theo ảnh mẫu.</li>
+</ol>
+<p><strong>Màu và chữ</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Dùng cho</th>
+<th>Màu</th>
+<th>Mã màu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thanh tiêu đề, nút đang chọn</td>
+<td>Xanh than</td>
+<td>#1F3A52</td>
+</tr>
+<tr>
+<td>Nền trang</td>
+<td>Xám rất nhạt</td>
+<td>#EEF1F4</td>
+</tr>
+<tr>
+<td>Đang chạy, sẵn sàng, bật</td>
+<td>Xanh lá</td>
+<td>#2F9E44</td>
+</tr>
+<tr>
+<td>Lỗi, nút Reset</td>
+<td>Đỏ</td>
+<td>#E03131</td>
+</tr>
+<tr>
+<td>Tắt, dừng</td>
+<td>Xám</td>
+<td>#C9CED4</td>
+</tr>
+<tr>
+<td>Ngõ vào/ra đang bật (trang 6)</td>
+<td>Cam</td>
+<td>#F59F00</td>
+</tr>
+</tbody>
+</table></div>
+<p>Chữ dùng Arial đậm: cỡ 22 cho tiêu đề, 17 cho chữ thường, 14 cho chữ nhỏ. Thử dấu tiếng Việt trên màn thật trước khi dựng hết.</p>
+<p><strong>Cách đặt và nối một đối tượng</strong></p>
+<ol>
+<li>Đặt ảnh nền trước (mục Cài từng loại đối tượng, phần 1).</li>
+<li>Lấy đối tượng ghi ở cột Đối tượng, bấm vào trang để đặt.</li>
+<li>Bấm đúp, điền từng thẻ theo phần cùng tên ở mục Cài từng loại đối tượng; địa chỉ lấy ở cột Địa chỉ, chữ và màu ở cột Cài đặt.</li>
+<li>Thẻ Position: gõ x, y, R, C theo cột x, y · R×C, tick Lock.</li>
+<li>Ô ghi "không màu" mà bản TouchWin không cho, thì chọn màu giống màu nền chỗ đó.</li>
+<li>Ô chữ nhỏ hơn 16 điểm ảnh thì có thể làm cao 16 cho dễ đọc, giữ nguyên x, y.</li>
+</ol>
+<p><strong>Thanh tiêu đề và thanh nút đáy (C1–C10)</strong></p>
+<p>Làm một lần ở trang 1, chọn tất cả rồi đặt kiểu <strong>Public unit</strong> để hiện trên cả 7 trang. Đèn C1 xanh khi pha tốt, không nhấn dừng khẩn và đã Reset (bit M0 của PLC). Lỗi motor hiện ở trang 1, 2, 5.</p>
+<figure><a href="img/ban-ve/chung.png" target="_blank"><img src="img/ban-ve/chung.png" alt="Bản vẽ phần chung C1–C10" loading="lazy"></a><figcaption>Bản vẽ phần chung C1–C10</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Số</th>
+<th>Đối tượng</th>
+<th>Địa chỉ</th>
+<th>x, y · R×C</th>
+<th>Cài đặt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td>Lamp (có chữ)</td>
+<td>M0</td>
+<td>611, 6 · 100×35</td>
+<td>Bật: "Sẵn sàng", nền xanh lá. Tắt: "Không sẵn sàng", nền đỏ</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>Digital display</td>
+<td>D20</td>
+<td>724, 11 · 25×24</td>
+<td>Giờ, 2 chữ số, có số 0 đầu (0 lead), chữ trắng</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>Text</td>
+<td>—</td>
+<td>749, 11 · 12×24</td>
+<td>Chữ ":" màu trắng</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>Digital display</td>
+<td>D21</td>
+<td>761, 11 · 25×24</td>
+<td>Phút, 2 chữ số, có số 0 đầu, chữ trắng</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>Screen jump</td>
+<td>Trang 1</td>
+<td>4, 431 · 129×45</td>
+<td>"Tổng quan", Screen ID 1</td>
+</tr>
+<tr>
+<td>C6</td>
+<td>Screen jump</td>
+<td>Trang 2</td>
+<td>136, 431 · 129×45</td>
+<td>"Motor", Screen ID 2</td>
+</tr>
+<tr>
+<td>C7</td>
+<td>Screen jump</td>
+<td>Trang 3</td>
+<td>269, 431 · 129×45</td>
+<td>"Cài đặt", Screen ID 3</td>
+</tr>
+<tr>
+<td>C8</td>
+<td>Screen jump</td>
+<td>Trang 4</td>
+<td>401, 431 · 129×45</td>
+<td>"Lịch bùn", Screen ID 4</td>
+</tr>
+<tr>
+<td>C9</td>
+<td>Screen jump</td>
+<td>Trang 5</td>
+<td>535, 431 · 129×45</td>
+<td>"Báo lỗi", Screen ID 5</td>
+</tr>
+<tr>
+<td>C10</td>
+<td>Screen jump</td>
+<td>Trang 6</td>
+<td>668, 431 · 129×45</td>
+<td>"Vào / ra", Screen ID 6</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="trang-1-tong-quan-41-doi-tuong">Trang 1 · Tổng quan (41 đối tượng)</h2>
+<p>Trang 1 có 11 motor, 3 phao và 2 chữ phiên chạy; mỗi motor là 3 đối tượng đặt sát nhau. Ảnh nền đã có bể, ống, tên bể.</p>
+<ul>
+<li><strong>a · đèn chạy</strong>: Lamp tròn, đọc ngõ vào contactor (X15…). Tắt xám, bật xanh lá, chữ tên motor.</li>
+<li><strong>b · đèn lỗi</strong>: Lamp tròn cùng vị trí, đặt chồng lên a. Tắt không màu, bật đỏ, chữ "!", nhấp nháy (Twinkle).</li>
+<li><strong>c · chữ chế độ</strong>: Lamp có chữ, đọc công tắc (X4…). Tắt "Tay/0", bật "TĐ".</li>
+<li>Cột Cài đặt ghi "chữ khi tắt / chữ khi bật". Ô cao 10–11 điểm ảnh có thể làm cao 16 cho dễ đọc.</li>
+</ul>
+<figure><a href="img/ban-ve/trang1.png" target="_blank"><img src="img/ban-ve/trang1.png" alt="Bản vẽ trang 1 · Tổng quan, số đối tượng 1–41" loading="lazy"></a><figcaption>Bản vẽ trang 1 · Tổng quan, số đối tượng 1–41</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Số</th>
+<th>Đối tượng</th>
+<th>Địa chỉ</th>
+<th>x, y · R×C</th>
+<th>Cài đặt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1a</td>
+<td>Lamp (tròn)</td>
+<td>X15</td>
+<td>95, 148 · 26×26</td>
+<td>Chạy · chữ "P1"</td>
+</tr>
+<tr>
+<td>1b</td>
+<td>Lamp (tròn)</td>
+<td>M1</td>
+<td>95, 148 · 26×26</td>
+<td>Lỗi · chồng lên 1a</td>
+</tr>
+<tr>
+<td>1c</td>
+<td>Lamp (có chữ)</td>
+<td>X4</td>
+<td>95, 134 · 24×11</td>
+<td>Chế độ</td>
+</tr>
+<tr>
+<td>2a</td>
+<td>Lamp (tròn)</td>
+<td>X16</td>
+<td>218, 128 · 26×26</td>
+<td>Chạy · chữ "2A"</td>
+</tr>
+<tr>
+<td>2b</td>
+<td>Lamp (tròn)</td>
+<td>M2</td>
+<td>218, 128 · 26×26</td>
+<td>Lỗi · chồng lên 2a</td>
+</tr>
+<tr>
+<td>2c</td>
+<td>Lamp (có chữ)</td>
+<td>X5</td>
+<td>219, 114 · 24×11</td>
+<td>Chế độ</td>
+</tr>
+<tr>
+<td>3a</td>
+<td>Lamp (tròn)</td>
+<td>X17</td>
+<td>218, 160 · 26×26</td>
+<td>Chạy · chữ "2B"</td>
+</tr>
+<tr>
+<td>3b</td>
+<td>Lamp (tròn)</td>
+<td>M3</td>
+<td>218, 160 · 26×26</td>
+<td>Lỗi · chồng lên 3a</td>
+</tr>
+<tr>
+<td>3c</td>
+<td>Lamp (có chữ)</td>
+<td>X6</td>
+<td>219, 189 · 24×11</td>
+<td>Chế độ</td>
+</tr>
+<tr>
+<td>4a</td>
+<td>Lamp (tròn)</td>
+<td>X20</td>
+<td>472, 168 · 26×26</td>
+<td>Chạy · chữ "P3"</td>
+</tr>
+<tr>
+<td>4b</td>
+<td>Lamp (tròn)</td>
+<td>M4</td>
+<td>472, 168 · 26×26</td>
+<td>Lỗi · chồng lên 4a</td>
+</tr>
+<tr>
+<td>4c</td>
+<td>Lamp (có chữ)</td>
+<td>X7</td>
+<td>472, 155 · 24×11</td>
+<td>Chế độ</td>
+</tr>
+<tr>
+<td>5a</td>
+<td>Lamp (tròn)</td>
+<td>X21</td>
+<td>354, 328 · 26×26</td>
+<td>Chạy · chữ "B1"</td>
+</tr>
+<tr>
+<td>5b</td>
+<td>Lamp (tròn)</td>
+<td>M5</td>
+<td>354, 328 · 26×26</td>
+<td>Lỗi · chồng lên 5a</td>
+</tr>
+<tr>
+<td>5c</td>
+<td>Lamp (có chữ)</td>
+<td>X10</td>
+<td>382, 335 · 24×11</td>
+<td>Chế độ</td>
+</tr>
+<tr>
+<td>6a</td>
+<td>Lamp (tròn)</td>
+<td>X22</td>
+<td>440, 328 · 26×26</td>
+<td>Chạy · chữ "B2"</td>
+</tr>
+<tr>
+<td>6b</td>
+<td>Lamp (tròn)</td>
+<td>M6</td>
+<td>440, 328 · 26×26</td>
+<td>Lỗi · chồng lên 6a</td>
+</tr>
+<tr>
+<td>6c</td>
+<td>Lamp (có chữ)</td>
+<td>X11</td>
+<td>470, 335 · 24×11</td>
+<td>Chế độ</td>
+</tr>
+<tr>
+<td>7a</td>
+<td>Lamp (tròn)</td>
+<td>X23</td>
+<td>299, 146 · 26×26</td>
+<td>Chạy · chữ "D1"</td>
+</tr>
+<tr>
+<td>7b</td>
+<td>Lamp (tròn)</td>
+<td>M7</td>
+<td>299, 146 · 26×26</td>
+<td>Lỗi · chồng lên 7a</td>
+</tr>
+<tr>
+<td>7c</td>
+<td>Lamp (có chữ)</td>
+<td>X12</td>
+<td>328, 155 · 24×11</td>
+<td>Chế độ</td>
+</tr>
+<tr>
+<td>8a</td>
+<td>Lamp (tròn)</td>
+<td>X24</td>
+<td>585, 148 · 26×26</td>
+<td>Chạy · chữ "D2"</td>
+</tr>
+<tr>
+<td>8b</td>
+<td>Lamp (tròn)</td>
+<td>M8</td>
+<td>585, 148 · 26×26</td>
+<td>Lỗi · chồng lên 8a</td>
+</tr>
+<tr>
+<td>8c</td>
+<td>Lamp (có chữ)</td>
+<td>X13</td>
+<td>558, 156 · 24×11</td>
+<td>Chế độ</td>
+</tr>
+<tr>
+<td>9a</td>
+<td>Lamp (tròn)</td>
+<td>X25</td>
+<td>632, 56 · 26×26</td>
+<td>Chạy · chữ "MX"</td>
+</tr>
+<tr>
+<td>9b</td>
+<td>Lamp (tròn)</td>
+<td>M9</td>
+<td>632, 56 · 26×26</td>
+<td>Lỗi · chồng lên 9a</td>
+</tr>
+<tr>
+<td>9c</td>
+<td>Lamp (có chữ)</td>
+<td>X14</td>
+<td>662, 64 · 24×11</td>
+<td>Chế độ</td>
+</tr>
+<tr>
+<td>10a</td>
+<td>Lamp (tròn)</td>
+<td>X30</td>
+<td>686, 125 · 26×26</td>
+<td>Chạy · chữ "4A"</td>
+</tr>
+<tr>
+<td>10b</td>
+<td>Lamp (tròn)</td>
+<td>M10</td>
+<td>686, 125 · 26×26</td>
+<td>Lỗi · chồng lên 10a</td>
+</tr>
+<tr>
+<td>10c</td>
+<td>Lamp (có chữ)</td>
+<td>X26</td>
+<td>688, 111 · 24×11</td>
+<td>Chế độ</td>
+</tr>
+<tr>
+<td>11a</td>
+<td>Lamp (tròn)</td>
+<td>X31</td>
+<td>686, 158 · 26×26</td>
+<td>Chạy · chữ "4B"</td>
+</tr>
+<tr>
+<td>11b</td>
+<td>Lamp (tròn)</td>
+<td>M11</td>
+<td>686, 158 · 26×26</td>
+<td>Lỗi · chồng lên 11a</td>
+</tr>
+<tr>
+<td>11c</td>
+<td>Lamp (có chữ)</td>
+<td>X27</td>
+<td>688, 186 · 24×11</td>
+<td>Chế độ</td>
+</tr>
+<tr>
+<td>12a</td>
+<td>Lamp (bầu dục)</td>
+<td>X0</td>
+<td>31, 248 · 15×10</td>
+<td>Phao hố gom · tắt xám, bật vàng</td>
+</tr>
+<tr>
+<td>12b</td>
+<td>Lamp (có chữ)</td>
+<td>X0</td>
+<td>25, 215 · 46×11</td>
+<td>"phao thấp" / "phao CAO"</td>
+</tr>
+<tr>
+<td>13a</td>
+<td>Lamp (bầu dục)</td>
+<td>X1</td>
+<td>136, 235 · 15×10</td>
+<td>Phao bể điều hòa · tắt xám, bật vàng</td>
+</tr>
+<tr>
+<td>13b</td>
+<td>Lamp (có chữ)</td>
+<td>X1</td>
+<td>130, 215 · 46×11</td>
+<td>"phao thấp" / "phao CAO"</td>
+</tr>
+<tr>
+<td>14a</td>
+<td>Lamp (bầu dục)</td>
+<td>X32</td>
+<td>596, 264 · 15×10</td>
+<td>Phao bể khử trùng · tắt xám, bật vàng</td>
+</tr>
+<tr>
+<td>14b</td>
+<td>Lamp (có chữ)</td>
+<td>X32</td>
+<td>591, 226 · 46×11</td>
+<td>"phao thấp" / "phao CAO"</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Lamp (có chữ)</td>
+<td>M20</td>
+<td>124, 358 · 10×11</td>
+<td>Phiên bơm điều hòa: "A" / "B"</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Lamp (có chữ)</td>
+<td>M21</td>
+<td>201, 358 · 10×11</td>
+<td>Phiên máy thổi khí: "1" / "2"</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="trang-2-motor-55-doi-tuong">Trang 2 · Motor (55 đối tượng)</h2>
+<p>Trang 2 là bảng 11 dòng motor, mỗi dòng 5 đối tượng a–e; ảnh nền đã có tiêu đề cột và tên motor. Làm xong dòng 1, chép (Copy, Paste) sang 10 dòng dưới rồi sửa địa chỉ và y.</p>
+<ul>
+<li><strong>a · chế độ</strong>: Lamp có chữ, đọc công tắc. Tắt "Tay / 0", bật "Tự động". Nền trong suốt.</li>
+<li><strong>b · trạng thái</strong>: Lamp có chữ, đọc contactor. Tắt "Dừng" nền xám, bật "Đang chạy" nền xanh lá.</li>
+<li><strong>c · lỗi</strong>: Lamp có chữ, đặt chồng lên b. Tắt không màu, không chữ; bật "Lỗi" nền đỏ.</li>
+<li><strong>d · giờ chạy</strong>: Digital display, 1 word, Decimal, 5 chữ số; thêm Text "h" ngay sau.</li>
+<li><strong>e · số lần chạy</strong>: Digital display, 1 word, Decimal, 5 chữ số.</li>
+</ul>
+<figure><a href="img/ban-ve/trang2.png" target="_blank"><img src="img/ban-ve/trang2.png" alt="Bản vẽ trang 2 · Motor, số đối tượng 1–55" loading="lazy"></a><figcaption>Bản vẽ trang 2 · Motor, số đối tượng 1–55</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Số</th>
+<th>Đối tượng</th>
+<th>Địa chỉ</th>
+<th>x, y · R×C</th>
+<th>Cài đặt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1a</td>
+<td>Lamp (có chữ)</td>
+<td>X4</td>
+<td>235, 84 · 128×31</td>
+<td>Bơm hố gom</td>
+</tr>
+<tr>
+<td>1b</td>
+<td>Lamp (có chữ)</td>
+<td>X15</td>
+<td>370, 88 · 105×22</td>
+<td>Trạng thái</td>
+</tr>
+<tr>
+<td>1c</td>
+<td>Lamp (có chữ)</td>
+<td>M1</td>
+<td>370, 88 · 105×22</td>
+<td>Lỗi, chồng lên 1b</td>
+</tr>
+<tr>
+<td>1d</td>
+<td>Digital display</td>
+<td>HD100</td>
+<td>542, 84 · 125×31</td>
+<td>Giờ chạy</td>
+</tr>
+<tr>
+<td>1e</td>
+<td>Digital display</td>
+<td>HD130</td>
+<td>666, 84 · 121×31</td>
+<td>Số lần chạy</td>
+</tr>
+<tr>
+<td>2a</td>
+<td>Lamp (có chữ)</td>
+<td>X5</td>
+<td>235, 115 · 128×31</td>
+<td>Bơm điều hòa A</td>
+</tr>
+<tr>
+<td>2b</td>
+<td>Lamp (có chữ)</td>
+<td>X16</td>
+<td>370, 119 · 105×22</td>
+<td>Trạng thái</td>
+</tr>
+<tr>
+<td>2c</td>
+<td>Lamp (có chữ)</td>
+<td>M2</td>
+<td>370, 119 · 105×22</td>
+<td>Lỗi, chồng lên 2b</td>
+</tr>
+<tr>
+<td>2d</td>
+<td>Digital display</td>
+<td>HD102</td>
+<td>542, 115 · 125×31</td>
+<td>Giờ chạy</td>
+</tr>
+<tr>
+<td>2e</td>
+<td>Digital display</td>
+<td>HD131</td>
+<td>666, 115 · 121×31</td>
+<td>Số lần chạy</td>
+</tr>
+<tr>
+<td>3a</td>
+<td>Lamp (có chữ)</td>
+<td>X6</td>
+<td>235, 146 · 128×31</td>
+<td>Bơm điều hòa B</td>
+</tr>
+<tr>
+<td>3b</td>
+<td>Lamp (có chữ)</td>
+<td>X17</td>
+<td>370, 151 · 105×22</td>
+<td>Trạng thái</td>
+</tr>
+<tr>
+<td>3c</td>
+<td>Lamp (có chữ)</td>
+<td>M3</td>
+<td>370, 151 · 105×22</td>
+<td>Lỗi, chồng lên 3b</td>
+</tr>
+<tr>
+<td>3d</td>
+<td>Digital display</td>
+<td>HD104</td>
+<td>542, 146 · 125×31</td>
+<td>Giờ chạy</td>
+</tr>
+<tr>
+<td>3e</td>
+<td>Digital display</td>
+<td>HD132</td>
+<td>666, 146 · 121×31</td>
+<td>Số lần chạy</td>
+</tr>
+<tr>
+<td>4a</td>
+<td>Lamp (có chữ)</td>
+<td>X7</td>
+<td>235, 178 · 128×31</td>
+<td>Bơm bùn</td>
+</tr>
+<tr>
+<td>4b</td>
+<td>Lamp (có chữ)</td>
+<td>X20</td>
+<td>370, 182 · 105×22</td>
+<td>Trạng thái</td>
+</tr>
+<tr>
+<td>4c</td>
+<td>Lamp (có chữ)</td>
+<td>M4</td>
+<td>370, 182 · 105×22</td>
+<td>Lỗi, chồng lên 4b</td>
+</tr>
+<tr>
+<td>4d</td>
+<td>Digital display</td>
+<td>HD106</td>
+<td>542, 178 · 125×31</td>
+<td>Giờ chạy</td>
+</tr>
+<tr>
+<td>4e</td>
+<td>Digital display</td>
+<td>HD133</td>
+<td>666, 178 · 121×31</td>
+<td>Số lần chạy</td>
+</tr>
+<tr>
+<td>5a</td>
+<td>Lamp (có chữ)</td>
+<td>X10</td>
+<td>235, 209 · 128×31</td>
+<td>Máy thổi khí 1</td>
+</tr>
+<tr>
+<td>5b</td>
+<td>Lamp (có chữ)</td>
+<td>X21</td>
+<td>370, 214 · 105×22</td>
+<td>Trạng thái</td>
+</tr>
+<tr>
+<td>5c</td>
+<td>Lamp (có chữ)</td>
+<td>M5</td>
+<td>370, 214 · 105×22</td>
+<td>Lỗi, chồng lên 5b</td>
+</tr>
+<tr>
+<td>5d</td>
+<td>Digital display</td>
+<td>HD108</td>
+<td>542, 209 · 125×31</td>
+<td>Giờ chạy</td>
+</tr>
+<tr>
+<td>5e</td>
+<td>Digital display</td>
+<td>HD134</td>
+<td>666, 209 · 121×31</td>
+<td>Số lần chạy</td>
+</tr>
+<tr>
+<td>6a</td>
+<td>Lamp (có chữ)</td>
+<td>X11</td>
+<td>235, 240 · 128×31</td>
+<td>Máy thổi khí 2</td>
+</tr>
+<tr>
+<td>6b</td>
+<td>Lamp (có chữ)</td>
+<td>X22</td>
+<td>370, 245 · 105×22</td>
+<td>Trạng thái</td>
+</tr>
+<tr>
+<td>6c</td>
+<td>Lamp (có chữ)</td>
+<td>M6</td>
+<td>370, 245 · 105×22</td>
+<td>Lỗi, chồng lên 6b</td>
+</tr>
+<tr>
+<td>6d</td>
+<td>Digital display</td>
+<td>HD110</td>
+<td>542, 240 · 125×31</td>
+<td>Giờ chạy</td>
+</tr>
+<tr>
+<td>6e</td>
+<td>Digital display</td>
+<td>HD135</td>
+<td>666, 240 · 121×31</td>
+<td>Số lần chạy</td>
+</tr>
+<tr>
+<td>7a</td>
+<td>Lamp (có chữ)</td>
+<td>X12</td>
+<td>235, 271 · 128×31</td>
+<td>Định lượng 1</td>
+</tr>
+<tr>
+<td>7b</td>
+<td>Lamp (có chữ)</td>
+<td>X23</td>
+<td>370, 276 · 105×22</td>
+<td>Trạng thái</td>
+</tr>
+<tr>
+<td>7c</td>
+<td>Lamp (có chữ)</td>
+<td>M7</td>
+<td>370, 276 · 105×22</td>
+<td>Lỗi, chồng lên 7b</td>
+</tr>
+<tr>
+<td>7d</td>
+<td>Digital display</td>
+<td>HD112</td>
+<td>542, 271 · 125×31</td>
+<td>Giờ chạy</td>
+</tr>
+<tr>
+<td>7e</td>
+<td>Digital display</td>
+<td>HD136</td>
+<td>666, 271 · 121×31</td>
+<td>Số lần chạy</td>
+</tr>
+<tr>
+<td>8a</td>
+<td>Lamp (có chữ)</td>
+<td>X13</td>
+<td>235, 304 · 128×31</td>
+<td>Định lượng 2</td>
+</tr>
+<tr>
+<td>8b</td>
+<td>Lamp (có chữ)</td>
+<td>X24</td>
+<td>370, 308 · 105×22</td>
+<td>Trạng thái</td>
+</tr>
+<tr>
+<td>8c</td>
+<td>Lamp (có chữ)</td>
+<td>M8</td>
+<td>370, 308 · 105×22</td>
+<td>Lỗi, chồng lên 8b</td>
+</tr>
+<tr>
+<td>8d</td>
+<td>Digital display</td>
+<td>HD114</td>
+<td>542, 304 · 125×31</td>
+<td>Giờ chạy</td>
+</tr>
+<tr>
+<td>8e</td>
+<td>Digital display</td>
+<td>HD137</td>
+<td>666, 304 · 121×31</td>
+<td>Số lần chạy</td>
+</tr>
+<tr>
+<td>9a</td>
+<td>Lamp (có chữ)</td>
+<td>X14</td>
+<td>235, 335 · 128×31</td>
+<td>Khuấy hóa chất</td>
+</tr>
+<tr>
+<td>9b</td>
+<td>Lamp (có chữ)</td>
+<td>X25</td>
+<td>370, 339 · 105×22</td>
+<td>Trạng thái</td>
+</tr>
+<tr>
+<td>9c</td>
+<td>Lamp (có chữ)</td>
+<td>M9</td>
+<td>370, 339 · 105×22</td>
+<td>Lỗi, chồng lên 9b</td>
+</tr>
+<tr>
+<td>9d</td>
+<td>Digital display</td>
+<td>HD116</td>
+<td>542, 335 · 125×31</td>
+<td>Giờ chạy</td>
+</tr>
+<tr>
+<td>9e</td>
+<td>Digital display</td>
+<td>HD138</td>
+<td>666, 335 · 121×31</td>
+<td>Số lần chạy</td>
+</tr>
+<tr>
+<td>10a</td>
+<td>Lamp (có chữ)</td>
+<td>X26</td>
+<td>235, 366 · 128×31</td>
+<td>Bơm cột lọc A</td>
+</tr>
+<tr>
+<td>10b</td>
+<td>Lamp (có chữ)</td>
+<td>X30</td>
+<td>370, 370 · 105×22</td>
+<td>Trạng thái</td>
+</tr>
+<tr>
+<td>10c</td>
+<td>Lamp (có chữ)</td>
+<td>M10</td>
+<td>370, 370 · 105×22</td>
+<td>Lỗi, chồng lên 10b</td>
+</tr>
+<tr>
+<td>10d</td>
+<td>Digital display</td>
+<td>HD118</td>
+<td>542, 366 · 125×31</td>
+<td>Giờ chạy</td>
+</tr>
+<tr>
+<td>10e</td>
+<td>Digital display</td>
+<td>HD139</td>
+<td>666, 366 · 121×31</td>
+<td>Số lần chạy</td>
+</tr>
+<tr>
+<td>11a</td>
+<td>Lamp (có chữ)</td>
+<td>X27</td>
+<td>235, 398 · 128×31</td>
+<td>Bơm cột lọc B</td>
+</tr>
+<tr>
+<td>11b</td>
+<td>Lamp (có chữ)</td>
+<td>X31</td>
+<td>370, 401 · 105×22</td>
+<td>Trạng thái</td>
+</tr>
+<tr>
+<td>11c</td>
+<td>Lamp (có chữ)</td>
+<td>M11</td>
+<td>370, 401 · 105×22</td>
+<td>Lỗi, chồng lên 11b</td>
+</tr>
+<tr>
+<td>11d</td>
+<td>Digital display</td>
+<td>HD120</td>
+<td>542, 398 · 125×31</td>
+<td>Giờ chạy</td>
+</tr>
+<tr>
+<td>11e</td>
+<td>Digital display</td>
+<td>HD140</td>
+<td>666, 398 · 121×31</td>
+<td>Số lần chạy</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="trang-3-cai-dat-26-doi-tuong">Trang 3 · Cài đặt (26 đối tượng)</h2>
+<p>Trang 3 sửa thời gian luân phiên, lịch khuấy, ngưỡng cảnh báo và chỉnh giờ PLC; mọi ô nhập và nút cần mật khẩu mức 2 (MK 2). Ảnh nền đã có khung vàng, 4 khung trắng, chữ tên ô, chữ đơn vị.</p>
+<ul>
+<li>Ô 1 thay cho ô "Đang khóa / Mở khóa" của màn ảo.</li>
+<li>Ô 11–17 là giờ mới sẽ ghi vào PLC. Bấm ô 18 để chép giờ đang chạy vào các ô này, sửa ô cần đổi, bấm ô 19 để ghi.</li>
+<li>Ô 20–25 là giờ đang chạy trong PLC; đặt thêm Text ":" và "/" giữa các ô như ảnh mẫu.</li>
+</ul>
+<figure><a href="img/ban-ve/trang3.png" target="_blank"><img src="img/ban-ve/trang3.png" alt="Bản vẽ trang 3 · Cài đặt, số đối tượng 1–26" loading="lazy"></a><figcaption>Bản vẽ trang 3 · Cài đặt, số đối tượng 1–26</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Số</th>
+<th>Đối tượng</th>
+<th>Địa chỉ</th>
+<th>x, y · R×C</th>
+<th>Cài đặt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Screen jump</td>
+<td>Màn 60001</td>
+<td>425, 62 · 114×38</td>
+<td>Chữ "Đăng nhập". Mở màn nhập mật khẩu có sẵn</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Digital input</td>
+<td>HD0</td>
+<td>285, 149 · 62×32</td>
+<td>Luân phiên bơm điều hòa (phút) · 1–600 · MK 2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Digital input</td>
+<td>HD1</td>
+<td>285, 185 · 62×32</td>
+<td>Luân phiên máy thổi khí (phút) · 10–1440 · MK 2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Digital input</td>
+<td>HD2</td>
+<td>285, 269 · 62×32</td>
+<td>Báo bơm hố gom chạy liền (phút) · 5–600 · MK 2</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Digital input</td>
+<td>HD3</td>
+<td>285, 304 · 62×32</td>
+<td>Báo bể khử trùng cao liền (phút) · 5–600 · MK 2</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Digital input</td>
+<td>HD20</td>
+<td>521, 149 · 38×32</td>
+<td>Khuấy: giờ bắt đầu · 0–23 · MK 2</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Digital input</td>
+<td>HD21</td>
+<td>574, 149 · 38×32</td>
+<td>Khuấy: phút bắt đầu · 0–59 · MK 2</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Digital input</td>
+<td>HD24</td>
+<td>701, 149 · 38×32</td>
+<td>Khuấy: số phút mỗi lần · 1–120 · MK 2</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Digital input</td>
+<td>HD22</td>
+<td>526, 185 · 38×32</td>
+<td>Khuấy: cách mấy giờ · 1–12 · MK 2</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Digital input</td>
+<td>HD23</td>
+<td>669, 185 · 38×32</td>
+<td>Khuấy: số lần mỗi ngày · 1–24 · MK 2</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Digital input</td>
+<td>D62</td>
+<td>465, 270 · 38×32</td>
+<td>Giờ mới: ngày · 1–31 · MK 2</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Digital input</td>
+<td>D61</td>
+<td>518, 270 · 38×32</td>
+<td>Giờ mới: tháng · 1–12 · MK 2</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Digital input</td>
+<td>D60</td>
+<td>570, 270 · 38×32</td>
+<td>Giờ mới: năm (2 số) · 0–99 · MK 2</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Digital input</td>
+<td>D66</td>
+<td>691, 270 · 35×32</td>
+<td>Giờ mới: thứ, 0 = Chủ nhật · 0–6 · MK 2</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Digital input</td>
+<td>D63</td>
+<td>465, 305 · 38×32</td>
+<td>Giờ mới: giờ · 0–23 · MK 2</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Digital input</td>
+<td>D64</td>
+<td>518, 305 · 38×32</td>
+<td>Giờ mới: phút · 0–59 · MK 2</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Digital input</td>
+<td>D65</td>
+<td>570, 305 · 38×32</td>
+<td>Giờ mới: giây · 0–59 · MK 2</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Lamp button</td>
+<td>M103</td>
+<td>415, 340 · 152×42</td>
+<td>"Lấy giờ hiện tại" · ON instant · MK 2</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Lamp button</td>
+<td>M102</td>
+<td>572, 340 · 128×42</td>
+<td>"Ghi vào PLC", nền xám đậm · ON instant · MK 2</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Digital display</td>
+<td>D53</td>
+<td>539, 244 · 21×21</td>
+<td>Giờ PLC: giờ, 2 chữ số, số 0 đầu</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Digital display</td>
+<td>D54</td>
+<td>566, 244 · 21×21</td>
+<td>Giờ PLC: phút</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Digital display</td>
+<td>D55</td>
+<td>594, 244 · 21×21</td>
+<td>Giờ PLC: giây</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Digital display</td>
+<td>D52</td>
+<td>632, 244 · 21×21</td>
+<td>Giờ PLC: ngày</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Digital display</td>
+<td>D51</td>
+<td>659, 244 · 21×21</td>
+<td>Giờ PLC: tháng</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Digital display</td>
+<td>D50</td>
+<td>685, 244 · 21×21</td>
+<td>Giờ PLC: năm</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Lamp (có chữ)</td>
+<td>M105</td>
+<td>415, 389 · 362×19</td>
+<td>Tắt: không chữ. Bật: chữ đỏ "Có ô ngoài giới hạn: PLC không ghi"</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="trang-4-va-7-lich-bom-bun-43-doi-tuong-moi-trang">Trang 4 và 7 · Lịch bơm bùn (43 đối tượng mỗi trang)</h2>
+<p>Trang 4 là lần 1–10, trang 7 là lần 11–20, bố cục giống hệt nhau. Mỗi dòng "Lần n" gồm nút bật/tắt (a), giờ (b), phút (c) và số phút chạy (d). Mọi ô và nút cần MK 2.</p>
+<ul>
+<li>Nút a: Lamp button kiểu <strong>reverse</strong>, chữ "Lần n". Tắt xám, bật xanh lá.</li>
+<li>Nút 2 và 3 chuyển qua lại giữa trang 4 và trang 7. Nút của trang đang mở tô nền xanh than.</li>
+<li>Một lần bơm không được vắt qua 0 giờ, ví dụ 23:50 chạy 20 phút.</li>
+</ul>
+<p><strong>Trang 4 · Lần 1–10</strong></p>
+<figure><a href="img/ban-ve/trang4.png" target="_blank"><img src="img/ban-ve/trang4.png" alt="Bản vẽ trang 4 · Lịch bùn lần 1–10" loading="lazy"></a><figcaption>Bản vẽ trang 4 · Lịch bùn lần 1–10</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Số</th>
+<th>Đối tượng</th>
+<th>Địa chỉ</th>
+<th>x, y · R×C</th>
+<th>Cài đặt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Screen jump</td>
+<td>Màn 60001</td>
+<td>462, 62 · 114×38</td>
+<td>"Đăng nhập"</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Screen jump</td>
+<td>Trang 4</td>
+<td>12, 116 · 99×40</td>
+<td>"Lần 1–10", nền xanh than</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Screen jump</td>
+<td>Trang 7</td>
+<td>121, 116 · 108×40</td>
+<td>"Lần 11–20"</td>
+</tr>
+<tr>
+<td>4a</td>
+<td>Lamp button</td>
+<td>HM20</td>
+<td>22, 195 · 84×32</td>
+<td>"Lần 1"</td>
+</tr>
+<tr>
+<td>4b</td>
+<td>Digital input</td>
+<td>HD200</td>
+<td>116, 195 · 35×32</td>
+<td>Giờ 0–23</td>
+</tr>
+<tr>
+<td>4c</td>
+<td>Digital input</td>
+<td>HD201</td>
+<td>162, 195 · 35×32</td>
+<td>Phút 0–59</td>
+</tr>
+<tr>
+<td>4d</td>
+<td>Digital input</td>
+<td>HD202</td>
+<td>206, 195 · 41×32</td>
+<td>Số phút 1–240</td>
+</tr>
+<tr>
+<td>5a</td>
+<td>Lamp button</td>
+<td>HM21</td>
+<td>22, 231 · 84×32</td>
+<td>"Lần 2"</td>
+</tr>
+<tr>
+<td>5b</td>
+<td>Digital input</td>
+<td>HD203</td>
+<td>116, 231 · 35×32</td>
+<td>Giờ</td>
+</tr>
+<tr>
+<td>5c</td>
+<td>Digital input</td>
+<td>HD204</td>
+<td>162, 231 · 35×32</td>
+<td>Phút</td>
+</tr>
+<tr>
+<td>5d</td>
+<td>Digital input</td>
+<td>HD205</td>
+<td>206, 231 · 41×32</td>
+<td>Số phút</td>
+</tr>
+<tr>
+<td>6a</td>
+<td>Lamp button</td>
+<td>HM22</td>
+<td>22, 268 · 84×32</td>
+<td>"Lần 3"</td>
+</tr>
+<tr>
+<td>6b</td>
+<td>Digital input</td>
+<td>HD206</td>
+<td>116, 268 · 35×32</td>
+<td>Giờ</td>
+</tr>
+<tr>
+<td>6c</td>
+<td>Digital input</td>
+<td>HD207</td>
+<td>162, 268 · 35×32</td>
+<td>Phút</td>
+</tr>
+<tr>
+<td>6d</td>
+<td>Digital input</td>
+<td>HD208</td>
+<td>206, 268 · 41×32</td>
+<td>Số phút</td>
+</tr>
+<tr>
+<td>7a</td>
+<td>Lamp button</td>
+<td>HM23</td>
+<td>22, 304 · 84×32</td>
+<td>"Lần 4"</td>
+</tr>
+<tr>
+<td>7b</td>
+<td>Digital input</td>
+<td>HD209</td>
+<td>116, 304 · 35×32</td>
+<td>Giờ</td>
+</tr>
+<tr>
+<td>7c</td>
+<td>Digital input</td>
+<td>HD210</td>
+<td>162, 304 · 35×32</td>
+<td>Phút</td>
+</tr>
+<tr>
+<td>7d</td>
+<td>Digital input</td>
+<td>HD211</td>
+<td>206, 304 · 41×32</td>
+<td>Số phút</td>
+</tr>
+<tr>
+<td>8a</td>
+<td>Lamp button</td>
+<td>HM24</td>
+<td>22, 340 · 84×32</td>
+<td>"Lần 5"</td>
+</tr>
+<tr>
+<td>8b</td>
+<td>Digital input</td>
+<td>HD212</td>
+<td>116, 340 · 35×32</td>
+<td>Giờ</td>
+</tr>
+<tr>
+<td>8c</td>
+<td>Digital input</td>
+<td>HD213</td>
+<td>162, 340 · 35×32</td>
+<td>Phút</td>
+</tr>
+<tr>
+<td>8d</td>
+<td>Digital input</td>
+<td>HD214</td>
+<td>206, 340 · 41×32</td>
+<td>Số phút</td>
+</tr>
+<tr>
+<td>9a</td>
+<td>Lamp button</td>
+<td>HM25</td>
+<td>415, 195 · 94×32</td>
+<td>"Lần 6"</td>
+</tr>
+<tr>
+<td>9b</td>
+<td>Digital input</td>
+<td>HD215</td>
+<td>518, 195 · 35×32</td>
+<td>Giờ</td>
+</tr>
+<tr>
+<td>9c</td>
+<td>Digital input</td>
+<td>HD216</td>
+<td>564, 195 · 35×32</td>
+<td>Phút</td>
+</tr>
+<tr>
+<td>9d</td>
+<td>Digital input</td>
+<td>HD217</td>
+<td>608, 195 · 41×32</td>
+<td>Số phút</td>
+</tr>
+<tr>
+<td>10a</td>
+<td>Lamp button</td>
+<td>HM26</td>
+<td>415, 231 · 94×32</td>
+<td>"Lần 7"</td>
+</tr>
+<tr>
+<td>10b</td>
+<td>Digital input</td>
+<td>HD218</td>
+<td>518, 231 · 35×32</td>
+<td>Giờ</td>
+</tr>
+<tr>
+<td>10c</td>
+<td>Digital input</td>
+<td>HD219</td>
+<td>564, 231 · 35×32</td>
+<td>Phút</td>
+</tr>
+<tr>
+<td>10d</td>
+<td>Digital input</td>
+<td>HD220</td>
+<td>608, 231 · 41×32</td>
+<td>Số phút</td>
+</tr>
+<tr>
+<td>11a</td>
+<td>Lamp button</td>
+<td>HM27</td>
+<td>415, 268 · 94×32</td>
+<td>"Lần 8"</td>
+</tr>
+<tr>
+<td>11b</td>
+<td>Digital input</td>
+<td>HD221</td>
+<td>518, 268 · 35×32</td>
+<td>Giờ</td>
+</tr>
+<tr>
+<td>11c</td>
+<td>Digital input</td>
+<td>HD222</td>
+<td>564, 268 · 35×32</td>
+<td>Phút</td>
+</tr>
+<tr>
+<td>11d</td>
+<td>Digital input</td>
+<td>HD223</td>
+<td>608, 268 · 41×32</td>
+<td>Số phút</td>
+</tr>
+<tr>
+<td>12a</td>
+<td>Lamp button</td>
+<td>HM28</td>
+<td>415, 304 · 94×32</td>
+<td>"Lần 9"</td>
+</tr>
+<tr>
+<td>12b</td>
+<td>Digital input</td>
+<td>HD224</td>
+<td>518, 304 · 35×32</td>
+<td>Giờ</td>
+</tr>
+<tr>
+<td>12c</td>
+<td>Digital input</td>
+<td>HD225</td>
+<td>564, 304 · 35×32</td>
+<td>Phút</td>
+</tr>
+<tr>
+<td>12d</td>
+<td>Digital input</td>
+<td>HD226</td>
+<td>608, 304 · 41×32</td>
+<td>Số phút</td>
+</tr>
+<tr>
+<td>13a</td>
+<td>Lamp button</td>
+<td>HM29</td>
+<td>415, 340 · 94×32</td>
+<td>"Lần 10"</td>
+</tr>
+<tr>
+<td>13b</td>
+<td>Digital input</td>
+<td>HD227</td>
+<td>518, 340 · 35×32</td>
+<td>Giờ</td>
+</tr>
+<tr>
+<td>13c</td>
+<td>Digital input</td>
+<td>HD228</td>
+<td>564, 340 · 35×32</td>
+<td>Phút</td>
+</tr>
+<tr>
+<td>13d</td>
+<td>Digital input</td>
+<td>HD229</td>
+<td>608, 340 · 41×32</td>
+<td>Số phút</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Trang 7 · Lần 11–20</strong></p>
+<p>Chép cả trang 4 sang trang 7 (Copy tất cả đối tượng, Paste), giữ nguyên vị trí. Sau đó đổi chữ "Lần n" và địa chỉ theo bảng; nút 3 tô nền xanh than, nút 2 bỏ tô.</p>
+<figure><a href="img/ban-ve/trang7.png" target="_blank"><img src="img/ban-ve/trang7.png" alt="Bản vẽ trang 7 · Lịch bùn lần 11–20" loading="lazy"></a><figcaption>Bản vẽ trang 7 · Lịch bùn lần 11–20</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Dòng</th>
+<th>Chữ</th>
+<th>a · bật/tắt</th>
+<th>b · giờ</th>
+<th>c · phút</th>
+<th>d · số phút</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>Lần 11</td>
+<td>HM30</td>
+<td>HD230</td>
+<td>HD231</td>
+<td>HD232</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Lần 12</td>
+<td>HM31</td>
+<td>HD233</td>
+<td>HD234</td>
+<td>HD235</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Lần 13</td>
+<td>HM32</td>
+<td>HD236</td>
+<td>HD237</td>
+<td>HD238</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Lần 14</td>
+<td>HM33</td>
+<td>HD239</td>
+<td>HD240</td>
+<td>HD241</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Lần 15</td>
+<td>HM34</td>
+<td>HD242</td>
+<td>HD243</td>
+<td>HD244</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Lần 16</td>
+<td>HM35</td>
+<td>HD245</td>
+<td>HD246</td>
+<td>HD247</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Lần 17</td>
+<td>HM36</td>
+<td>HD248</td>
+<td>HD249</td>
+<td>HD250</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Lần 18</td>
+<td>HM37</td>
+<td>HD251</td>
+<td>HD252</td>
+<td>HD253</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Lần 19</td>
+<td>HM38</td>
+<td>HD254</td>
+<td>HD255</td>
+<td>HD256</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Lần 20</td>
+<td>HM39</td>
+<td>HD257</td>
+<td>HD258</td>
+<td>HD259</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="trang-5-bao-loi-6-doi-tuong-1-cua-so-27-bao-dong">Trang 5 · Báo lỗi (6 đối tượng, 1 cửa sổ, 27 báo động)</h2>
+<p>Trang 5 hiện lỗi đang có, lịch sử lỗi và nút Reset 2 bước. Làm theo thứ tự: tạo cửa sổ xác nhận, đặt 6 đối tượng lên trang, rồi gõ 27 câu báo vào Alarm list và Display history event.</p>
+<p><strong>1 · 27 câu báo động</strong></p>
+<p>Không khai ở cây dự án. Mỗi câu gõ 2 lần: một lần trong <strong>Alarm list</strong> (đối tượng 2, cột Control và Content) và một lần trong <strong>Display history event</strong> (đối tượng 4, cột Object và Descript, Spring chọn Rising). Cùng bit, cùng chữ như bảng dưới. Cách gõ xem mục Cài từng loại đối tượng, phần 9 và 10.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Bit</th>
+<th>Chữ báo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M50</td>
+<td>Mất pha hoặc sai thứ tự pha</td>
+</tr>
+<tr>
+<td>M51</td>
+<td>Đang nhấn dừng khẩn</td>
+</tr>
+<tr>
+<td>M54</td>
+<td>Đã nhả dừng khẩn, bấm Reset để chạy lại</td>
+</tr>
+<tr>
+<td>M52</td>
+<td>Bơm hố gom chạy liền quá lâu, kiểm tra phao LS1, bơm</td>
+</tr>
+<tr>
+<td>M53</td>
+<td>Bể khử trùng cao liền quá lâu, kiểm tra bơm cột lọc, cột lọc tắc, phao LS3</td>
+</tr>
+<tr>
+<td>M1–M11</td>
+<td>\<Tên motor>: có lệnh chạy nhưng contactor không hút, kiểm tra rơ le nhiệt, cuộn hút</td>
+</tr>
+<tr>
+<td>M61–M71</td>
+<td>\<Tên motor>: contactor dính hoặc ngõ ra PLC dính</td>
+</tr>
+</tbody>
+</table></div>
+<p>Thứ tự motor cho M1–M11 và M61–M71: Bơm hố gom, Bơm điều hòa A, Bơm điều hòa B, Bơm bùn, Máy thổi khí 1, Máy thổi khí 2, Định lượng 1, Định lượng 2, Khuấy hóa chất, Bơm cột lọc A, Bơm cột lọc B. Ví dụ M4 là "Bơm bùn: có lệnh chạy…", M64 là "Bơm bùn: contactor dính…".</p>
+<p><strong>2 · Cửa sổ 1 · Xác nhận Reset</strong></p>
+<p>Chuột phải mục <strong>Window</strong> ở cây dự án → Insert, số 1, tên "Xác nhận Reset". Một lần chạm nhầm, kể cả lần chạm đánh thức màn, không xóa được lỗi.</p>
+<figure><a href="img/ban-ve/cua-so1.png" target="_blank"><img src="img/ban-ve/cua-so1.png" alt="Bản vẽ cửa sổ 1 · Xác nhận Reset, W1–W4" loading="lazy"></a><figcaption>Bản vẽ cửa sổ 1 · Xác nhận Reset, W1–W4</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Số</th>
+<th>Đối tượng</th>
+<th>Địa chỉ</th>
+<th>x, y · R×C</th>
+<th>Cài đặt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W1</td>
+<td>Cửa sổ 1</td>
+<td>—</td>
+<td>190, 150 · 420×170</td>
+<td>Cỡ 420×170, nền vàng nhạt, viền đỏ. Chỗ hiện 190, 150 gõ ở nút số 1 (Window button, thẻ Operate)</td>
+</tr>
+<tr>
+<td>W2</td>
+<td>Text</td>
+<td>—</td>
+<td>20, 20 · 380×50</td>
+<td>"Xóa lỗi và cho máy Tự động chạy lại?", đậm</td>
+</tr>
+<tr>
+<td>W3</td>
+<td>Lamp button</td>
+<td>M100</td>
+<td>60, 100 · 130×50</td>
+<td>"Reset", nền đỏ, ON instant, không mật khẩu</td>
+</tr>
+<tr>
+<td>W4</td>
+<td>Window button</td>
+<td>Cửa sổ 1</td>
+<td>230, 100 · 130×50</td>
+<td>"Hủy", nền xám đậm, Function close</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tọa độ W2–W4 tính trong cửa sổ; trên bản vẽ chúng nằm ở 190 + x, 150 + y. Nếu bản TouchWin không tự đóng cửa sổ sau khi bấm Reset, bấm Hủy để đóng.</p>
+<p><strong>3 · Đối tượng trên trang 5</strong></p>
+<figure><a href="img/ban-ve/trang5.png" target="_blank"><img src="img/ban-ve/trang5.png" alt="Bản vẽ trang 5 · Báo lỗi, số đối tượng 1–6" loading="lazy"></a><figcaption>Bản vẽ trang 5 · Báo lỗi, số đối tượng 1–6</figcaption></figure>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Số</th>
+<th>Đối tượng</th>
+<th>Địa chỉ</th>
+<th>x, y · R×C</th>
+<th>Cài đặt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Window button</td>
+<td>Cửa sổ 1</td>
+<td>681, 56 · 106×42</td>
+<td>"Reset lỗi", nền đỏ. Operate: Window ID 1, open, X 190, Y 150. Không mật khẩu</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Alarm list</td>
+<td>27 bit báo động</td>
+<td>12, 104 · 776×140</td>
+<td>Bỏ Title, 5 dòng cao 26, chữ đỏ đậm (phần 9)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Text</td>
+<td>—</td>
+<td>12, 252 · 120×22</td>
+<td>"Lịch sử", đậm</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Display history event</td>
+<td>27 bit báo động</td>
+<td>12, 278 · 776×144</td>
+<td>5 dòng mỗi trang, chứa 50 sự kiện, Rising (phần 10)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Event button</td>
+<td>Prev page</td>
+<td>560, 248 · 110×28</td>
+<td>"Trang trước", nền xám</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Event button</td>
+<td>Next page</td>
+<td>678, 248 · 110×28</td>
+<td>"Trang sau", nền xám</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="trang-6-vao-ra-48-den">Trang 6 · Vào / ra (48 đèn)</h2>
+<p>Trang 6 là 48 đèn giống nhau, mỗi đèn một địa chỉ; làm 1 đèn rồi chép ra lưới. Đèn là <strong>Lamp có chữ</strong>, cỡ <strong>92 × 22</strong>, chữ chính là địa chỉ (ví dụ "X15"), tắt xám, bật cam #F59F00. Ảnh nền đã có chữ "Ngõ vào X" và "Ngõ ra Y".</p>
+<p>Tìm địa chỉ ở ô trong bảng: x là số trên đầu cột, y là số đầu dòng. Ví dụ X15 ở x 109, y 161.</p>
+<figure><a href="img/ban-ve/trang6.png" target="_blank"><img src="img/ban-ve/trang6.png" alt="Bản vẽ trang 6 · Vào/ra, 48 đèn" loading="lazy"></a><figcaption>Bản vẽ trang 6 · Vào/ra, 48 đèn</figcaption></figure>
+<p><strong>Ngõ vào X</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>y \ x</th>
+<th>12</th>
+<th>109</th>
+<th>205</th>
+<th>302</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>81</td>
+<td>X0</td>
+<td>X1</td>
+<td>X2</td>
+<td>X3</td>
+</tr>
+<tr>
+<td>108</td>
+<td>X4</td>
+<td>X5</td>
+<td>X6</td>
+<td>X7</td>
+</tr>
+<tr>
+<td>135</td>
+<td>X10</td>
+<td>X11</td>
+<td>X12</td>
+<td>X13</td>
+</tr>
+<tr>
+<td>161</td>
+<td>X14</td>
+<td>X15</td>
+<td>X16</td>
+<td>X17</td>
+</tr>
+<tr>
+<td>189</td>
+<td>X20</td>
+<td>X21</td>
+<td>X22</td>
+<td>X23</td>
+</tr>
+<tr>
+<td>215</td>
+<td>X24</td>
+<td>X25</td>
+<td>X26</td>
+<td>X27</td>
+</tr>
+<tr>
+<td>242</td>
+<td>X30</td>
+<td>X31</td>
+<td>X32</td>
+<td>X33</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ngõ ra Y</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>y \ x</th>
+<th>405</th>
+<th>501</th>
+<th>599</th>
+<th>695</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>81</td>
+<td>Y0</td>
+<td>Y1</td>
+<td>Y2</td>
+<td>Y3</td>
+</tr>
+<tr>
+<td>108</td>
+<td>Y4</td>
+<td>Y5</td>
+<td>Y6</td>
+<td>Y7</td>
+</tr>
+<tr>
+<td>135</td>
+<td>Y10</td>
+<td>Y11</td>
+<td>Y12</td>
+<td>Y13</td>
+</tr>
+<tr>
+<td>161</td>
+<td>Y14</td>
+<td>Y15</td>
+<td>Y16</td>
+<td>Y17</td>
+</tr>
+<tr>
+<td>189</td>
+<td>Y20</td>
+<td>Y21</td>
+<td>Y22</td>
+<td>Y23</td>
+</tr>
+</tbody>
+</table></div>
+<p>X33 và Y13–Y23 là ngõ dự phòng, vẫn đặt đèn để sau này dùng. Tên thiết bị của từng ngõ xem bảng địa chỉ cuối tài liệu.</p>
+<h2 id="mat-khau-va-tat-man-sau-1-phut">Mật khẩu và tắt màn sau 1 phút</h2>
+<p>Trang 3, 4 và 7 sửa được số nên đặt mật khẩu cấp 2. Màn tự tắt đèn nền sau 1 phút không chạm và tự khóa lại khi tắt hoặc khi chuyển trang.</p>
+<ol>
+<li><strong>File → Setting</strong>, thẻ <strong>Para (Parameter)</strong>, mục <strong>Password</strong>: bật dùng mật khẩu.</li>
+<li>Đặt <strong>cấp 2</strong> cho kỹ sư, trưởng ca. Đặt <strong>cấp 9</strong> riêng cho người làm dự án. Không dùng 2580, đó là mật khẩu mẫu của màn ảo.</li>
+<li>Mục <strong>Screen save</strong>: Waiting time chọn <strong>1 phút</strong>, chọn <strong>Close LCD</strong>. Danh sách không có 1 phút thì chọn mức nhỏ nhất.</li>
+<li>Mọi Digital input và Lamp button ở trang 3, 4, 7: tick <strong>Password</strong>, mức <strong>2</strong>. Bảng của từng trang đã ghi sẵn cột này.</li>
+<li>Nút <strong>Đăng nhập</strong> ở trang 3, 4, 7 là Screen jump tới màn <strong>60001</strong>, màn nhập mật khẩu có sẵn của TouchWin.</li>
+<li><strong>Không</strong> đặt mật khẩu cho nút Reset ở trang 5 và các nút chuyển trang ở đáy màn.</li>
+</ol>
+<p>Màn ảo còn tự khóa sau 5 phút. Màn thật không có hẹn giờ này, chỉ khóa lại khi đổi trang hoặc khi màn tự tắt.</p>
+<h2 id="chay-thu-nap-va-kiem-tra-tai-tu">Chạy thử, nạp và kiểm tra tại tủ</h2>
+<p>Thử trên laptop trước, nạp sau, rồi kiểm tra từng trang tại tủ theo danh sách dưới đây.</p>
+<p><strong>Chạy thử trên laptop</strong></p>
+<ol>
+<li><strong>File → off-line simulation</strong>. Không cần PLC, các số đều bằng 0.</li>
+<li>Bấm qua 6 nút ở đáy, mỗi nút phải sang đúng trang. Trang 4 có nút sang trang 7 và ngược lại.</li>
+<li>Bấm một ô nhập khi chưa đăng nhập: không sửa được. Bấm Đăng nhập, nhập mật khẩu cấp 2: sửa được.</li>
+<li>Gõ số ngoài giới hạn, ví dụ 700 vào ô HD0: bị chặn.</li>
+</ol>
+<p><strong>Nạp xuống màn</strong></p>
+<ol>
+<li>Cắm cáp USB-A ↔ USB-B vào mặt sau màn.</li>
+<li>Lần đầu vào <strong>Tool → Option</strong>, cổng nạp chọn <strong>USB</strong>.</li>
+<li><strong>File → Download</strong>. Không chọn Complete download.</li>
+</ol>
+<p><strong>Kiểm tra tại tủ</strong></p>
+<ul>
+<li class="chk"><label><input type="checkbox" data-k="1"> Giờ trên thanh tiêu đề chạy và khớp giờ thật</label></li>
+<li class="chk"><label><input type="checkbox" data-k="2"> Ô Sẵn sàng xanh khi pha tốt và đã nhả dừng khẩn; nhấn dừng khẩn thì chuyển đỏ</label></li>
+<li class="chk"><label><input type="checkbox" data-k="3"> Trang 1: gạt từng công tắc sang Tự động, chữ TĐ hiện đúng motor; chạy tay, đèn motor xanh</label></li>
+<li class="chk"><label><input type="checkbox" data-k="4"> Trang 1: nâng từng phao bằng tay, chữ đổi thành phao CAO</label></li>
+<li class="chk"><label><input type="checkbox" data-k="5"> Trang 2: cột Chế độ, Trạng thái đổi theo công tắc; giờ chạy tăng khi motor chạy</label></li>
+<li class="chk"><label><input type="checkbox" data-k="6"> Trang 3: đổi HD0 từ 20 thành 21 rồi trả về 20; Lấy giờ hiện tại chép giờ PLC vào ô nhập</label></li>
+<li class="chk"><label><input type="checkbox" data-k="7"> Trang 4 và 7: bật thử một lần bơm bùn rồi tắt lại</label></li>
+<li class="chk"><label><input type="checkbox" data-k="8"> Trang 5: nhấn dừng khẩn rồi nhả, báo lỗi hiện ra; Reset hỏi xác nhận, bấm Reset thì xóa lỗi</label></li>
+<li class="chk"><label><input type="checkbox" data-k="9"> Trang 6: đèn X, Y trên màn khớp đèn trên thân PLC</label></li>
+<li class="chk"><label><input type="checkbox" data-k="10"> Để yên 1 phút: màn tối; chạm giữa màn: sáng lại và các ô nhập đã khóa lại</label></li>
+</ul>
+<h2 id="bang-tong-hop-dia-chi-man-plc">Bảng tổng hợp địa chỉ màn – PLC</h2>
+<p>Màn chỉ ghi vào các địa chỉ có chữ <strong>Ghi</strong>; mọi địa chỉ khác chỉ đọc. Bảng đầy đủ từng chân có trong file <code>bang-dia-chi-XD3-48R-E.csv</code> của chương trình PLC.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Địa chỉ</th>
+<th>Dùng làm gì</th>
+<th>Trang</th>
+<th>Màn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X0, X1, X32</td>
+<td>Phao hố gom, bể điều hòa, bể khử trùng</td>
+<td>1, 6</td>
+<td>Đọc</td>
+</tr>
+<tr>
+<td>X4–X14, X26, X27</td>
+<td>Công tắc 11 motor ở Tự động</td>
+<td>1, 2, 6</td>
+<td>Đọc</td>
+</tr>
+<tr>
+<td>X15–X25, X30, X31</td>
+<td>Contactor 11 motor đã hút</td>
+<td>1, 2, 6</td>
+<td>Đọc</td>
+</tr>
+<tr>
+<td>X2, X3</td>
+<td>Pha tốt, đang nhấn dừng khẩn</td>
+<td>6</td>
+<td>Đọc</td>
+</tr>
+<tr>
+<td>Y0–Y12</td>
+<td>Ngõ ra 11 contactor</td>
+<td>6</td>
+<td>Đọc</td>
+</tr>
+<tr>
+<td>M0</td>
+<td>Hệ thống sẵn sàng</td>
+<td>Chung</td>
+<td>Đọc</td>
+</tr>
+<tr>
+<td>M1–M11</td>
+<td>Lỗi contactor không hút</td>
+<td>1, 2, 5</td>
+<td>Đọc</td>
+</tr>
+<tr>
+<td>M61–M71</td>
+<td>Contactor hoặc ngõ ra dính</td>
+<td>5</td>
+<td>Đọc</td>
+</tr>
+<tr>
+<td>M20, M21</td>
+<td>Phiên bơm điều hòa, phiên máy thổi khí</td>
+<td>1</td>
+<td>Đọc</td>
+</tr>
+<tr>
+<td>M50–M54</td>
+<td>Mất pha, dừng khẩn, cảnh báo chạy liền, chờ Reset</td>
+<td>5</td>
+<td>Đọc</td>
+</tr>
+<tr>
+<td>M100</td>
+<td>Nút Reset</td>
+<td>Cửa sổ 1</td>
+<td><strong>Ghi</strong></td>
+</tr>
+<tr>
+<td>M102, M103</td>
+<td>Nút Ghi giờ, Lấy giờ</td>
+<td>3</td>
+<td><strong>Ghi</strong></td>
+</tr>
+<tr>
+<td>M105</td>
+<td>Ô giờ mới sai, không ghi</td>
+<td>3</td>
+<td>Đọc</td>
+</tr>
+<tr>
+<td>D20, D21</td>
+<td>Giờ, phút hiện tại</td>
+<td>Chung</td>
+<td>Đọc</td>
+</tr>
+<tr>
+<td>D50–D55</td>
+<td>Giờ đang chạy trong PLC</td>
+<td>3</td>
+<td>Đọc</td>
+</tr>
+<tr>
+<td>D60–D66</td>
+<td>Giờ mới để ghi vào PLC</td>
+<td>3</td>
+<td><strong>Ghi</strong></td>
+</tr>
+<tr>
+<td>HD0–HD3</td>
+<td>Luân phiên, ngưỡng cảnh báo</td>
+<td>3</td>
+<td><strong>Ghi</strong></td>
+</tr>
+<tr>
+<td>HD20–HD24</td>
+<td>Lịch khuấy hóa chất</td>
+<td>3</td>
+<td><strong>Ghi</strong></td>
+</tr>
+<tr>
+<td>HD100–HD120 (số chẵn)</td>
+<td>Giờ chạy 11 motor</td>
+<td>2</td>
+<td>Đọc</td>
+</tr>
+<tr>
+<td>HD130–HD140</td>
+<td>Số lần chạy 11 motor</td>
+<td>2</td>
+<td>Đọc</td>
+</tr>
+<tr>
+<td>HD200–HD259</td>
+<td>Lịch bơm bùn 20 lần: giờ, phút, số phút</td>
+<td>4, 7</td>
+<td><strong>Ghi</strong></td>
+</tr>
+<tr>
+<td>HM20–HM39</td>
+<td>Bật/tắt từng lần bơm bùn</td>
+<td>4, 7</td>
+<td><strong>Ghi</strong></td>
+</tr>
+</tbody>
+</table></div>
+</article>
+</main>
+<footer class="foot band small">Tên thẻ, tên ô theo sổ tay TouchWin edit tool của Xinje; hình hộp thuộc tính vẽ lại để chỉ chỗ, bản TouchWin của bạn có thể xếp khác. Ô kiểm tra lưu trên trình duyệt này.</footer>
+<script src="js/app.js"></script>
+</body>
+</html>

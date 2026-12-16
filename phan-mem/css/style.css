@@ -1,0 +1,89 @@
+/* Hướng dẫn nạp PLC: cùng màu với trang chính (nền xám vỏ tủ RAL 7035, chữ Barlow).
+   Mỗi bước: lời dẫn bên trái, ảnh bên phải; điện thoại thì xếp chồng. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#d7d9d3,#121518);--card:light-dark(#f8f9f6,#1b1f23);--ink:light-dark(#15181b,#e9ecee);
+  --mute:light-dark(#4a5259,#a9b2ba);--line:light-dark(#b6bab2,#343b42);--link:light-dark(#1c5fa8,#7cb4f0);
+  --red:#e03131;--go:#2f9e44;--warn:#f08c00}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+h3{font-size:22px}
+a{color:var(--link)}
+code,kbd{font:600 .9em ui-monospace,Consolas,monospace;background:color-mix(in srgb,var(--ink) 9%,transparent);padding:1px 5px;border-radius:4px}
+kbd{border:1px solid var(--line);border-bottom-width:2px}
+main,.top,.foot{max-width:1180px;margin:0 auto}
+.band{padding:clamp(14px,2.2vw,26px) max(3vw,16px)}
+.small{color:var(--mute);font-size:14px}
+
+.top{padding-top:clamp(20px,3.5vw,40px)}
+.back{font-weight:600;text-decoration:none}
+.kicker{margin:14px 0 6px;font:600 14px Barlow,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.top h1{font-size:clamp(32px,4.6vw,52px)}
+.lead{margin:12px 0 0;color:var(--mute);max-width:78ch}
+.phases{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.phases a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;text-decoration:none;color:var(--ink);font-weight:500}
+.phases a b{color:var(--red);margin-right:2px}
+
+.vid video{width:100%;max-width:960px;display:block;border-radius:12px;background:#000;aspect-ratio:16/9}
+.pl{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:9px;background:var(--red);color:#fff;font-size:22px}
+
+.step{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(14px,2.4vw,28px);align-items:start;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2vw,22px);margin-bottom:14px}
+.step.nofig{grid-template-columns:minmax(0,1fr)}
+.step.nofig .txt{max-width:80ch}
+@media(max-width:860px){.step{grid-template-columns:minmax(0,1fr)}}
+.sh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.no{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--card);font:700 15px Barlow,sans-serif}
+.done{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);cursor:pointer;user-select:none}
+.done input{width:18px;height:18px;accent-color:var(--go)}
+.step.ok{border-color:var(--go);box-shadow:inset 4px 0 0 var(--go)}
+.txt ul,.txt ol{margin:6px 0 0;padding-left:22px}
+.txt li{margin:4px 0}
+.txt p{margin:6px 0}
+
+.fig{margin:0}
+.pic{padding:12px;border:1px solid var(--line);border-radius:8px;overflow-x:auto;overflow-y:hidden;background:#fff;-webkit-overflow-scrolling:touch}
+.pic .in{position:relative}
+@media(max-width:620px){.pic .in{min-width:var(--mw,0)}}
+.pic img{display:block;width:100%;height:auto}
+.mk{position:absolute;border:3px solid var(--red);border-radius:5px;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+.mk b{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;
+  font:800 13px/24px Barlow,sans-serif;text-align:center;border:2px solid #fff}
+figcaption{margin-top:8px;font-size:14px;color:var(--mute)}
+.swipe{display:none;font-size:13px;color:var(--mute);margin-top:4px}
+@media(max-width:620px){.swipe{display:block}}
+.kind{display:inline-block;font:700 12px Barlow,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:2px 9px;border-radius:999px;margin-bottom:6px}
+.kind.shot{background:#d3f9d8;color:#1b5e20}
+.kind.ve{background:#fff4e6;color:#a34f00}
+.lg{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px}
+.lg b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;margin-right:3px}
+
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px Barlow,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.reg{margin-top:10px;font-size:15px;border:1px solid var(--line);border-radius:8px;border-collapse:separate;border-spacing:0;overflow:hidden}
+.reg td:first-child{font:600 14px ui-monospace,Consolas,monospace;white-space:nowrap}
+.reg td:last-child{white-space:nowrap}
+@media(max-width:600px){.reg{font-size:14px}.reg th,.reg td{padding:7px 8px}.reg td:first-child{white-space:normal;font-size:13px}}
+.reg tr:last-child td{border-bottom:0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{font-weight:600;white-space:nowrap}
+@media(max-width:600px){.tbl td:first-child{white-space:normal}}
+.reset{margin-top:14px;font:600 14px Barlow,sans-serif;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.foot p{margin:0;border-top:1px solid var(--line);padding-top:14px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.step.wide{grid-template-columns:minmax(0,1fr)}
+#b0 .txt ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2px 24px}
+.step.wide .txt{max-width:90ch}
+.see,.fix{margin:10px 0 0;padding:8px 12px;border-radius:8px;font-size:15px}
+.see{background:color-mix(in srgb,var(--go) 12%,transparent);border-left:4px solid var(--go)}
+.fix{background:color-mix(in srgb,var(--warn) 13%,transparent);border-left:4px solid var(--warn)}
+.txt ol ul{margin-top:4px}
+.reg.mini{margin:8px 0 4px;width:auto;font-size:14px}
+.reg.mini td{padding:4px 10px;font:500 13.5px ui-monospace,Consolas,monospace}
+.reg.mini td:nth-child(odd){color:var(--mute);text-align:right}
+.kind.mau{background:#d0ebff;color:#1864ab}

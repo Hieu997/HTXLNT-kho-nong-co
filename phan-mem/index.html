@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cài driver, XDPPro, TouchWin và cách dùng TouchWin · HTXLNT kho nông cơ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="band top">
+  <a class="back" href="../">← Trang chính</a>
+  <p class="kicker">Laptop Windows 10/11 · XDPPro cho PLC XD3-48R-E · TouchWin cho màn TG765-MT</p>
+  <h1>Cài driver, phần mềm và cách dùng TouchWin</h1>
+  <p class="lead">Hai phần mềm, hai driver: <b>XDPPro</b> nạp PLC, <b>TouchWin</b> làm và nạp màn TG765-MT. Làm A đến C một lần trên laptop; D đến F là cách dùng TouchWin, có ví dụ đúng địa chỉ của tủ này. Làm xong thì sang trang <a href="../nap-plc/">Nạp PLC và màn</a>. Hình có nhãn cam là hình vẽ minh họa theo sổ tay Xinje, chữ trên máy có thể khác một chút.</p>
+  <nav class="phases"><a href="#a"><b>A</b> Tải phần mềm</a><a href="#b"><b>B</b> XDPPro và driver PLC</a><a href="#c"><b>C</b> TouchWin và driver màn</a><a href="#d"><b>D</b> Làm quen TouchWin</a><a href="#e"><b>E</b> Ví dụ đặt đối tượng</a><a href="#f"><b>F</b> Lưu, thử, nạp</a></nav>
+</header>
+<main>
+<section class="band vid">
+  <h2>Video 15 bước</h2>
+  <video controls preload="metadata" playsinline poster="video/anh-bia.jpg" src="video/cai-va-dung-phan-mem.mp4"></video>
+  <p class="small">Video không có tiếng, chữ chạy ở đáy. <a href="video/cai-va-dung-phan-mem.mp4" download>Tải video về máy</a>.</p>
+</section>
+<section class="band phase" id="a"><h2><span class="pl">A</span>Tải phần mềm</h2><article class="step nofig" id="a1"><div class="txt"><div class="sh"><span class="no">1</span><h3>Tải đúng phần mềm</h3><label class="done"><input type="checkbox" data-step="a1"> Đã làm</label></div>
+<ol>
+<li>Vào trang tiếng Anh của Xinje (xinje.com), mục tải về phần mềm (Download → Software).</li>
+<li>Tải 2 bộ:
+  <ul>
+  <li><b>XDPPro</b>: cho PLC dòng XD/XL. Không lấy XCPPro (dòng XC).</li>
+  <li><b>TouchWin</b> (TouchWin Edit Tool) cho màn dòng <b>TG</b>. Không lấy <b>TouchWin Pro</b>: bản đó cho màn đời mới dòng TS. Xinje ghi màn TG765-ET cần TouchWin bản 2.D trở lên; lấy bản mới nhất là chắc.</li>
+  </ul></li>
+<li>Thấy kèm gói driver USB cho màn (tên dạng <i>TH/TG HMI USB driver</i>) thì tải luôn.</li>
+<li>Lưu vào <code>C:\HTXLNT\phan-mem</code>. File nén: chuột phải → <b>Extract All</b>.</li>
+</ol><p class="see"><b>Đúng là thấy:</b> Thư mục C:\HTXLNT\phan-mem có 2 thư mục đã giải nén, mỗi thư mục có file setup.exe.</p><p class="fix"><b>Nếu không:</b> Trình duyệt chặn file tải về: bấm Keep. Không tìm thấy bản tiếng Anh: hỏi đại lý Xinje gửi bộ cài.</p></div></article></section><section class="band phase" id="b"><h2><span class="pl">B</span>XDPPro và driver PLC</h2><article class="step wide" id="b1"><div class="txt"><div class="sh"><span class="no">2</span><h3>Cài XDPPro</h3><label class="done"><input type="checkbox" data-step="b1"> Đã làm</label></div>
+<ol>
+<li>Mở thư mục XDPPro, <b>chuột phải setup.exe → Run as administrator</b>. Windows hỏi quyền: Yes.</li>
+<li>Chọn đồng ý điều khoản → Next. Thư mục cài để mặc định → Next → Install.</li>
+<li>Bấm Finish. Biểu tượng XDPPro hiện ngoài màn hình.</li>
+<li>Mở XDPPro thử một lần: File → New → chọn XD3-48R-E → đóng, không cần lưu.</li>
+</ol><p class="see"><b>Đúng là thấy:</b> Mở XDPPro thấy thanh menu File, Edit, Search, View, Online, Configure, Option.</p><p class="fix"><b>Nếu không:</b> Báo thiếu quyền hoặc cài lỗi giữa chừng: tắt phần mềm diệt virus tạm thời, chạy lại bằng Run as administrator.</p></div><figure class="fig"><div class="pic"><div class="in" style="--mw:760px"><img src="img/cai-dat.svg" width="940" height="300" alt="Bộ cài 4 bước"></div></div><span class="swipe">Kéo ngang để xem hết hình →</span><figcaption><span class="kind ve">Hình minh họa · chữ trên máy có thể khác</span><ol class=lg><li><b>1</b> Run as administrator</li><li><b>2</b> Đồng ý</li><li><b>3</b> Thư mục mặc định</li><li><b>4</b> Finish</li></ol></figcaption></figure></article><article class="step" id="b2"><div class="txt"><div class="sh"><span class="no">3</span><h3>Nhận driver USB của PLC</h3><label class="done"><input type="checkbox" data-step="b2"> Đã làm</label></div>
+<ol>
+<li>PLC có điện. Cắm cáp USB từ laptop vào cổng USB của PLC.</li>
+<li>Chuột phải nút Start → <b>Device Manager</b>. Driver của PLC cài kèm XDPPro, thường Windows tự nhận.</li>
+<li>Thấy <b>Unknown device</b> có dấu chấm than vàng: làm như bước <i>Cài driver USB của màn</i> ở phần C, nhưng chọn thư mục cài XDPPro.</li>
+<li>Kiểm cuối cùng bằng XDPPro: bước <a href="../nap-plc/#c1">Cài cổng USB</a> báo kết nối thành công.</li>
+</ol><p class="see"><b>Đúng là thấy:</b> Device Manager không còn dòng nào có dấu chấm than vàng khi cắm cáp.</p><p class="fix"><b>Nếu không:</b> Rút ra cắm vào mà danh sách không đổi: cáp chỉ có dây nguồn, thay cáp khác.</p></div><figure class="fig"><div class="pic"><div class="in"><img src="img/ket-noi.svg" width="900" height="400" alt="Laptop nối cáp USB vào PLC"></div></div><figcaption><span class="kind ve">Hình minh họa · chữ trên máy có thể khác</span><ol class=lg><li><b>1</b> Laptop</li><li><b>2</b> Cáp USB</li><li><b>3</b> Cổng USB của PLC</li></ol></figcaption></figure></article></section><section class="band phase" id="c"><h2><span class="pl">C</span>TouchWin và driver màn</h2><article class="step wide" id="c1"><div class="txt"><div class="sh"><span class="no">4</span><h3>Cài TouchWin</h3><label class="done"><input type="checkbox" data-step="c1"> Đã làm</label></div>
+<ol>
+<li>Có gói driver USB của màn riêng thì <b>cài driver trước</b>, rồi mới cài TouchWin.</li>
+<li>Mở thư mục TouchWin, <b>chuột phải setup.exe → Run as administrator</b>.</li>
+<li>Chọn <i>I accept this agreement</i> → Next. Bản cũ hỏi tên, công ty, số serial: số serial có trong file <code>serial_no.txt</code> ở thư mục bộ cài.</li>
+<li>Thư mục cài để mặc định → Next → Install → Finish.</li>
+<li>Mở TouchWin thử một lần: thấy thanh menu File, Edit, View, Part, Tool, Window, Help.</li>
+</ol><p class="see"><b>Đúng là thấy:</b> Mở TouchWin thấy 7 menu File, Edit, View, Part, Tool, Window, Help.</p><p class="fix"><b>Nếu không:</b> Mở lên chữ Trung: gỡ ra, tải bản ở trang tiếng Anh của Xinje.</p></div><figure class="fig"><div class="pic"><div class="in" style="--mw:760px"><img src="img/cai-dat.svg" width="940" height="300" alt="Bộ cài 4 bước"></div></div><span class="swipe">Kéo ngang để xem hết hình →</span><figcaption><span class="kind ve">Hình minh họa · chữ trên máy có thể khác</span></figcaption></figure></article><article class="step" id="c2"><div class="txt"><div class="sh"><span class="no">5</span><h3>Cài driver USB của màn</h3><label class="done"><input type="checkbox" data-step="c2"> Đã làm</label></div>
+<ol>
+<li>Màn TG765-MT có điện. Cáp USB-A ↔ USB-B cắm vào cổng <b>USB-B</b> ở mặt sau màn.</li>
+<li>Chuột phải Start → <b>Device Manager</b>.</li>
+<li>Windows tự nhận thì xong: trong <i>Universal Serial Bus controllers</i> có thiết bị USB của màn (tên dạng <i>TH USB Device</i>).</li>
+<li>Không tự nhận, thấy <b>Unknown device</b> có dấu chấm than vàng:
+  <ol type="a">
+  <li>Chuột phải dòng đó → <b>Update driver</b>.</li>
+  <li><b>Browse my computer for drivers</b>.</li>
+  <li><b>Browse…</b> → chọn thư mục driver (trong gói driver tải về, hoặc trong thư mục cài TouchWin). Tick <b>Include subfolders</b>.</li>
+  <li><b>Next</b>, chờ báo cài xong. Tắt mở nguồn màn, cắm lại cáp.</li>
+  </ol></li>
+</ol><p class="see"><b>Đúng là thấy:</b> Không còn dấu chấm than vàng; TouchWin nạp được xuống màn ở bước Nạp.</p><p class="fix"><b>Nếu không:</b> Driver có thư mục chia theo Windows (Win7, Win7 64…): laptop Windows 10/11 64 bit thì thử thư mục 64 bit. Windows từ chối vì driver không có chữ ký: tải bản TouchWin, driver mới nhất, hoặc xin đại lý Xinje driver cho Windows 10/11.</p></div><figure class="fig"><div class="pic"><div class="in" style="--mw:640px"><img src="img/driver.svg" width="900" height="420" alt="Device Manager cài driver bằng tay"></div></div><span class="swipe">Kéo ngang để xem hết hình →</span><figcaption><span class="kind ve">Hình minh họa · chữ trên máy có thể khác</span><ol class=lg><li><b>1</b> Thiết bị lạ</li><li><b>2</b> Update driver</li><li><b>3</b> Browse my computer</li><li><b>4</b> Thư mục driver</li><li><b>5</b> Next</li></ol></figcaption></figure></article></section><section class="band phase" id="d"><h2><span class="pl">D</span>Làm quen TouchWin</h2><article class="step wide" id="d1"><div class="txt"><div class="sh"><span class="no">6</span><h3>Các vùng trên màn hình TouchWin</h3><label class="done"><input type="checkbox" data-step="d1"> Đã làm</label></div>
+<ol>
+<li><b>Thanh menu</b>: File (mới, mở, lưu, cài đặt, nạp, mô phỏng), Edit, View, Part (đối tượng), Tool (tùy chọn), Window, Help.</li>
+<li><b>Thanh công cụ chuẩn</b>: mới, mở, lưu, chép, dán, hoàn tác, nạp, mô phỏng.</li>
+<li><b>Thanh đối tượng</b>: Text (chữ), Lamp (đèn), Button (nút), Lamp button (nút có đèn), Screen jump (chuyển trang), Digital display (hiển thị số), Digital input (ô nhập số)…</li>
+<li><b>Cây dự án</b>: danh sách các trang (Screen), cửa sổ con (Window), báo động.</li>
+<li><b>Vùng vẽ</b>: khung màn 800 × 480 của TG765. Kéo thả đối tượng vào đây.</li>
+<li><b>Thanh trạng thái</b>: loại màn, thiết bị ở cổng PLC, tọa độ chuột.</li>
+</ol></div><figure class="fig"><div class="pic"><div class="in" style="--mw:760px"><img src="img/tw-man-hinh.svg" width="960" height="560" alt="Màn hình chính TouchWin"></div></div><span class="swipe">Kéo ngang để xem hết hình →</span><figcaption><span class="kind ve">Hình minh họa · chữ trên máy có thể khác</span><ol class=lg><li><b>1</b> Thanh menu</li><li><b>2</b> Thanh công cụ</li><li><b>3</b> Thanh đối tượng</li><li><b>4</b> Cây dự án</li><li><b>5</b> Vùng vẽ 800 × 480</li><li><b>6</b> Thanh trạng thái</li></ol></figcaption></figure></article><article class="step" id="d2"><div class="txt"><div class="sh"><span class="no">7</span><h3>Tạo dự án, thêm trang</h3><label class="done"><input type="checkbox" data-step="d2"> Đã làm</label></div>
+<ol>
+<li><b>File → New</b>: loại màn <b>TG765-MT</b>; cổng PLC: <b>Xinje XD series</b>, 19200, 8, Even, 1; Download port: không dùng; đặt tên → Finish.</li>
+<li>Thêm trang: chuột phải mục <b>Screen</b> ở cây dự án → <b>Insert</b>. Ô <i>Screen number</i> gõ số, <i>Screen name</i> gõ tên.</li>
+<li>Đặt đúng số trang để nút chuyển trang khớp: 1 Tổng quan · 2 Motor · 3 Cài đặt · 4 Lịch bùn lần 1–10 · 5 Báo lỗi · 6 Vào / ra · 7 Lịch bùn lần 11–20.</li>
+<li>Bấm đúp tên trang ở cây dự án để mở trang đó ra vùng vẽ.</li>
+</ol><p class="see"><b>Đúng là thấy:</b> Cây dự án có đủ 7 trang đúng số.</p></div><figure class="fig"><div class="pic"><div class="in" style="--mw:620px"><img src="img/tw-moi.svg" width="820" height="460" alt="TouchWin tạo dự án mới"></div></div><span class="swipe">Kéo ngang để xem hết hình →</span><figcaption><span class="kind ve">Hình minh họa · chữ trên máy có thể khác</span><ol class=lg><li><b>1</b> TG765-MT</li><li><b>2</b> Xinje XD series</li><li><b>3</b> 19200 · 8 · Even · 1</li><li><b>4</b> Download port: không dùng</li></ol></figcaption></figure></article><article class="step nofig" id="d3"><div class="txt"><div class="sh"><span class="no">8</span><h3>Cách đặt một đối tượng</h3><label class="done"><input type="checkbox" data-step="d3"> Đã làm</label></div>
+<ol>
+<li>Bấm biểu tượng đối tượng trên thanh đối tượng, hoặc menu <b>Part</b>.</li>
+<li>Bấm vào vùng vẽ để đặt. Kéo các chấm ở góc để đổi cỡ. Bấm chuột phải hoặc <kbd>Esc</kbd> để thôi đặt.</li>
+<li><b>Bấm đúp</b> đối tượng (hoặc chuột phải → <b>Attribute</b>) để mở thuộc tính.</li>
+<li>Thẻ <b>Object</b>: <i>Station</i> chọn thiết bị Xinje XD, trạm <b>1</b>; <i>Object</i> chọn loại (X, Y, M, D, HD, HM) và số địa chỉ.</li>
+<li>Các thẻ khác: Display (kiểu số), Font (chữ), Color (màu), Position (vị trí, cỡ). OK.</li>
+<li>Chép: chọn đối tượng → Copy → Paste, rồi sửa địa chỉ. Canh thẳng hàng: chọn từ 2 đối tượng trở lên → nút Align trên thanh chỉnh hình.</li>
+<li>Thanh 6 nút ở đáy: đặt kiểu <b>Public unit</b> để hiện trên mọi trang, khỏi chép từng trang.</li>
+</ol><p class="see"><b>Đúng là thấy:</b> Bấm đúp đối tượng mở được hộp thuộc tính có thẻ Object.</p></div></article></section><section class="band phase" id="e"><h2><span class="pl">E</span>Ví dụ đặt đối tượng</h2><article class="step" id="e1"><div class="txt"><div class="sh"><span class="no">9</span><h3>Ví dụ 1: đèn motor đang chạy</h3><label class="done"><input type="checkbox" data-step="e1"> Đã làm</label></div>
+<ol>
+<li>Mở trang 1 Tổng quan. Đặt một <b>Lamp</b> cạnh hình bơm hố gom.</li>
+<li>Thẻ Object: trạm 1, Xinje XD, đối tượng <b>X15</b> (phản hồi contactor bơm hố gom).</li>
+<li>Thẻ Lamp: tắt màu xám, bật màu xanh lá. Gõ chữ <i>P1</i>.</li>
+<li>Đèn lỗi: đặt thêm một Lamp đối tượng <b>M1</b>, bật màu đỏ, thẻ Twinkle cho nhấp nháy, đặt chồng lên.</li>
+<li>Làm tương tự 10 motor còn lại theo bảng ở trang tủ PLC (X16–X25, X30, X31; lỗi M2–M11).</li>
+</ol></div><figure class="fig"><div class="pic"><div class="in" style="--mw:560px"><img src="img/tw-den.svg" width="780" height="380" alt="Thuộc tính đèn X15"></div></div><span class="swipe">Kéo ngang để xem hết hình →</span><figcaption><span class="kind ve">Hình minh họa · chữ trên máy có thể khác</span><ol class=lg><li><b>1</b> Trạm 1 · Xinje XD</li><li><b>2</b> Đối tượng X15</li></ol></figcaption></figure></article><article class="step nofig" id="e2"><div class="txt"><div class="sh"><span class="no">10</span><h3>Ví dụ 2: hiển thị giờ chạy</h3><label class="done"><input type="checkbox" data-step="e2"> Đã làm</label></div>
+<ol>
+<li>Mở trang 2 Motor. Đặt một <b>Digital display</b> ở dòng Bơm hố gom, cột Giờ chạy.</li>
+<li>Thẻ Object: trạm 1, đối tượng <b>HD100</b>, kiểu dữ liệu một word (16 bit).</li>
+<li>Thẻ Display: kiểu Decimal (số thập phân), độ dài 5 chữ số.</li>
+<li>Đặt một <b>Text</b> chữ <i>h</i> ngay sau ô số.</li>
+<li>Các motor khác: HD102, HD104 … HD120 (cách 2). Số lần chạy: HD130–HD140.</li>
+</ol></div></article><article class="step" id="e3"><div class="txt"><div class="sh"><span class="no">11</span><h3>Ví dụ 3: ô nhập phút luân phiên</h3><label class="done"><input type="checkbox" data-step="e3"> Đã làm</label></div>
+<ol>
+<li>Mở trang 3 Cài đặt. Đặt một <b>Digital input</b> cạnh chữ <i>Bơm điều hòa A ↔ B</i>.</li>
+<li>Thẻ Object: <i>operate object</i> (ô ghi) và <i>watch object</i> (ô đọc) đều là <b>HD0</b>, trạm 1.</li>
+<li>Thẻ Input: giới hạn (Setting of the range) <b>1</b> đến <b>600</b>; bật bàn phím bật lên (Popup keyboard).</li>
+<li>Mật khẩu mức <b>2</b> (xem trang Nạp PLC và màn, phần H).</li>
+<li>Thêm chữ <i>phút</i> phía sau. Các ô khác theo bảng giới hạn: HD1 10–1440, HD2/HD3 5–600, HD20 0–23…</li>
+</ol><p class="see"><b>Đúng là thấy:</b> Off-line simulation: gõ 700 vào ô HD0 bị chặn.</p></div><figure class="fig"><div class="pic"><div class="in" style="--mw:600px"><img src="img/tw-o-nhap.svg" width="780" height="400" alt="Thuộc tính ô nhập HD0"></div></div><span class="swipe">Kéo ngang để xem hết hình →</span><figcaption><span class="kind ve">Hình minh họa · chữ trên máy có thể khác</span><ol class=lg><li><b>1</b> Password</li><li><b>2</b> Mức 2</li><li><b>3</b> Giới hạn 1–600</li></ol></figcaption></figure></article><article class="step" id="e4"><div class="txt"><div class="sh"><span class="no">12</span><h3>Ví dụ 4: nút bật/tắt lịch, nút chuyển trang</h3><label class="done"><input type="checkbox" data-step="e4"> Đã làm</label></div>
+<ol>
+<li>Trang 4 Lịch bùn: mỗi dòng Lần n đặt một <b>Lamp button</b>, đối tượng <b>HM(19+n)</b> (lần 1 là HM20), kiểu bấm <b>reverse</b>: bấm bật, bấm lại tắt.</li>
+<li>Trang 3: nút <i>Lấy giờ hiện tại</i> M103 và <i>Ghi vào PLC</i> M102, kiểu <b>ON instant</b> (nhấn nhả).</li>
+<li>Thanh đáy: 6 nút <b>Screen jump</b>, Screen ID 1 đến 6, chế độ <b>log on</b> (không hỏi mật khẩu). Trang 4 thêm nút sang trang 7 (lần 11–20) và trang 7 có nút quay về trang 4.</li>
+<li>Nút Đăng nhập: Screen jump tới màn <b>60001</b> (màn nhập mật khẩu có sẵn).</li>
+</ol></div><figure class="fig"><div class="pic"><div class="in" style="--mw:660px"><img src="img/tw-nut.svg" width="900" height="380" alt="Nút HM20 kiểu reverse và nút chuyển trang"></div></div><span class="swipe">Kéo ngang để xem hết hình →</span><figcaption><span class="kind ve">Hình minh họa · chữ trên máy có thể khác</span><ol class=lg><li><b>1</b> HM20</li><li><b>2</b> reverse</li><li><b>3</b> Screen ID</li><li><b>4</b> log on</li></ol></figcaption></figure></article><article class="step nofig" id="e5"><div class="txt"><div class="sh"><span class="no">13</span><h3>Ví dụ 5: chữ cố định, tiếng Việt</h3><label class="done"><input type="checkbox" data-step="e5"> Đã làm</label></div>
+<ol>
+<li>Tiêu đề, tên motor, tên bể: dùng đối tượng <b>Text</b>.</li>
+<li>Thẻ Font: chọn font có dấu tiếng Việt (Arial, Tahoma). Cỡ chữ tối thiểu 14 để đọc được qua ô kính cửa ngoài.</li>
+<li>Chạy off-line simulation và xem trên màn thật: dấu tiếng Việt phải hiện đúng. Bị lỗi ô vuông hay mất dấu thì đổi font, hoặc viết không dấu.</li>
+<li>Trang 5 Báo lỗi: chữ báo cho từng bit M50–M54, M1–M11, M61–M71 lấy đúng như bảng ở trang tủ PLC.</li>
+</ol><p class="fix"><b>Nếu không:</b> Dấu tiếng Việt lỗi trên màn thật dù đúng trên laptop: đổi font khác rồi nạp lại.</p></div></article></section><section class="band phase" id="f"><h2><span class="pl">F</span>Lưu, thử, nạp</h2><article class="step nofig" id="f1"><div class="txt"><div class="sh"><span class="no">14</span><h3>Lưu và chạy thử trên laptop</h3><label class="done"><input type="checkbox" data-step="f1"> Đã làm</label></div>
+<ol>
+<li><kbd>Ctrl</kbd>+<kbd>S</kbd> thường xuyên. Mỗi ngày làm xong: <b>File → Save As</b> tên có ngày, chép sang USB.</li>
+<li><b>File → off-line simulation</b>: không cần PLC, số đều bằng 0.</li>
+<li>Bấm qua đủ 6 nút đáy. Bấm ô nhập: bàn phím bật lên, <b>ENT</b> xác nhận, <b>CLR</b> xóa, <b>ESC</b> thoát.</li>
+<li>Đóng cửa sổ mô phỏng, sửa chỗ sai, lưu.</li>
+</ol><p class="see"><b>Đúng là thấy:</b> Chuyển đủ 6 trang, ô nhập ngoài giới hạn bị chặn.</p></div></article><article class="step nofig" id="f2"><div class="txt"><div class="sh"><span class="no">15</span><h3>Nạp xuống màn</h3><label class="done"><input type="checkbox" data-step="f2"> Đã làm</label></div>
+<ol>
+<li>Cắm cáp USB-B vào màn. Lần đầu: <b>Tool → Option</b>, cổng nạp (Download port) chọn <b>USB</b>.</li>
+<li><b>File → Download</b>. Không chọn Complete download.</li>
+<li>Chi tiết, cách thử tại tủ, mật khẩu, tắt màn sau 1 phút: trang <a href="../nap-plc/#i1">Nạp PLC và màn</a>, phần H và I.</li>
+</ol></div></article></section>
+<section class="band">
+  <h2>Lỗi thường gặp</h2>
+  <div class="tbl"><table><thead><tr><th>Hiện tượng</th><th>Cách xử lý</th></tr></thead><tbody><tr><td>Bộ cài báo thiếu quyền</td><td>Chuột phải setup.exe → Run as administrator. Tắt tạm phần mềm diệt virus.</td></tr><tr><td>Thiết bị lạ không nhận driver</td><td>Update driver → Browse → đúng thư mục driver, tick Include subfolders. Thử thư mục 64 bit.</td></tr><tr><td>Windows từ chối driver không có chữ ký</td><td>Tải bản phần mềm, driver mới nhất; hoặc xin đại lý Xinje driver cho Windows 10/11.</td></tr><tr><td>TouchWin mở lên chữ Trung</td><td>Gỡ ra, tải bộ cài ở trang tiếng Anh của Xinje.</td></tr><tr><td>Mô phỏng số đều bằng 0</td><td>Bình thường: off-line simulation không có PLC.</td></tr><tr><td>Dấu tiếng Việt lỗi trên màn</td><td>Đổi font (Arial, Tahoma) hoặc viết không dấu, nạp lại.</td></tr></tbody></table></div>
+  <p class="small">Tên mục theo sổ tay TouchWin và XDPPro bản tiếng Anh của Xinje; bản phần mềm của bạn có thể ghi khác một chút. Bảng đối tượng, địa chỉ đầy đủ của 6 trang màn: mục Làm màn hình trong TouchWin ở trang tủ PLC.</p>
+  <button type="button" class="reset" id="reset">Bỏ hết dấu Đã làm</button>
+</section>
+</main>
+<footer class="band foot"><p><a href="../">← Về trang chính</a></p></footer>
+<script src="js/app.js"></script>
+</body>
+</html>

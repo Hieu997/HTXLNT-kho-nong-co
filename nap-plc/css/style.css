@@ -47,6 +47,7 @@ main,.top,.foot{max-width:1180px;margin:0 auto}
 .fig{margin:0}
 .pic{padding:12px;border:1px solid var(--line);border-radius:8px;overflow-x:auto;overflow-y:hidden;background:#fff;-webkit-overflow-scrolling:touch}
 .pic .in{position:relative}
+@media(max-width:620px){.pic .in{min-width:var(--mw,0)}}
 .pic img{display:block;width:100%;height:auto}
 .mk{position:absolute;border:3px solid var(--red);border-radius:5px;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
 .mk b{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;
