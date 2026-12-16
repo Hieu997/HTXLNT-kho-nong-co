@@ -160,7 +160,7 @@
     <div>
       <h3>Tại tủ, trên màn TG765</h3>
       <ol class="steps">
-        <li>Mở cửa ngoài, bấm <b>Cài đặt</b> hoặc <b>Lịch bùn</b> ở đáy màn, nhập mật khẩu cấp 2. Rời 2 trang này, sau 5 phút, hoặc khi màn tự tắt (1 phút không chạm) là tự khóa lại. Màn đang tối thì chạm vào giữa màn cho sáng trước.</li>
+        <li>Mở cửa ngoài, bấm <b>Cài đặt</b> hoặc <b>Lịch bùn</b> ở đáy màn, nhập mật khẩu cấp 2. Rời 2 trang này hoặc khi màn tự tắt (1 phút không chạm) là tự khóa lại. Màn đang tối thì chạm vào giữa màn cho sáng trước.</li>
         <li><b>Lịch bùn:</b> bấm <b>Lần 1–10</b> hoặc <b>Lần 11–20</b>. Mỗi dòng tick <b>Bật</b>, nhập giờ : phút bắt đầu và số phút chạy (1–240). Dòng trên cùng cho biết đang bật mấy lần, tổng phút mỗi ngày, lần tới lúc mấy giờ. Sửa xong có hiệu lực ngay.</li>
         <li><b>Chỉnh giờ:</b> trang Cài đặt, ô <b>Đồng hồ PLC</b>. Bấm <b>Lấy giờ hiện tại</b>, sửa ô cần đổi (ngày / tháng / năm, thứ, giờ : phút : giây), bấm <b>Ghi vào PLC</b>. Giờ cạnh chữ Đồng hồ PLC đổi theo ngay.</li>
         <li>Ô nào ngoài giới hạn thì màn báo đỏ và PLC không ghi. Ngày 31 của tháng chỉ có 30 ngày thì PLC không chặn được, nhập cẩn thận.</li>
@@ -201,7 +201,7 @@
   <ul class="logic">
     <li>TouchWin có 9 cấp mật khẩu, cấp cao dùng được cho mọi đối tượng cấp thấp hơn. Gán cấp cho từng ô nhập số, nút bit trên trang Cài đặt.</li>
     <li>Khi tải dự án xuống màn, <b>không chọn "Tải tất cả" (Download all)</b>: màn chỉ cho tải dự án ngược lên máy tính khi lúc nạp có chọn mục này (Có khả năng cao, theo sổ tay màn TH của Xinje; kiểm lại trên bản TouchWin bạn dùng).</li>
-    <li>Màn mô phỏng ở cửa tủ đã làm sẵn khóa này: trang Cài đặt khóa, nhập mật khẩu cấp 2 mới sửa được, tự khóa lại sau 5 phút, khi chuyển trang hoặc khi màn tự tắt, sai 5 lần thì chặn nhập 60 giây. Mật khẩu mẫu <b>2580</b> chỉ để thử; trên màn thật đặt mật khẩu khác.</li>
+    <li>Màn mô phỏng ở cửa tủ đã làm sẵn khóa này: trang Cài đặt khóa, nhập mật khẩu cấp 2 mới sửa được, tự khóa lại khi chuyển trang hoặc khi màn tự tắt (mô phỏng còn khóa thêm sau 5 phút), sai 5 lần thì chặn nhập 60 giây. Mật khẩu mẫu <b>2580</b> chỉ để thử; trên màn thật đặt mật khẩu khác.</li>
   </ul>
   <h3>3 · Tủ và đường truyền</h3>
   <ul class="logic">
@@ -255,7 +255,7 @@
     <tr><td>Trạng thái</td><td>X15–X25, X30, X31 · M1–M11</td><td>Đèn chữ "Đang chạy" · đèn chữ đỏ "Lỗi"</td></tr>
     <tr><td>Giờ chạy</td><td>HD100, HD102 … HD120</td><td>Hiển thị số, 16 bit, đơn vị h</td></tr>
     <tr><td>Số lần chạy</td><td>HD130–HD140</td><td>Hiển thị số</td></tr>
-    <tr><th rowspan="10" scope="rowgroup">3 · Cài đặt</th><td>Đăng nhập cấp 2 · đăng xuất</td><td>–</td><td>Nút đăng nhập có sẵn của TouchWin; mọi ô nhập, nút bit trên trang 3 và 4 đặt mức mật khẩu 2; tự đăng xuất sau 5 phút, hoặc khi màn tự tắt</td></tr>
+    <tr><th rowspan="10" scope="rowgroup">3 · Cài đặt</th><td>Đăng nhập cấp 2 · đăng xuất</td><td>–</td><td>Nút đăng nhập có sẵn của TouchWin; mọi ô nhập, nút bit trên trang 3 và 4 đặt mức mật khẩu 2; tự khóa lại khi chuyển trang hoặc khi màn tự tắt (Screen save)</td></tr>
     <tr><td>Luân phiên bơm điều hòa · máy thổi khí · giới hạn chạy liền bơm hố gom · giới hạn bể khử trùng cao liền</td><td>HD0 · HD1 · HD2 · HD3</td><td>Ô nhập số, giới hạn 1–600 · 10–1440 · 5–600 · 5–600 phút</td></tr>
     <tr><td>Khuấy: giờ, phút bắt đầu</td><td>HD20, HD21</td><td>Ô nhập số: 0–23, 0–59</td></tr>
     <tr><td>Khuấy: cách mấy giờ, số lần/ngày, số phút</td><td>HD22, HD23, HD24</td><td>Ô nhập số: 1–12 (không để 0), 1–24, 1–120</td></tr>

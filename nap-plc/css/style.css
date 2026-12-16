@@ -76,5 +76,13 @@ th{font:600 13px Barlow,sans-serif;letter-spacing:.04em;text-transform:uppercase
 .foot p{margin:0;border-top:1px solid var(--line);padding-top:14px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .step.wide{grid-template-columns:minmax(0,1fr)}
-.step.wide .txt{max-width:none}
-.step.wide .txt ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2px 24px}
+#b0 .txt ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2px 24px}
+.step.wide .txt{max-width:90ch}
+.see,.fix{margin:10px 0 0;padding:8px 12px;border-radius:8px;font-size:15px}
+.see{background:color-mix(in srgb,var(--go) 12%,transparent);border-left:4px solid var(--go)}
+.fix{background:color-mix(in srgb,var(--warn) 13%,transparent);border-left:4px solid var(--warn)}
+.txt ol ul{margin-top:4px}
+.reg.mini{margin:8px 0 4px;width:auto;font-size:14px}
+.reg.mini td{padding:4px 10px;font:500 13.5px ui-monospace,Consolas,monospace}
+.reg.mini td:nth-child(odd){color:var(--mute);text-align:right}
+.kind.mau{background:#d0ebff;color:#1864ab}
