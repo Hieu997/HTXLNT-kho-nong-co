@@ -14,6 +14,7 @@ Mở `index.html` (trang chính) để vào mọi phần: trang tủ PLC, tủ r
 | `tu-ro-le/` | Trang tủ rơ le đấu cứng |
 | `scada/` | Trang SCADA chỉ tiêu nước thải đầu ra, bản vẽ trạm đo AT-01, file Node-RED/Firebase |
 | `vo-tu/` | Trang kích thước vỏ tủ ngoài trời 2 lớp |
+| `nap-plc/` | Hướng dẫn nạp và sửa chương trình PLC từ laptop, ảnh chụp XDPPro và video |
 | `ban-ve/` | Bản vẽ PDF A3/A1 |
 | `tai-lieu/` | Hướng dẫn (Word), mua đầu dò AT-01 (Word), dự toán (Excel) |
 | `chuong-trinh-plc/` | Chương trình PLC 16/12/2026, đọc `DOC-TRUOC.txt` trước |
