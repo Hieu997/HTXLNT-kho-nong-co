@@ -1,0 +1,11 @@
+{
+  "rules": {
+    "scada": {
+      ".read": true,
+      ".write": false,
+      "hist": {
+        ".indexOn": ["t"]
+      }
+    }
+  }
+}

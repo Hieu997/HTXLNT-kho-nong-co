@@ -1,0 +1,7 @@
+# Giữ nguyên CRLF cho file nạp XDPPro
+*.txt -text
+*.csv -text
+*.ahk -text
+*.pdf binary
+*.docx binary
+*.xlsx binary

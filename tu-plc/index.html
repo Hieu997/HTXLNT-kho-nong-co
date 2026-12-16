@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tủ nước thải · PLC Xinje + màn TG765</title>
+<meta name="claude:search" content="Mô phỏng tủ điều khiển trạm xử lý nước thải dùng PLC Xinje XD3-48R-E và màn Xinje TG765: 11 motor gồm bơm theo phao, luân phiên bơm và máy thổi khí, lịch bơm bùn 20 lần mỗi ngày, lịch khuấy hóa chất, chỉnh đồng hồ PLC ngay trên màn. Có cửa tủ bấm được, màn hình cảm ứng có khóa mật khẩu, chương trình danh sách lệnh, sơ đồ đấu dây và bảng I/O. Giống tài liệu thiết kế tủ điện PLC kèm mô phỏng chạy thử.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="band top">
+  <h1>Tủ điều khiển xử lý nước thải · bản PLC Xinje</h1>
+  <p>PLC Xinje XD3-48R-E lo phần Tự động: luân phiên (bơm điều hòa, máy thổi khí), tự chạy thay khi một máy lỗi, lịch bơm bùn và lịch khuấy cài trên màn hình Xinje TG765 gắn ở cửa tủ. Vị trí Tay của công tắc, dừng khẩn, rơ le bảo vệ pha, rơ le nhiệt và đèn đỏ báo lỗi vẫn đấu cứng, nên PLC hỏng vẫn chạy tay được. Bấm các trang trên màn hình, xoay công tắc, nhấn dừng khẩn hoặc dùng bảng mô phỏng, rồi xem bản vẽ và chương trình đổi màu theo.</p>
+</header>
+
+<main class="band stage">
+  <section class="door" aria-label="Cửa tủ điện">
+    <div class="np-main">Tủ điều khiển trạm xử lý nước thải · 380V 3 pha</div>
+    <div class="toprow">
+      <div class="ph"><span class="lamp l1" id="ph1"></span><small>HL1 · L1</small></div>
+      <div class="ph"><span class="lamp l2" id="ph2"></span><small>HL2 · L2</small></div>
+      <div class="ph"><span class="lamp l3" id="ph3"></span><small>HL3 · L3</small></div>
+      <div class="es-wrap"><button type="button" class="estop" id="estop" aria-pressed="false" aria-label="Nút dừng khẩn cấp SB0"><span>Dừng<br>khẩn</span></button><small id="esTx">SB0 · bấm để nhấn, bấm lại để nhả</small></div>
+    </div>
+    <div class="hmi" id="hmi" aria-label="Màn hình Xinje TG765 trên cửa tủ"></div>
+    <div class="motors" id="doorMotors"></div>
+  </section>
+
+  <aside class="sim" aria-label="Bảng mô phỏng">
+    <h2>Bảng mô phỏng</h2>
+    <p class="clock"><span>Giờ trong mô phỏng</span><b id="simClock">--:--:--</b></p>
+    <div class="eng"><span>Mô phỏng chạy bằng</span>
+      <div class="seg" role="group" aria-label="Mô phỏng chạy bằng">
+        <button type="button" data-eng="il" aria-pressed="true">PLC ảo · file .txt</button><button type="button" data-eng="js" aria-pressed="false">Mô hình JS</button>
+      </div>
+    </div>
+    <p class="small" id="vpInfo">Đang nạp PLC ảo…</p>
+    <label class="fld">Tốc độ
+      <select id="speed">
+        <option value="1">×1 (thật)</option>
+        <option value="10">×10</option>
+        <option value="60" selected>×60 (1 phút = 1 giây)</option>
+        <option value="300">×300</option>
+        <option value="900">×900</option>
+      </select>
+    </label>
+    <div class="btns">
+      <button class="btn" type="button" id="skip10">Tua 10 phút</button>
+      <button class="btn" type="button" id="skipDts">Tua tới lịch bơm bùn</button>
+      <button class="btn" type="button" id="skipMx">Tua tới lịch khuấy</button>
+    </div>
+    <label class="fld col">Nước thải vào hố gom <b id="qinTx">3,0 m³/h</b>
+      <input type="range" id="qin" min="0" max="8" step="0.5" value="3">
+    </label>
+    <div class="lv"><span>Hố gom</span><i><b id="lvHg"></b></i><em id="lvHgTx"></em></div>
+    <div class="lv"><span>Bể điều hòa</span><i><b id="lvDh"></b></i><em id="lvDhTx"></em></div>
+    <div class="lv"><span>Bể khử trùng</span><i><b id="lvKt"></b></i><em id="lvKtTx"></em></div>
+    <p class="small">Thời gian luân phiên, lịch khuấy và đồng hồ PLC chỉnh ở trang <b>Cài đặt</b>; lịch bơm bùn 20 lần ở trang <b>Lịch bùn</b> trên màn hình. Hai trang này đang khóa, mật khẩu mẫu của mô phỏng là <b>2580</b>.</p>
+    <div class="idle-row"><p class="small">Màn tắt đèn nền sau 1 phút không chạm (giờ thật): <b id="hmiIdle">–</b></p><button class="btn" type="button" id="hmiSleep">Tắt màn ngay</button></div>
+    <p class="small">Chạm vào màn để sáng lại; trong mô phỏng lần chạm đó chỉ đánh thức. Màn tắt là trang Cài đặt, Lịch bùn khóa lại. Reset lỗi phải bấm thêm nút xác nhận.</p>
+    <h3>Nguồn điện</h3>
+    <label class="sw"><input type="checkbox" id="swCb" checked> CB tổng QF0 đóng</label>
+    <label class="sw warn"><input type="checkbox" id="swL3"> Mất pha L3</label>
+    <label class="sw warn"><input type="checkbox" id="swSeq"> Sai thứ tự pha</label>
+    <label class="sw warn"><input type="checkbox" id="swF5"> Cầu chì F5 đứt (PLC, màn mất nguồn)</label>
+    <label class="sw warn"><input type="checkbox" id="swCom"> Đứt cáp màn – PLC</label>
+    <label class="sw warn"><input type="checkbox" id="swStk"> Phao LS1 kẹt ở mức cao</label>
+    <label class="sw warn"><input type="checkbox" id="swStk3"> Phao LS3 (bể khử trùng) kẹt ở mức cao</label>
+    <h3>Quá tải (rơ le nhiệt nhảy)</h3>
+    <div class="olgrid" id="olGrid"></div>
+    <p class="small">Quá tải ở chế độ Tự động: sau 3 giây PLC báo lỗi trên màn, máy cặp (bơm điều hòa, máy thổi khí) tự chạy thay; 2 bơm cột lọc chạy song song nên bơm còn lại vẫn chạy. Nhả rơ le nhiệt xong, bấm Reset lỗi trên màn.</p>
+    <h3>Hỏng contactor</h3>
+    <label class="fld">Motor <select id="fMot"></select></label>
+    <label class="sw warn"><input type="checkbox" id="fCoil"> Cuộn hút bị đứt</label>
+    <label class="sw warn"><input type="checkbox" id="fWeld"> Tiếp điểm bị dính</label>
+    <h3>Theo dõi bên trong PLC ảo</h3>
+    <p class="small">Giống bảng Free Monitoring của XDPPro: bấm vào bit M, HM để bật, tắt; sửa số ở ô D, HD rồi nhấn Enter. X lấy từ công tắc, phao, contactor trên trang nên không sửa ở đây.</p>
+    <div class="vpadd"><input id="vpAddr" placeholder="VD: HD0, C0, T11, Y3" aria-label="Địa chỉ cần theo dõi" autocomplete="off"><button class="btn" type="button" id="vpAdd">Thêm</button></div>
+    <div class="vpwrap"><table class="vpw" id="vpWatch"></table></div>
+    <button class="btn wide" type="button" id="reset">Đặt lại mô phỏng (PLC ảo mới tinh)</button>
+  </aside>
+</main>
+
+<section class="band dwg">
+  <h2>Bản vẽ</h2>
+  <p class="lead">Dây có điện tô màu (đỏ: 220V điều khiển, xanh dương: tín hiệu 24V về PLC, màu pha: động lực), dây không có điện màu xám. Tiếp điểm đang đóng có vạch xanh lá ở giữa. Số nhỏ cạnh dây là số dây để đánh ống lồng.</p>
+  <h3>1 · Mạch động lực</h3>
+  <div class="scroll paper"><svg id="dPow" viewBox="0 0 1200 600" role="img" aria-label="Bản vẽ mạch động lực 11 motor"></svg></div>
+  <h3>2 · Nguồn, bảo vệ pha, PLC, nguồn 24V, màn hình</h3>
+  <div class="scroll paper"><svg id="dSup" viewBox="0 0 1200 430" role="img" aria-label="Bản vẽ nguồn, PLC và màn hình"></svg></div>
+  <h3>3 · Mạch 220V ngõ ra: PLC → công tắc → contactor</h3>
+  <div class="scroll paper"><svg id="dLad" viewBox="0 0 1200 1600" role="img" aria-label="Bản vẽ mạch 220V ngõ ra dạng thang"></svg></div>
+  <h3>4 · Ngõ vào PLC 24V</h3>
+  <div class="scroll paper"><svg id="dIn" viewBox="0 0 1200 1200" role="img" aria-label="Bản vẽ ngõ vào PLC 24V"></svg></div>
+  <h3>5 · Chương trình PLC dạng thang</h3>
+  <p class="lead">Đường xanh lá là dòng logic đang thông. Bản vẽ này khớp với danh sách lệnh ở mục "Chương trình gõ vào XDPPro" bên dưới.</p>
+  <div class="scroll paper"><svg id="dPrg" viewBox="0 0 1200 2000" role="img" aria-label="Chương trình PLC dạng thang"></svg></div>
+  <div class="scroll plain"><table class="iot ftab"><thead><tr><th>Motor</th><th>Lệnh chạy</th><th>Phản hồi K</th><th>Timer chờ 3 s</th><th>Bit lỗi</th></tr></thead><tbody id="fT"></tbody></table></div>
+</section>
+
+<section class="band prg">
+  <h2>Chương trình gõ vào XDPPro</h2>
+  <p class="lead">Chương trình đầy đủ cho XD3-48R-E dạng danh sách lệnh, chia 7 nhóm A–G, mỗi nhóm một việc: kỹ sư muốn sửa phần nào thì tìm đúng nhóm, đầu mỗi phần có dòng "Dùng:" liệt kê địa chỉ phần đó đọc, ghi. Cú pháp theo sổ tay lệnh XD/XL của Xinje; mình chưa nạp thử được vào PLC thật.</p>
+  <h3>Kết quả rà soát chương trình</h3>
+  <div class="scroll plain"><table class="iot rvt"><thead><tr><th>#</th><th>Vấn đề tìm thấy</th><th>Mức</th><th>Đã sửa</th><th>Nhóm</th></tr></thead><tbody>
+    <tr><td>1</td><td>Chạy Tay một bơm điều hòa (hoặc một máy thổi khí) thì PLC ra lệnh cho máy kia, khóa chéo cứng K2–K3 (K5–K6) chặn lại, 3 giây sau báo lỗi giả và khóa luôn máy đó. Đã tái hiện được trên mô phỏng.</td><td><span class="sv e">Lỗi thật</span></td><td>Thêm khóa chéo theo phản hồi: máy kia đang hút (kể cả chạy Tay) thì không ra lệnh</td><td>E2, E4</td></tr>
+    <tr><td>2</td><td>Không kiểm tra giá trị cài đặt. Ô bằng 0 (nhập qua XDPPro, hoặc nạp chương trình mới lên PLC đã có HM10 nên ô mới thêm không có mặc định) làm bộ đếm đổi phiên quay liên tục, cảnh báo bật ngay, lịch khuấy không chạy.</td><td><span class="sv w">Lỗi tiềm ẩn</span></td><td>Mỗi vòng quét kiểm tra cả 69 ô cài đặt (9 ô chung + 60 ô lịch bơm bùn), ngoài giới hạn thì trả về mặc định</td><td>A2</td></tr>
+    <tr><td>3</td><td>Nhả nút dừng khẩn là máy Tự động tự chạy lại ngay, người đang sửa máy có thể bị bất ngờ.</td><td><span class="sv e">An toàn</span></td><td>Chốt M54: nhả nút xong phải bấm Reset trên màn máy Tự động mới chạy. Mất pha thì vẫn tự chạy lại khi có pha</td><td>B</td></tr>
+    <tr><td>4</td><td>Nút Reset dùng mức tín hiệu: nút trên màn kẹt hoặc bị giữ thì lỗi không bao giờ chốt lại được.</td><td><span class="sv w">Nhỏ</span></td><td>Đổi sang xung PLS M101, mỗi lần bấm xóa một lần</td><td>B</td></tr>
+    <tr><td>5</td><td>Báo "contactor dính" bỏ sót trường hợp tiếp điểm ngõ ra Y của PLC bị dính (cùng biểu hiện).</td><td><span class="sv w">Nhỏ</span></td><td>Sửa chữ báo lỗi trên màn và chú thích</td><td>C2</td></tr>
+    <tr><td>6</td><td>Tìm bằng PLC ảo (14/12): lúc đổi phiên, máy cũ nhả trước rồi máy mới mới hút (khóa chéo theo phản hồi) nên có một lúc cả 2 contactor đều nhả. Dòng "AND SM014" làm bộ đếm C0, C1 đếm thêm 1 phút ngay khi máy mới hút. Kết quả: đổi phiên sớm 1 phút (cài 20 phút thì 19 phút đã đổi), và cài HD0 = 1 thì 2 bơm điều hòa đổi qua lại mỗi 2 giây, contactor đóng cắt liên tục.</td><td><span class="sv e">Lỗi thật</span></td><td>Đổi 4 dòng "AND SM014" đứng trước CNT thành "ANDP SM014" (dòng lệnh 624, 671, 711, 718 trong XDPPro): chỉ đếm đúng mốc phút. Chạy lại PLC ảo: HD0 = 1, 2, 20 đổi phiên đúng 1, 2, 20 phút</td><td>E2, E4, F</td></tr>
+  </tbody></table></div>
+  <p class="small"><b>Đã kiểm, không có lỗi:</b> không có cuộn OUT, timer, bộ đếm nào bị dùng hai lần; kết quả 32 bit của MUL không đè lên thanh ghi đang dùng; DIV có chặn chia cho 0; các khối ANB, ORB đúng cặp; đổi phiên dùng sườn LDP nên mỗi lần chỉ đảo một lần. <b>Để nguyên, biết trước:</b> lịch bơm bùn không vắt qua 0 giờ; bit lỗi M1–M11 mất khi PLC mất điện (có điện lại mà lỗi còn thì 3 giây sau báo lại); chương trình chưa dịch thử trong XDPPro.</p>
+  <p class="small"><b>Chạy thử khi chưa có PLC:</b> bảng mô phỏng đầu trang mặc định chạy <b>PLC ảo</b>, tức là dịch và chạy đúng 813 dòng của file .txt này với bộ nhớ X, Y, M, HM, T, C, D, HD, SD như PLC (D, M, T, C mất khi mất điện; HD, HM giữ). Đã cho PLC ảo và mô hình JS chạy cùng 30 giờ mô phỏng với 16 tình huống, 33 sự kiện (quá tải, cuộn đứt, contactor dính, dừng khẩn, mất pha, mất nguồn PLC, phao kẹt, chạy Tay, sửa cài đặt, chỉnh giờ): lệnh chạy ra Y giống nhau. Chỗ lệch duy nhất là PLC đếm theo mốc phút (SM014) còn mô hình JS đếm theo giây, nên mốc đổi phiên và cảnh báo chạy liền lệch nhau dưới 1 phút. Lần so đầu tiên còn bắt được lỗi đổi phiên sớm 1 phút (dòng 6 bảng trên), đã sửa. Mất nguồn PLC thì M20, M21 và bộ đếm C0, C1 về 0, nên có điện lại luôn chạy bơm điều hòa A, máy thổi 1 và đếm lại từ đầu.</p>
+  <ol class="steps">
+    <li>Mở XDPPro, tạo dự án mới, chọn PLC <b>XD3-48R-E</b>.</li>
+    <li>XDPPro không mở file .txt. Chuyển sang dạng <b>lệnh</b> (menu Hiển thị, chuyển đổi Lệnh / Thang), bấm vào dòng đầu, rồi đưa chương trình vào bằng 1 trong 2 cách: <b>(a)</b> chạy script <code>plc/nhap-chuong-trinh-XDPPro.ahk</code> (cần AutoHotkey v2): F7 gõ thử 10 dòng, đúng thì F9 gõ hết, Esc dừng; <b>(b)</b> gõ tay từng dòng bên dưới: lệnh, dấu cách, toán hạng, Enter.</li>
+    <li>Bấm kiểm tra chương trình (check). Dòng nào báo lỗi thì xem lại cách viết lệnh đó trong sổ tay lệnh XD/XL rồi sửa.</li>
+    <li>Chú thích địa chỉ: bảng chú thích thiết bị của XDPPro có nút Nhập / Xuất file CSV. Gõ tay 2 chú thích rồi bấm Xuất để xem đúng mẫu cột, sau đó điền theo file "Bảng địa chỉ (.csv)" và bấm Nhập.</li>
+    <li>Nạp xuống PLC qua cổng USB. Chỉnh đồng hồ PLC một lần, tại tủ trên màn hoặc bằng laptop (xem mục Cập nhật lịch bơm bùn và chỉnh giờ). PLC có pin giữ giờ.</li>
+    <li>Kiểm đồng hồ ngay sau khi chỉnh: giờ trên thanh tiêu đề của màn (D20 : D21, đọc từ SD015, SD014) phải khớp ô Giờ trong PLC (D53 : D54, đọc bằng TRD). Lệch nhau thì báo mình: nghĩa là TRD, TWR của PLC dùng mã BCD chứ không phải số thường.</li>
+    <li>Chạy thử với motor tháo dây: gạt từng công tắc về Tự động, xem đèn X, Y trên PLC và màn hình.</li>
+  </ol>
+  <div class="prgbar"><button class="btn" type="button" id="prgCopy">Chép danh sách lệnh</button><button class="btn" type="button" id="prgDl">Tải file .txt</button><button class="btn" type="button" id="prgCsv">Chương trình có chú thích (.csv)</button><button class="btn" type="button" id="adrCsv">Bảng địa chỉ (.csv)</button><span id="prgCount"></span></div>
+  <div class="scroll plain prgwrap"><table class="iot prgt" id="prgList"></table></div>
+  <h3>Bảng địa chỉ bên trong</h3>
+  <div class="scroll plain"><table class="iot"><thead><tr><th>Địa chỉ</th><th>Dùng làm gì</th><th>Ai ghi</th></tr></thead><tbody>
+    <tr><td>M0</td><td>Hệ thống sẵn sàng (pha tốt, không dừng khẩn, đã Reset sau dừng khẩn)</td><td>PLC</td></tr>
+    <tr><td>M1–M11</td><td>Lỗi motor 1–11 (có lệnh mà contactor không hút sau 3 s) · M10, M11 là bơm cột lọc A, B</td><td>PLC</td></tr>
+    <tr><td>M40, M41 · M42, M43</td><td>Sẵn sàng: bơm điều hòa A, B · máy thổi khí 1, 2</td><td>PLC</td></tr>
+    <tr><td>M20 · M21</td><td>Phiên bơm điều hòa (tắt = A) · phiên máy thổi (tắt = máy 1)</td><td>PLC</td></tr>
+    <tr><td>M30 · M31</td><td>Đến giờ bơm bùn · đến giờ khuấy</td><td>PLC</td></tr>
+    <tr><td>M50 · M51 · M52 · M53 · M54</td><td>Báo mất pha · báo dừng khẩn · cảnh báo bơm hố gom chạy liền quá lâu · cảnh báo bể khử trùng ở mức cao liền quá lâu · chờ Reset sau dừng khẩn</td><td>PLC</td></tr>
+    <tr><td>M61–M71</td><td>Contactor K1–K11 dính (không có lệnh mà vẫn hút sau 3 s)</td><td>PLC</td></tr>
+    <tr><td>M100 · M101</td><td>Nút Reset trên màn (nhấn nhả) · xung Reset 1 vòng quét</td><td>Màn hình · PLC</td></tr>
+    <tr><td>M102 · M103 · M104 · M105 · M106</td><td>Nút Ghi giờ vào PLC · nút Lấy giờ hiện tại · xung ghi · ô nhập giờ sai (không ghi) · xung lấy giờ</td><td>Màn hình, laptop · PLC</td></tr>
+    <tr><td>T11–T21 · T31–T41</td><td>Chờ 3 s: contactor không hút · contactor dính (motor n dùng T10+n và T30+n)</td><td>PLC</td></tr>
+    <tr><td>C0 · C1 · C2 · C3</td><td>Đếm phút: đổi phiên bơm điều hòa · máy thổi khí · bơm hố gom chạy liền · bể khử trùng cao liền</td><td>PLC</td></tr>
+    <tr><td>HD0 · HD1 · HD2 · HD3</td><td>Phút luân phiên bơm điều hòa (1–600, mặc định 20) · máy thổi khí (10–1440, 120) · giới hạn chạy liền bơm hố gom (5–600, 60) · giới hạn bể khử trùng cao liền (5–600, 60)</td><td>Màn hình</td></tr>
+    <tr><td>HD200–HD259 · HM20–HM39</td><td>Lịch bơm bùn 20 lần. Lần n: giờ HD(197+3n), phút HD(198+3n), số phút chạy HD(199+3n) · bật/tắt HM(19+n). Lần 1 là HD200–HD202, HM20; lần 20 là HD257–HD259, HM39</td><td>Màn hình</td></tr>
+    <tr><td>HD20–HD24</td><td>Lịch khuấy: giờ, phút bắt đầu, cách mấy giờ, số lần/ngày, số phút mỗi lần</td><td>Màn hình</td></tr>
+    <tr><td>HM10 · HM11</td><td>Đã nạp giá trị mặc định · đã nạp lịch bơm bùn 20 lần (cờ riêng)</td><td>PLC</td></tr>
+    <tr><td>D20, D21, D22</td><td>Giờ, phút hiện tại, phút trong ngày (đọc từ SD015, SD014)</td><td>PLC</td></tr>
+    <tr><td>D200–D239 · D40–D47</td><td>Khung giờ bơm bùn (lần n: bắt đầu D(198+2n), kết thúc D(199+2n)) · lịch khuấy</td><td>PLC</td></tr>
+    <tr><td>D50–D56 · D60–D66</td><td>Đồng hồ PLC đọc bằng TRD · ô nhập giờ mới cho TWR. Thứ tự: năm (2 số), tháng, ngày, giờ, phút, giây, thứ (0 = Chủ nhật)</td><td>PLC · màn hình, laptop</td></tr>
+    <tr><td>HD100–HD121</td><td>Giờ chạy (HD100, HD102 …) và phút lẻ (HD101, HD103 …) motor 1–11</td><td>PLC</td></tr>
+    <tr><td>HD130–HD140</td><td>Số lần chạy motor 1–11</td><td>PLC</td></tr>
+  </tbody></table></div>
+  <p class="small">HD, HM giữ giá trị khi mất điện; D, M thì không. SM000 luôn bật, SM014 là xung 1 phút, SD013–SD015 là giây, phút, giờ của đồng hồ PLC dạng BCD. TRD, TWR dùng 7 ô liền nhau theo thứ tự năm, tháng, ngày, giờ, phút, giây, thứ. Giới hạn và mặc định từng ô cài đặt có đủ trong file "Bảng địa chỉ (.csv)".</p>
+</section>
+
+<section class="band upd" id="cap-nhat">
+  <h2>Cập nhật lịch bơm bùn và chỉnh giờ PLC</h2>
+  <p class="lead">Cả hai việc làm được tại tủ trên màn, hoặc bằng laptop qua XDPPro. Không phải nạp lại chương trình; lịch giữ khi mất điện (HD, HM), đồng hồ PLC có pin.</p>
+  <div class="updg">
+    <div>
+      <h3>Tại tủ, trên màn TG765</h3>
+      <ol class="steps">
+        <li>Mở cửa ngoài, bấm <b>Cài đặt</b> hoặc <b>Lịch bùn</b> ở đáy màn, nhập mật khẩu cấp 2. Rời 2 trang này, sau 5 phút, hoặc khi màn tự tắt (1 phút không chạm) là tự khóa lại. Màn đang tối thì chạm vào giữa màn cho sáng trước.</li>
+        <li><b>Lịch bùn:</b> bấm <b>Lần 1–10</b> hoặc <b>Lần 11–20</b>. Mỗi dòng tick <b>Bật</b>, nhập giờ : phút bắt đầu và số phút chạy (1–240). Dòng trên cùng cho biết đang bật mấy lần, tổng phút mỗi ngày, lần tới lúc mấy giờ. Sửa xong có hiệu lực ngay.</li>
+        <li><b>Chỉnh giờ:</b> trang Cài đặt, ô <b>Đồng hồ PLC</b>. Bấm <b>Lấy giờ hiện tại</b>, sửa ô cần đổi (ngày / tháng / năm, thứ, giờ : phút : giây), bấm <b>Ghi vào PLC</b>. Giờ cạnh chữ Đồng hồ PLC đổi theo ngay.</li>
+        <li>Ô nào ngoài giới hạn thì màn báo đỏ và PLC không ghi. Ngày 31 của tháng chỉ có 30 ngày thì PLC không chặn được, nhập cẩn thận.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Bằng laptop, XDPPro</h3>
+      <ol class="steps">
+        <li>Cắm cáp USB vào PLC, mở dự án, kết nối, vào chế độ giám sát (theo dõi tự do, free monitor).</li>
+        <li><b>Lịch bùn:</b> thêm các ô HD200–HD259 và HM20–HM39 vào bảng giám sát, ghi giá trị mới. Lần n: giờ HD(197+3n), phút HD(198+3n), số phút HD(199+3n), bật HM(19+n) = 1. Ví dụ lần 5 là HD212, HD213, HD214, HM24.</li>
+        <li><b>Chỉnh giờ, cách 1:</b> menu cài đặt đồng hồ PLC có sẵn của XDPPro, lấy theo giờ máy tính. Dùng được khi PLC không nạp bảo mật nâng cao.</li>
+        <li><b>Chỉnh giờ, cách 2 (luôn dùng được):</b> ghi D60 năm (2 số), D61 tháng, D62 ngày, D63 giờ, D64 phút, D65 giây, D66 thứ (0 = Chủ nhật), rồi bật M102 một lần. PLC ghi bằng lệnh TWR như nút trên màn. Kiểm lại ở D50–D56.</li>
+        <li>Đặt sẵn giờ trước vài phút, đúng lúc thì bật M102: giờ ghi vào có hiệu lực ngay.</li>
+      </ol>
+    </div>
+  </div>
+  <p class="note">Đồng hồ PLC có thể lệch vài phút mỗi tháng. Lịch bơm bùn chạy theo đồng hồ này, nên mỗi tháng nhìn giờ trên màn một lần, lệch thì chỉnh.</p>
+</section>
+
+<section class="band lock">
+  <h2>Khóa bảo vệ chương trình và dữ liệu</h2>
+  <p class="lead">Ba lớp: khóa PLC để không ai tải chương trình lên máy tính được, phân cấp mật khẩu trên màn để người vận hành không sửa được cài đặt, và khóa tủ để không ai cắm cáp vào PLC, màn. Tên menu XDPPro ghi cả tiếng Trung như trong phần mềm.</p>
+  <h3>1 · Khóa PLC bằng XDPPro</h3>
+  <ol class="steps">
+    <li><b>Đặt mật khẩu:</b> thanh dự án bên trái → <b>PLC 设置</b> (cài đặt PLC) → <b>密码设置</b> (đặt mật khẩu), 6 ký tự chữ hoặc số. Mở <b>高级</b> (nâng cao), tick <b>下载程序需要先解密</b> (nạp chương trình phải mở khóa trước) để người khác không nạp đè chương trình khác vào.</li>
+    <li><b>Khóa:</b> nạp chương trình xong, vào menu <b>PLC 操作</b> → <b>PLC 加锁</b> (khóa PLC). Khi đã khóa, tải chương trình lên máy tính phải có mật khẩu; nhập sai 5 lần liền thì phải tắt mở nguồn PLC mới nhập lại được.</li>
+    <li><b>Chặt nhất, dùng khi bàn giao:</b> <b>PLC 操作</b> → <b>保密下载用户程序</b> (nạp bảo mật). Chương trình nạp kiểu này không bao giờ tải lên được nữa, đọc lên chỉ báo "程序不存在" (không có chương trình). Theo sổ tay lệnh XD/XL, ở chế độ nạp bảo mật nâng cao thì đồng hồ PLC chỉ đổi được qua lệnh TWR: lúc đó chỉnh giờ bằng màn, hoặc ghi D60–D66 rồi bật M102 từ laptop.</li>
+    <li><b>Không để tên thiết bị trong PLC:</b> <b>选项</b> → <b>下载设置</b> (cài đặt nạp), chọn bỏ chú thích ký hiệu khi nạp.</li>
+    <li><b>Đưa cho thợ bảo trì mà không lộ chương trình:</b> <b>文件</b> → <b>导出下载文件</b> (xuất file nạp) ra file .xdd: chỉ dùng để nạp lại, không mở ra sửa được.</li>
+  </ol>
+  <p class="note">Quên mật khẩu PLC thì chỉ mở được bằng cách nâng cấp firmware, và mất chương trình đang chạy. Cất file dự án gốc và mật khẩu ở 2 nơi riêng (máy tính và một USB cất trong két).</p>
+  <h3>2 · Phân cấp mật khẩu trên màn TouchWin</h3>
+  <div class="scroll plain"><table class="iot"><thead><tr><th>Cấp</th><th>Ai dùng</th><th>Được làm gì</th></tr></thead><tbody>
+    <tr><td>Không mật khẩu</td><td>Mọi người</td><td>Xem Tổng quan, Motor, Báo lỗi, Vào/ra · bấm Reset rồi xác nhận (để người trực chạy lại được ngay sau sự cố)</td></tr>
+    <tr><td>Cấp 2</td><td>Kỹ sư, trưởng ca</td><td>Sửa mọi ô trên trang Cài đặt và trang Lịch bùn, chỉnh giờ PLC</td></tr>
+    <tr><td>Cấp 9 (cao nhất)</td><td>Người làm dự án</td><td>Dùng được cho mọi đối tượng cấp thấp hơn; giữ riêng, không đưa cho ca vận hành</td></tr>
+  </tbody></table></div>
+  <ul class="logic">
+    <li>TouchWin có 9 cấp mật khẩu, cấp cao dùng được cho mọi đối tượng cấp thấp hơn. Gán cấp cho từng ô nhập số, nút bit trên trang Cài đặt.</li>
+    <li>Khi tải dự án xuống màn, <b>không chọn "Tải tất cả" (Download all)</b>: màn chỉ cho tải dự án ngược lên máy tính khi lúc nạp có chọn mục này (Có khả năng cao, theo sổ tay màn TH của Xinje; kiểm lại trên bản TouchWin bạn dùng).</li>
+    <li>Màn mô phỏng ở cửa tủ đã làm sẵn khóa này: trang Cài đặt khóa, nhập mật khẩu cấp 2 mới sửa được, tự khóa lại sau 5 phút, khi chuyển trang hoặc khi màn tự tắt, sai 5 lần thì chặn nhập 60 giây. Mật khẩu mẫu <b>2580</b> chỉ để thử; trên màn thật đặt mật khẩu khác.</li>
+  </ul>
+  <h3>3 · Tủ và đường truyền</h3>
+  <ul class="logic">
+    <li>Khóa cửa tủ bằng chìa. Cổng USB nạp của PLC và cổng nạp của màn đều nằm trong tủ, ai mở được tủ là cắm được cáp.</li>
+    <li>Cáp nối màn – PLC đi trong tủ. Nếu sau này gắn module mạng hoặc dùng màn có cổng mạng để xem từ xa thì đặt mật khẩu thiết bị và không mở cổng ra Internet.</li>
+    <li>Khóa PLC chỉ chặn đọc chương trình. Giờ chạy, cài đặt vẫn xem được trên màn: đó là chủ ý để vận hành.</li>
+    <li>Trang web này đang để riêng tư, chỉ bạn mở được. Đừng chia sẻ công khai nếu không muốn lộ sơ đồ và địa chỉ.</li>
+  </ul>
+</section>
+
+<section class="band hmib">
+  <h2>Làm màn hình trong TouchWin</h2>
+  <p class="lead">Màn mô phỏng ở cửa tủ là mẫu giao diện. Dựng lại trong phần mềm TouchWin theo bảng dưới; mỗi đối tượng gắn đúng địa chỉ là màn chạy theo chương trình PLC ở trên.</p>
+  <h3>Kết nối màn với PLC</h3>
+  <div class="scroll plain"><table class="iot"><tbody>
+    <tr><td>Thiết bị PLC</td><td>Xinje XD series</td></tr>
+    <tr><td>Cổng</td><td>Cổng PLC của màn (RS232) ↔ COM1 của PLC, dùng cáp Xinje loại cho màn – PLC</td></tr>
+    <tr><td>Thông số</td><td>19200 bps · 8 bit dữ liệu · chẵn (Even) · 1 bit dừng · trạm số 1</td></tr>
+    <tr><td>Nguồn màn</td><td>24VDC từ PS1</td></tr>
+  </tbody></table></div>
+  <h3>Tự tắt màn sau 1 phút, chạm để sáng</h3>
+  <p>Màn tắt chỉ là tắt đèn nền: PLC vẫn chạy, motor vẫn chạy, màn vẫn đọc PLC. Đèn nền ít sáng thì bền hơn (hãng ghi tuổi thọ trên 50.000 giờ ở 25 °C, chạy 24 giờ mỗi ngày).</p>
+  <div class="scroll plain"><table class="iot ssv"><thead><tr><th>Bước</th><th>Làm gì</th></tr></thead><tbody>
+    <tr><td>1 · Cài</td><td>Trong TouchWin mở hộp <b>Setting</b> của dự án, thẻ <b>Parameter</b>, mục <b>Screen saver</b> (屏幕保护):
+      <ul>
+        <li><b>Waiting time</b> (等待时间): chọn <b>1 phút</b>. Danh sách không có mức 1 phút thì chọn mức nhỏ nhất có.</li>
+        <li>Chọn <b>Close LCD</b> (关闭背景灯), không chọn Show screen (显示画面). Hai mục này chỉ chọn được một.</li>
+        <li>Không ghi tay vào PFW10: vùng PFW0–PFW255 là thanh ghi hệ thống của màn, hãng dặn không sửa.</li>
+      </ul></td></tr>
+    <tr><td>2 · Reset 2 bước</td><td>Nút <b>Reset lỗi</b> trên trang Báo lỗi đổi thành nút mở cửa sổ (window button). Cửa sổ có chữ "Xóa lỗi và cho máy Tự động chạy lại?", nút <b>Reset</b> (M100, nhấn nhả) và nút <b>Hủy</b> (đóng cửa sổ). Một lần chạm nhầm, kể cả lần chạm đánh thức màn, không xóa được lỗi.</td></tr>
+    <tr><td>3 · Nạp</td><td>Tải dự án xuống màn như thường, không chọn Tải tất cả. Không phải sửa hay nạp lại PLC.</td></tr>
+    <tr><td>4 · Thử lần chạm đầu</td><td>Tài liệu Xinje không nói lần chạm đánh thức có bấm luôn đối tượng bên dưới hay không. Đứng ở trang Tổng quan, chờ 1 phút cho màn tối, rồi chạm đúng nút <b>Motor</b> ở đáy màn:
+      <ul>
+        <li>Màn sáng mà vẫn ở trang Tổng quan: lần chạm đầu chỉ đánh thức.</li>
+        <li>Màn sáng và nhảy sang trang Motor: lần chạm đầu có ăn nút. Vẫn an toàn vì màn không có nút chạy motor, trang Cài đặt, Lịch bùn đã khóa lại, Reset phải xác nhận. Chỉ cần dặn người vận hành chạm vào giữa màn (vùng sơ đồ, không có nút) để đánh thức.</li>
+      </ul></td></tr>
+    <tr><td>5 · Thử khóa</td><td>Mở khóa cấp 2 ở trang Cài đặt, để yên cho màn tối, chạm cho sáng lại: ô nhập phải khóa, phải nhập lại mật khẩu. Theo sổ tay TouchWin, màn sáng lại sau Screen saver thì mật khẩu có hiệu lực lại (Có khả năng cao; thử để chắc).</td></tr>
+  </tbody></table></div>
+  <p class="small">Chưa làm, nếu cần: cho màn tự sáng khi có lỗi mới (nhìn được qua ô kính cửa ngoài). TouchWin có đối tượng <b>Backlight</b> (背景灯): bit điều khiển bật thì màn thoát chế độ tắt. Cần thêm vài dòng PLC tạo một xung "có lỗi mới" để gắn vào đối tượng đó.</p>
+  <h3>Các trang và đối tượng</h3>
+  <div class="scroll plain"><table class="iot twt"><thead><tr><th>Trang</th><th>Đối tượng</th><th>Địa chỉ</th><th>Cách cài</th></tr></thead><tbody>
+    <tr><th rowspan="3" scope="rowgroup">Chung (mọi trang)</th><td>6 nút chuyển trang ở đáy màn</td><td>Trang 1–6</td><td>Nút chuyển màn hình</td></tr>
+    <tr><td>Tự tắt đèn nền</td><td>–</td><td>Setting → Parameter → Screen saver: 1 phút, Close LCD (xem mục trên)</td></tr>
+    <tr><td>Giờ PLC · ô báo lỗi trên thanh tiêu đề</td><td>D20 : D21 · M1–M11, M50–M54, M61–M71</td><td>Hiển thị số 2 chữ số · đèn đỏ nhấp nháy khi có bit lỗi bật</td></tr>
+    <tr><th rowspan="4" scope="rowgroup">1 · Tổng quan</th><td>Hình bể, đường ống: hố gom → điều hòa → anoxic → aerotank → lắng → khử trùng → cột lọc, 2 bồn hóa chất, ống tuần hoàn bùn</td><td>–</td><td>Hình vẽ tĩnh</td></tr>
+    <tr><td>11 biểu tượng motor</td><td>X15–X25, X30, X31 (chạy) · M1–M11 (lỗi)</td><td>Đèn bit: tắt xám, bật xanh; đèn lỗi đỏ chồng lên</td></tr>
+    <tr><td>Phao hố gom, bể điều hòa, bể khử trùng</td><td>X0, X1, X32</td><td>Đèn bit: tắt "thấp", bật "CAO"</td></tr>
+    <tr><td>Phiên đang chạy</td><td>M20, M21</td><td>Đèn chữ: M20 tắt "A", bật "B" · M21 tắt "1", bật "2"</td></tr>
+    <tr><th rowspan="5" scope="rowgroup">2 · Motor</th><td>Tên motor (11 dòng)</td><td>–</td><td>Chữ tĩnh</td></tr>
+    <tr><td>Chế độ</td><td>X4–X14, X26, X27</td><td>Đèn chữ: bật "Tự động", tắt "Tay / 0"</td></tr>
+    <tr><td>Trạng thái</td><td>X15–X25, X30, X31 · M1–M11</td><td>Đèn chữ "Đang chạy" · đèn chữ đỏ "Lỗi"</td></tr>
+    <tr><td>Giờ chạy</td><td>HD100, HD102 … HD120</td><td>Hiển thị số, 16 bit, đơn vị h</td></tr>
+    <tr><td>Số lần chạy</td><td>HD130–HD140</td><td>Hiển thị số</td></tr>
+    <tr><th rowspan="10" scope="rowgroup">3 · Cài đặt</th><td>Đăng nhập cấp 2 · đăng xuất</td><td>–</td><td>Nút đăng nhập có sẵn của TouchWin; mọi ô nhập, nút bit trên trang 3 và 4 đặt mức mật khẩu 2; tự đăng xuất sau 5 phút, hoặc khi màn tự tắt</td></tr>
+    <tr><td>Luân phiên bơm điều hòa · máy thổi khí · giới hạn chạy liền bơm hố gom · giới hạn bể khử trùng cao liền</td><td>HD0 · HD1 · HD2 · HD3</td><td>Ô nhập số, giới hạn 1–600 · 10–1440 · 5–600 · 5–600 phút</td></tr>
+    <tr><td>Khuấy: giờ, phút bắt đầu</td><td>HD20, HD21</td><td>Ô nhập số: 0–23, 0–59</td></tr>
+    <tr><td>Khuấy: cách mấy giờ, số lần/ngày, số phút</td><td>HD22, HD23, HD24</td><td>Ô nhập số: 1–12 (không để 0), 1–24, 1–120</td></tr>
+    <tr><td>Nút "Mở trang Lịch bùn"</td><td>Trang 4</td><td>Nút chuyển màn hình</td></tr>
+    <tr><td>Giờ trong PLC</td><td>D53 : D54 : D55 · D52 / D51 / D50</td><td>Hiển thị số 2 chữ số (giờ : phút : giây · ngày / tháng / năm)</td></tr>
+    <tr><td>Ô nhập ngày, giờ mới</td><td>D62 / D61 / D60 · D63 : D64 : D65 · D66</td><td>Ô nhập số: ngày 1–31, tháng 1–12, năm 0–99, giờ 0–23, phút 0–59, giây 0–59, thứ 0–6 (0 = Chủ nhật)</td></tr>
+    <tr><td>Nút "Lấy giờ hiện tại"</td><td>M103</td><td>Nút bit kiểu nhấn nhả: chép giờ PLC sang ô nhập</td></tr>
+    <tr><td>Nút "Ghi vào PLC"</td><td>M102</td><td>Nút bit kiểu nhấn nhả: PLC ghi giờ mới bằng TWR</td></tr>
+    <tr><td>Chữ báo "ô ngoài giới hạn, không ghi"</td><td>M105</td><td>Đèn chữ đỏ, chỉ hiện khi M105 bật</td></tr>
+    <tr><th rowspan="3" scope="rowgroup">4 · Lịch bùn</th><td>2 màn con: 4a lần 1–10, 4b lần 11–20, mỗi màn 2 cột × 5 dòng (Lần n, giờ, phút, số phút chạy), 2 nút chuyển qua lại</td><td>HD200–HD259 (lần n: HD(197+3n), HD(198+3n), HD(199+3n))</td><td>Ô nhập số: giờ 0–23, phút 0–59, chạy 1–240</td></tr>
+    <tr><td>Bật/tắt từng lần</td><td>HM20–HM39 (lần n: HM(19+n))</td><td>Nút bit kiểu đảo (bấm bật, bấm lại tắt)</td></tr>
+    <tr><td>Đăng nhập cấp 2</td><td>–</td><td>Giống trang 3</td></tr>
+    <tr><th rowspan="2" scope="rowgroup">5 · Báo lỗi</th><td>Danh sách báo lỗi, có lịch sử và giờ</td><td>M50–M54, M1–M11, M61–M71</td><td>Cài báo động theo bit: M50 "Mất pha hoặc sai thứ tự pha", M51 "Đang nhấn dừng khẩn", M54 "Đã nhả dừng khẩn, bấm Reset để chạy lại", M52 "Bơm hố gom chạy liền quá lâu, kiểm tra phao LS1, bơm", M53 "Bể khử trùng ở mức cao liền quá lâu, kiểm tra bơm cột lọc, cột lọc tắc, phao LS3", M1–M11 "Tên motor: có lệnh chạy nhưng contactor không hút, kiểm tra rơ le nhiệt, cuộn hút", M61–M71 "Tên motor: contactor dính hoặc ngõ ra PLC dính"</td></tr>
+    <tr><td>Nút Reset lỗi, 2 bước</td><td>M100</td><td>Nút mở cửa sổ xác nhận; trong cửa sổ: nút bit M100 kiểu nhấn nhả (nhấn là bật, buông là tắt) và nút Hủy đóng cửa sổ · không đặt mật khẩu · xóa lỗi và cho chạy lại sau dừng khẩn</td></tr>
+    <tr><th scope="row">Mất kết nối</th><td>Thông báo khi màn không đọc được PLC</td><td>–</td><td>Bật thông báo lỗi truyền thông có sẵn của TouchWin</td></tr>
+    <tr><th scope="row">6 · Vào / ra</th><td>28 đèn ngõ vào, 20 đèn ngõ ra</td><td>X0–X33, Y0–Y23</td><td>Đèn bit, ghi tên thiết bị bên cạnh theo bảng I/O</td></tr>
+  </tbody></table></div>
+  <p class="small">Tên đối tượng trong TouchWin có thể ghi khác một chút tùy bản phần mềm; chọn loại đối tượng theo cột "Cách cài".</p>
+</section>
+
+<section class="band io2">
+  <h2>Bảng I/O · PLC XD3-48R-E</h2>
+  <p class="lead">28 ngõ vào (X0–X33), 20 ngõ ra rơ le (Y0–Y23). Xinje đánh số bát phân nên không có X8, X9, Y8, Y9. Chấm xanh là đang bật.</p>
+  <div class="scroll plain"><table class="iot"><thead><tr><th>Địa chỉ</th><th>Nối với</th><th>Số dây</th><th>Ý nghĩa khi bật</th><th>Bật</th></tr></thead><tbody id="ioT"></tbody></table></div>
+</section>
+
+<section class="band overall" id="overall">
+  <h2>Bản vẽ tổng thể · đấu dây toàn tủ</h2>
+  <p class="lead">Toàn bộ thiết bị và toàn bộ dây trong tủ trên một bản vẽ: hàng trên là nguồn vào, phao và cầu đấu phao; tiếp theo là cầu chì, bảo vệ pha, dừng khẩn, đèn báo pha, quạt, nguồn 24V và màn hình; rồi PLC; bên dưới là 4 dải motor (mỗi dải 3 motor: contactor + rơ le nhiệt, công tắc và đèn trên cửa, cầu đấu TM, motor). Dây cùng một điện thế đi chung một đường ngang, chấm đen là chỗ rẽ nhánh. Chữ xám nhỏ sau số dây là cỡ dây (mm²); cáp ra motor và cáp phao ghi cỡ ngay cạnh cáp. Chạm vào một thiết bị để làm nổi các dây của nó và xem từng chân đi đâu.</p>
+  <div class="wl-bar" id="ovZoom" role="group" aria-label="Thu phóng bản vẽ tổng thể">
+    <button type="button" class="zb" data-z="fit" aria-pressed="true">Vừa khung</button>
+    <button type="button" class="zb" data-z="1" aria-pressed="false">100%</button>
+    <button type="button" class="zb" data-z="1.5" aria-pressed="false">150%</button>
+  </div>
+  <div class="scroll paper" id="ovWrap"><svg id="dAll" viewBox="0 0 1800 2800" role="img" aria-label="Bản vẽ tổng thể đấu dây toàn tủ"></svg></div>
+  <div class="wcap acap" id="aCap" aria-live="polite"></div>
+</section>
+
+<section class="band fr">
+  <h2>Dây phao, dây tín hiệu và PLC · từng chân đi vào thiết bị nào</h2>
+  <p class="lead">Mỗi thẻ có đường đi của tín hiệu và bảng từng chân: số dây, loại dây, nối tới thiết bị và chân nào. Bấm "Xem trên bản vẽ" để làm nổi thiết bị đó trên bản vẽ tổng thể.</p>
+  <div class="frgrid" id="frList"></div>
+</section>
+
+<section class="band wiring" id="wiring">
+  <h2>Sơ đồ đấu dây từng mạch</h2>
+  <p class="lead">Mỗi thiết bị vẽ đủ chân, dây nối từ chân tới chân như khi đi dây trong tủ, số dây ghi dọc ở hai đầu (đánh ống lồng theo số này). Đường bên trong thiết bị là tiếp điểm hoặc cuộn dây nối giữa hai chân, đổi màu theo trạng thái. Vị trí chân được xếp cho dễ nhìn; khi đấu, theo số chân in trên thiết bị. Rê chuột hoặc chạm vào dây để xem nó đi từ đâu tới đâu.</p>
+  <div class="wtabs" id="wTabs" role="tablist" aria-label="Chọn mạch"></div>
+  <div class="scroll paper"><svg id="dWire" viewBox="0 0 1200 800" role="img" aria-label="Sơ đồ đấu dây thực tế theo từng mạch"></svg></div>
+  <p class="wcap" id="wCap" aria-live="polite">Chọn một dây để xem chi tiết.</p>
+</section>
+
+<section class="band pins">
+  <h2>Sơ đồ chân từng thiết bị</h2>
+  <p class="lead">Chân nào làm gì và trong tủ này nối đi đâu. Số chân lấy theo tài liệu hãng; chỗ nào mình chưa chắc có ghi chú để bạn kiểm lại trên nhãn thiết bị trước khi đấu.</p>
+  <div class="pgrid" id="pinGrid"></div>
+</section>
+
+<section class="band wlist">
+  <h2>Bảng đấu nối từng sợi dây</h2>
+  <div class="wl-bar"><label for="wlFilter">Lọc theo mạch</label> <select id="wlFilter"></select> <span id="wlCount" class="mute"></span></div>
+  <div class="scroll plain"><table class="iot wlt"><thead><tr><th>Số dây</th><th>Từ</th><th>Tới</th><th>Loại dây</th><th>Mạch</th></tr></thead><tbody id="wlT"></tbody></table></div>
+</section>
+
+<section class="band inside">
+  <h2>Bên trong tủ</h2>
+  <p class="lead">Đèn X, Y trên PLC sáng theo trạng thái thật. Cuộn contactor sáng xanh khi hút; bấm vào rơ le nhiệt để giả lập quá tải.</p>
+  <div class="scroll"><svg id="inside" viewBox="0 0 1200 530" role="img" aria-label="Bố trí thiết bị bên trong tủ điện"></svg></div>
+</section>
+
+<section class="band route" id="di-day">
+  <h2>Đi dây trong tủ</h2>
+  <p class="lead">Từng sợi dây vẽ đúng chỗ trên tấm gắn và mặt sau cánh trong, theo tỉ lệ mm của vỏ 1000 × 800 × 400: ra khỏi chân thiết bị, chui vào máng nào, đi tới chân nào. Nhãn ở mỗi chân ghi số dây, cỡ dây (mm²) và đầu bên kia. Dây phân phối về các nhóm cầu đấu có cầu nối răng lược ở hàng 3: TB (L1 L2 L3 sau QF0), TN (N), TC (dây 3, COM), TF (phao). Thiết bị trên cánh trong nối tiếp nhau ngay trên cửa, nên mỗi số dây chỉ có 1 sợi qua bó dây bản lề. Bấm vào dây hoặc nhãn để xem dây đó đi đâu.</p>
+  <div class="wl-bar" id="rtZoom" role="group" aria-label="Thu phóng bản vẽ đi dây">
+    <button type="button" class="zb" data-z="fit" aria-pressed="false">Vừa khung</button>
+    <button type="button" class="zb" data-z="2" aria-pressed="true">2×</button>
+    <button type="button" class="zb" data-z="3" aria-pressed="false">3×</button>
+  </div>
+  <div class="wcap" id="rtCap" aria-live="polite"></div>
+  <div id="rtFig">
+    <div class="scroll paper" id="rtWrapP"><svg id="rtPlate" viewBox="0 0 800 1000" role="img" aria-label="Đi dây trên tấm gắn thiết bị"></svg></div>
+    <div class="scroll paper" id="rtWrapD"><svg id="rtDoor" viewBox="0 0 800 1000" role="img" aria-label="Đi dây trên mặt sau cánh trong"></svg></div>
+  </div>
+  <p class="small" id="rtCount"></p>
+  <h3>Trình tự đi dây</h3>
+  <ol class="rt-steps" id="rtSteps">
+    <li><b>Cắt và đánh số trước.</b> Cắt từng sợi theo cột "Dài cắt" trong bảng đi dây bên dưới, xỏ ống lồng số dây vào cả 2 đầu, bó theo mạch.</li>
+    <li><b>Lắp phần cứng.</b> Gắn ray, máng, thiết bị, cầu đấu theo tờ tấm gắn. Lắp cầu nối răng lược cho các nhóm TB (L1 L2 L3), TN (N), TC (dây 3, COM) đúng số cầu đấu trong bảng cầu đấu. Ray có cầu đấu PE bắt chặt vào tấm gắn, nối về thanh PE.</li>
+    <li><b>Cáp nguồn.</b> Luồn cáp nguồn qua ốc siết M25, lõi L1 L2 L3 lên máng đứng trái, máng trên, vào đầu trên QF0; lõi N vào đầu dưới cầu đấu đầu nhóm N (đổi cái này sang loại 6 mm², thêm 1 cái so với bảng vật tư); lõi PE thẳng vào thanh PE.</li>
+    <li><b>Dây động lực 2,5 mm² trước.</b> QF0 xuống nhóm L1 L2 L3, nhóm lên từng contactor và cầu chì; rơ le nhiệt xuống cầu đấu TM. Dây động lực nằm sát đáy máng.</li>
+    <li><b>Dây điều khiển 1,0 mm².</b> Đi dây 3 và N trước, rồi từng mạch motor. Mỗi lỗ chân thiết bị tối đa 2 dây; 2 dây chung 1 lỗ cầu đấu thì bấm cos pin đôi. Dây 24V 0,5 mm² đi sau cùng, gom về 1 phía máng, cách xa dây 220V.</li>
+    <li><b>Bó dây sang cánh trong.</b> Các dây ra cửa đi lên máng đứng trái tới điểm ra cửa, luồn ống ruột gà, chừa vòng đủ mở cánh hết cỡ, kẹp chặt 2 đầu ống. Trên cánh, dây 3, N, COM nối tiếp từ công tắc, đèn này sang cái kế như hình, chỉ 1 sợi mỗi số đi qua bản lề.</li>
+    <li><b>Dừng khẩn trên cánh ngoài.</b> Dây SB0 đi ống mềm riêng qua bản lề cánh ngoài.</li>
+    <li><b>Cáp hiện trường.</b> Cáp motor CVV 4×1,5 vào đầu dưới cầu đấu TM, lõi PE vào cầu đấu PE kế bên. Cáp phao lên máng đứng trái, vào đầu dưới cầu đấu TF.</li>
+    <li><b>Kiểm trước khi đóng điện.</b> Đo thông từng dây theo bảng đi dây, kéo nhẹ từng đầu cos, siết lại cầu đấu động lực. Đo cách điện mạch động lực bằng megger 500 V sau khi tháo dây PLC, nguồn 24V, rơ le bảo vệ pha. Đóng nắp máng rồi mới đóng điện.</li>
+  </ol>
+  <div class="rt-grid">
+    <div><h3>Cầu đấu hàng 3 · nhóm chia và cầu nối</h3>
+      <div class="scroll plain rt-tall"><table class="iot"><thead><tr><th>Cầu đấu</th><th>Dây</th><th>Cầu nối</th><th>Đầu trên nối tới</th><th>Đầu dưới nối tới</th></tr></thead><tbody id="rtTS"></tbody></table></div></div>
+    <div><h3>Độ đầy máng</h3>
+      <div class="scroll plain"><table class="iot"><thead><tr><th>Máng</th><th>Cỡ mm</th><th>Dây nhiều nhất</th><th>Tiết diện dây mm²</th><th>Đầy</th></tr></thead><tbody id="rtFill"></tbody></table></div>
+      <p class="small">Đầy tính theo tiết diện ngoài cả vỏ của dây (ước đoán), nên giữ dưới 50 % để còn đóng nắp máng và thêm dây sau này.</p>
+      <h3>Chiều dài dây cần cắt</h3>
+      <div class="scroll plain"><table class="iot"><thead><tr><th>Loại dây</th><th>Tổng m</th></tr></thead><tbody id="rtSum"></tbody></table></div>
+      <p class="small">Đã cộng 150 mm mỗi sợi để tuốt, bấm cos và uốn. Mua thêm khoảng 20 % cho hao hụt.</p></div>
+  </div>
+  <h3>Bảng đi dây từng sợi</h3>
+  <div class="scroll plain rt-tall"><table class="iot rt-list"><thead><tr><th>#</th><th>Số dây</th><th>Cỡ, màu</th><th>Từ</th><th>Tới</th><th>Đi qua</th><th>Dài cắt mm</th></tr></thead><tbody id="rtT"></tbody></table></div>
+</section>
+
+<section class="band io one">
+  <div>
+    <h2>Cách tủ chạy</h2>
+    <ul class="logic">
+      <li><b>Mạch 220V (dây 3)</b> đi qua F4 → rơ le bảo vệ pha KP 11-14 → dừng khẩn SB0 11-12, rồi vào chân chung C0–C2 của ngõ ra PLC, chân 23 của công tắc Tay và chân 97 của rơ le nhiệt. Mất pha, sai thứ tự pha hoặc nhấn dừng khẩn thì mọi contactor nhả, kể cả motor đang chạy Tay, không phụ thuộc PLC. Nhả dừng khẩn: motor để Tay chạy lại ngay (đấu cứng), motor Tự động chờ bấm Reset trên màn.</li>
+      <li><b>PLC và màn hình</b> lấy nguồn sau F5, trước dừng khẩn: nhấn dừng khẩn thì PLC vẫn chạy, màn hình báo lỗi. Màn TG765 dùng 24VDC từ bộ nguồn PS1, nối PLC bằng cáp truyền thông.</li>
+      <li><b>Mỗi motor:</b> ngõ ra Y của PLC → công tắc SA khối 33-34 (đóng ở Tự động) song song khối 23-24 (Tay) → khóa chéo nếu có → OL 95-96 → cuộn contactor. Gạt về 0 là cắt cứng, PLC có lệnh cũng không chạy. Đèn xanh HG mắc song song cuộn contactor.</li>
+      <li><b>Tín hiệu về PLC (24V):</b> phao LS1 → X0, phao LS2 → X1, phao LS3 → X32, KP 21-24 → X2, SB0 13-14 → X3, khối 13-14 của từng công tắc (vị trí Tự động) → X4–X14 và X26, X27 (SA10, SA11), tiếp điểm phụ 13-14 của từng contactor → X15–X25 và X30, X31 (K10, K11).</li>
+      <li><b>Bơm hố gom:</b> phao LS1 bật thì chạy.</li>
+      <li><b>2 bơm điều hòa:</b> phao LS2 bật thì chạy một bơm, đổi bơm sau mỗi HD0 phút chạy (cài trên màn). Bơm đang tới phiên mà lỗi hoặc không để Tự động thì bơm kia chạy thay. Vẫn có khóa chéo cứng K2 – K3.</li>
+      <li><b>2 máy thổi khí:</b> luôn chạy một máy, đổi máy sau HD1 phút, máy lỗi thì máy kia chạy thay. Khóa chéo K5 – K6.</li>
+      <li><b>2 bơm cột lọc (sau bể khử trùng), chạy song song:</b> phao LS3 trong bể khử trùng nổi (X32) thì cả 2 bơm cùng chạy, không luân phiên, không khóa chéo. Bơm nào lỗi hoặc không để Tự động thì bơm kia vẫn chạy một mình. Phao chìm thì cả 2 bơm dừng. Phao nổi liền quá HD3 phút thì màn cảnh báo (M53).</li>
+      <li><b>2 bơm định lượng:</b> định lượng 1 bơm hóa chất 1 vào bể anoxic, định lượng 2 bơm hóa chất 2 vào bể khử trùng. Cả hai chạy khi PLC thấy K2 hoặc K3 đã hút (phản hồi X16, X17), tức là lúc có nước chảy qua các bể; không cần khối tiếp điểm phụ UA-1.</li>
+      <li><b>Bơm bùn (tuần hoàn bùn từ bể lắng về bể aerotank) và motor khuấy bồn hóa chất 2:</b> chạy theo lịch cài trên màn, so với đồng hồ trong PLC. Không cần timer DTS-100.</li>
+      <li><b>Lỗi:</b> PLC có lệnh chạy mà sau 3 giây contactor chưa hút (rơ le nhiệt nhảy, cuộn đứt) thì báo lỗi motor đó trên màn và ngừng ra lệnh. Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây thì báo contactor dính. Bơm hố gom chạy liền quá HD2 phút thì cảnh báo phao kẹt; bể khử trùng cao liền quá HD3 phút thì cảnh báo bơm cột lọc không bơm được hoặc cột lọc tắc. Sửa xong, bấm Reset lỗi. Đèn đỏ HR trên cửa vẫn sáng trực tiếp từ OL 97-98, không qua PLC.</li>
+    </ul>
+    <p class="note">Tủ chỉ có CB tổng QF0, không có CB riêng từng motor: một motor bị chạm chập thì QF0 nhảy và cả trạm dừng. Công tắc dùng Schneider XB5AD33 (có sẵn 2 khối) gắn thêm 1 khối ZBE101 ở tầng sau, cùng vị trí với khối Tự động; đo thông mạch từng khối trước khi đấu. Nhóm chân chung ngõ ra C0–C2, kiểu ngõ vào NPN và cách đấu cáp truyền thông theo tài liệu XD3, kiểm lại nhãn trên PLC trước khi đấu. Công suất 2 bơm cột lọc đang tạm để 0,75 kW như các bơm khác; bơm cột lọc áp lực thường lớn hơn, xem nhãn bơm thật rồi chọn lại dải rơ le nhiệt OL10, OL11. Mức nước là số mẫu để mô phỏng; tủ thật chỉ biết phao bật hay tắt.</p>
+  </div>
+</section>
+
+<script src="js/vplc.js"></script>
+<script src="js/app.js"></script>
+<script src="js/hmi.js"></script>
+<script src="js/program.js"></script>
+<script src="js/vplc-ui.js"></script>
+<script src="js/wiring.js"></script>
+<script src="js/tu-data.js"></script>
+<script src="js/tu-calc.js"></script>
+<script src="js/routing.js"></script>
+</body>
+</html>

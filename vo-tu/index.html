@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kích thước tủ ngoài trời 2 lớp cánh</title>
+<meta name="claude:search" content="Tính kích thước vỏ tủ điện ngoài trời 2 lớp cánh cho tủ điều khiển trạm xử lý nước thải 11 motor, so sánh bản rơ le và bản PLC Xinje có màn TG765. Có hình phối cảnh tủ mở cửa, bản vẽ chi tiết bên trong (tấm gắn thiết bị, dây theo màu, mặt sau cánh trong), mặt trước, mặt hông, cánh trong, tấm gắn thiết bị, mặt cắt chiều sâu, đáy tủ với lỗ ốc siết cáp, bảng tính nhiệt và quạt, thông số gửi xưởng gia công. Giống bản vẽ bố trí tủ điện (panel layout) có kích thước.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="band top"><div class="wrap">
+  <h1>Tủ ngoài trời 2 lớp cánh: cả 2 phương án dùng vỏ cao 1000 × rộng 800 × sâu 400</h1>
+  <p><b>11 motor quyết định cỡ tủ, không phải rơ le hay PLC.</b> 11 contactor nằm một hàng cần ray dài khoảng 515–534 mm nên tủ phải rộng 800. Bốn hàng ray cộng 200 mm chừa cho cáp vào ở đáy và công tắc thấp nhất phải cao hơn nền 0,6 m nên thân tủ cao 1000. Chiều sâu 350 vẫn lắp được nhưng chỉ dư 12–23 mm, nên chọn 400. Số đo chưa tính đế 200 và mái che.</p>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="Chọn phương án">
+      <button type="button" data-v="rl" aria-pressed="false">Bản rơ le</button>
+      <button type="button" data-v="plc" aria-pressed="true">Bản PLC</button>
+    </div>
+    <label class="sz">Cỡ vỏ đang xem <select id="size" aria-label="Cỡ vỏ đang xem"></select></label>
+  </div>
+</div></header>
+
+<main>
+<section class="band" aria-label="Hình tủ và kết quả"><div class="wrap hero">
+  <figure id="heroFig"></figure>
+  <div>
+    <div class="big" id="bigSz"></div>
+    <span class="stat" id="stat"></span>
+    <dl class="kv" id="kv"></dl>
+    <div class="both" id="both"></div>
+  </div>
+</div></section>
+
+<section class="band risk" aria-label="Cần xử lý trước khi đặt tủ"><div class="wrap">
+  <h2>Cần xử lý trước khi đặt tủ</h2>
+  <ol>
+    <li><b>Dừng khẩn đang nằm sau cánh ngoài có khóa.</b> Khóa cửa ngoài lại thì không ai bấm được SB0. Dời SB0 ra mặt cánh ngoài (loại chịu mưa, có vòng chắn vàng), dây qua bản lề bằng ống ruột gà; sơ đồ điện giữ nguyên.<span class="tag">Có khả năng cao</span></li>
+    <li><b>Nắng trực tiếp là rủi ro lớn nhất cho bản PLC.</b> Trời 38 °C, tủ phơi nắng không quạt có thể lên khoảng 55–56 °C, quá 50 °C của màn TG765. Đặt dưới mái che hoặc bóng râm, lắp quạt có lọc chạy theo thermostat.<span class="tag">Ước đoán</span></li>
+    <li><b>Khí H₂S và clo ở trạm ăn mòn vỏ tôn, đồng và tiếp điểm.</b> Dùng vỏ inox 304 (gần bồn clo thì 316), đặt tủ cách bể vài mét, đầu trên gió. Bít kín đầu ống luồn cáp đi ra bể để khí không theo ống vào tủ.<span class="tag">Có khả năng cao</span></li>
+    <li><b>Ba kích thước chưa có bản vẽ:</b> timer tuần DTS-100, chiều cao và chiều sâu PLC XD3-48. Đã chừa dư; khi mua nên đo lại. Cửa 800 mở ra cần khoảng trống phía trước ít nhất 1 m.<span class="tag">Ước đoán</span></li>
+  </ol>
+</div></section>
+
+<nav class="toc scroll" aria-label="Các mục">
+  <a href="#ben-trong">Bên trong</a><a href="#co-vo">Thử cỡ vỏ</a><a href="#mat-ngoai">Mặt ngoài</a><a href="#canh-trong">Cánh trong</a><a href="#tam-gan">Tấm gắn</a><a href="#chieu-sau">Chiều sâu</a><a href="#day-tu">Đáy tủ</a><a href="#nhiet">Nhiệt và quạt</a><a href="#dat-tu">Gửi xưởng</a><a href="#nguon">Nguồn số liệu</a>
+</nav>
+
+<section class="band" id="ben-trong"><div class="wrap">
+  <h2>Bên trong tủ khi mở cả 2 cánh</h2>
+  <p class="lead">Vẽ đúng tỉ lệ theo cỡ vỏ đang xem. Bên trái là mặt sau cánh trong (đã mở ra), bên phải là tấm gắn thiết bị: ray DIN, máng răng lược, dây theo màu, cáp vào từ đáy qua ốc siết. Bấm vào một thiết bị để xem tên, cỡ và chỗ đấu dây; phóng to để đọc nhãn.</p>
+  <div class="insw">
+    <div>
+      <div class="zoom" role="group" aria-label="Phóng to bản vẽ">
+        <button type="button" data-z="1" aria-pressed="true">Vừa khung</button><button type="button" data-z="1.6" aria-pressed="false">Phóng 1,6×</button><button type="button" data-z="2.5" aria-pressed="false">Phóng 2,5×</button>
+      </div>
+      <div class="insv" id="insFig"></div>
+    </div>
+    <aside class="info">
+      <div id="insInfo" aria-live="polite"><h3>Bấm vào thiết bị</h3><p class="m">Contactor, CB, PLC, cầu đấu, cáp, mặt sau đèn và công tắc…</p></div>
+      <div class="legend" aria-label="Màu dây">
+        <span><i style="background:#d9480f"></i>L1 đỏ 2,5 mm²</span><span><i style="background:#f2b705"></i>L2 vàng 2,5 mm²</span>
+        <span><i style="background:#1864ab"></i>L3 xanh dương 2,5 mm²</span><span><i style="background:#212529"></i>N đen 1,0 mm²</span>
+        <span><i style="background:repeating-linear-gradient(90deg,#2f9e44 0 5px,#ffd43b 5px 10px)"></i>PE vàng xanh 2,5 mm²</span><span><i style="background:#e03131"></i>Điều khiển 220V đỏ 1,0 mm²</span>
+        <span id="lgDc"><i style="background:#4dabf7"></i>24V vào PLC xanh 0,5 mm²</span><span><i style="background:#26292c"></i>Cáp ra hiện trường</span>
+      </div>
+      <p class="photo">Trang này không chèn được ảnh chụp lấy từ web: trình duyệt chặn ảnh ngoài, và ảnh đó thuộc trang của người chụp. Ảnh thật của thiết bị xem trong khung chat. Bạn chụp thiết bị thật rồi gửi, mình đưa vào trang.</p>
+    </aside>
+  </div>
+</div></section>
+
+<section class="band" id="co-vo"><div class="wrap">
+  <h2>Thử 8 cỡ vỏ phổ biến: nhỏ nhất qua hết là 1000 × 800</h2>
+  <p class="lead">Mỗi cỡ được kiểm 3 việc: tấm gắn chứa đủ các hàng ray (mỗi hàng chừa ít nhất 15 % trống, mép dưới cầu đấu cao hơn đáy tủ 200 mm), cánh trong đủ chỗ cho 11 khối đèn và công tắc (công tắc thấp nhất cách nền ≥ 0,6 m khi đế 200), và chiều sâu đủ cho thiết bị trên cửa lẫn trên tấm. Bấm Xem để vẽ lại toàn trang theo cỡ đó.</p>
+  <div class="scroll"><table class="cand stack" id="candT"><thead><tr><th>Cỡ vỏ C × R × S</th><th>Tấm gắn</th><th>Cánh trong</th><th>Chiều sâu</th><th>Kết quả</th><th></th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="mat-ngoai"><div class="wrap">
+  <h2>Mặt ngoài: mái che 2 lớp, đế 200, quạt và cửa gió ở hông</h2>
+  <p class="lead">Cánh ngoài chỉ có tay nắm khóa, nút dừng khẩn và nhãn. Mái che cách nóc 25 mm cho gió lùa, đưa nước mưa ra xa cửa. Gió vào ở cửa lọc phía dưới, quạt hút ra phía trên.</p>
+  <div class="sheet scroll mw-o" id="outFig"></div>
+</div></section>
+
+<section class="band" id="canh-trong"><div class="wrap two wide">
+  <div class="sheet scroll mw-i" id="innFig"></div>
+  <div>
+    <h2>Cánh trong: 11 khối motor xếp 6 + 5</h2>
+    <p class="lead" id="innLead"></p>
+    <ul class="notes" id="innNotes"></ul>
+  </div>
+</div></section>
+
+<section class="band" id="tam-gan"><div class="wrap two wide">
+  <div class="sheet scroll mw-p" id="plFig"></div>
+  <div>
+    <h2>Tấm gắn thiết bị: hàng contactor là hàng dài nhất</h2>
+    <p class="lead">Máng đứng 40 × 60 hai bên, máng ngang 60 × 60 giữa các hàng, ray DIN 35. Số phần trăm bên phải là độ đầy của từng hàng ray.</p>
+    <div class="scroll"><table class="stack" id="rowT"><thead><tr><th>Hàng</th><th>Thiết bị</th><th class="num">Dài mm</th><th class="num">Đầy</th></tr></thead><tbody></tbody></table></div>
+    <p class="lead" id="plNote" style="margin-top:12px"></p>
+  </div>
+</div></section>
+
+<section class="band" id="chieu-sau"><div class="wrap two">
+  <div class="sheet scroll mw-s" id="secFig"></div>
+  <div>
+    <h2>Chiều sâu: cần khoảng <span id="dNeed"></span> mm, chọn 400</h2>
+    <p class="lead">Cộng dồn từ mặt cánh ngoài vào tới vách sau. Khe 50 mm giữa đuôi thiết bị trên cửa và đầu thiết bị trên tấm là chỗ cho bó dây và để đóng cửa không đụng.</p>
+    <div class="bars" id="dBars"></div>
+    <div class="verdict" id="dVerdict"></div>
+  </div>
+</div></section>
+
+<section class="band" id="day-tu"><div class="wrap two">
+  <div class="sheet scroll mw-b" id="botFig"></div>
+  <div>
+    <h2>Đáy tủ: 19 lỗ ốc siết cáp, cáp motor ở hàng sau</h2>
+    <p class="lead">Cáp đi từ dưới đế lên. Hàng lỗ phía sau nằm ngay dưới hàng cầu đấu motor; hàng trước cho nguồn, phao và tiếp địa. Ốc siết cáp loại nhựa IP68.</p>
+    <div class="scroll"><table class="stack" id="glT"><thead><tr><th>Cỡ</th><th class="num">Số lỗ</th><th>Dùng cho</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</div></section>
+
+<section class="band" id="nhiet"><div class="wrap two">
+  <div>
+    <h2 id="hTitle"></h2>
+    <p class="lead">Tủ trong bóng râm tự tỏa nhiệt qua vách là đủ. Phơi nắng thì nắng đưa vào thêm khoảng <span id="sunW"></span> W (ước đoán), lúc đó phải có quạt. Lưu lượng quạt theo V = 3,1 × P ÷ ΔT (m³/h), bỏ qua phần vách tự tỏa để thiên về an toàn.</p>
+    <div class="bars" id="tBars"></div>
+    <div class="verdict" id="fanV"></div>
+  </div>
+  <div class="scroll"><table class="stack" id="heatT"><thead><tr><th>Nguồn nhiệt trong tủ</th><th class="num">W</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="dat-tu"><div class="wrap spec">
+  <h2>Thông số gửi xưởng làm vỏ</h2>
+  <p class="lead">Chép nguyên đoạn dưới gửi xưởng, đổi vật liệu nếu muốn tôn sơn.</p>
+  <button type="button" class="btn" id="copy">Chép thông số</button>
+  <pre id="spec"></pre>
+</div></section>
+
+<section class="band" id="nguon"><div class="wrap">
+  <h2>Nguồn số liệu và độ tin cậy</h2>
+  <p class="lead">Chắc chắn: lấy từ catalog hãng. Có khả năng cao: số phổ biến của loại thiết bị đó hoặc quy tắc thiết kế thông dụng. Ước đoán: chưa có bản vẽ, đã chừa dư.</p>
+  <div class="scroll"><table class="stack" id="srcT"><thead><tr><th>Thiết bị</th><th class="num">R × C × S mm</th><th>Độ tin cậy</th><th>Ghi chú</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">Bản vẽ theo đúng tỉ lệ, đơn vị mm. Kích thước vỏ tính từ thiết bị và số cầu đấu trong bảng vật tư của 2 phương án.</div></footer>
+
+<script src="js/data.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/inside.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,430 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" font-family="Inter, Arial, Helvetica, sans-serif">
+<style>
+.t{font-size:13px;fill:#0e1012}.b{font-size:14px;font-weight:700;fill:#0e1012}.h{font-size:16px;font-weight:700;fill:#0e1012;letter-spacing:.3px}
+.s{font-size:11.5px;fill:#5c636a}.tm{font-size:11.5px;font-weight:600;fill:#0e1012}.wn{font-size:11px;font-weight:700;fill:#6741d9}
+.tb{font-size:11.5px;fill:#0e1012}.tbh{font-size:11.5px;font-weight:700;fill:#0e1012}.red{fill:#e03131}.cab{font-size:12px;font-weight:700;fill:#0b7285}
+</style>
+<rect x="0" y="0" width="1600" height="1000" fill="#fff"/>
+<rect x="14" y="14" width="560" height="760" rx="6" fill="#fbfbf8" stroke="#5c636a" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="30" y="40" class="h" text-anchor="start">HIỆN TRƯỜNG · đường nước mẫu cuối ống xả</text>
+<text x="30" y="58" class="s" text-anchor="start">Nước chỉ chảy qua khi bơm cột lọc chạy (PLC báo D431 = 1 sau 3 phút)</text>
+<path d="M40 104 H520" stroke="#adb5bd" stroke-width="14" fill="none"/>
+<path d="M40 104 H520" stroke="#e9ecef" stroke-width="8" fill="none"/>
+<path d="M520 94 l22 10 -22 10z" fill="#0e1012"/>
+<text x="48" y="88" class="t" text-anchor="start">Ống xả sau cột lọc (bơm cột lọc A, B đẩy)</text>
+<text x="545" y="132" class="s" text-anchor="end">xả ra nguồn nước</text>
+<path d="M90 111 L90 250 L470 250" fill="none" stroke="#495057" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M80 136 L100 152 L100 136 L80 152 Z" fill="#fff" stroke="#0e1012" stroke-width="1.4"/>
+<text x="108" y="149" class="s" text-anchor="start">V1 van bi Ø21</text>
+<path d="M84 176 h12 v22 l10 12 -6 5 -10 -12 h-6z" fill="#fff" stroke="#0e1012" stroke-width="1.3"/>
+<text x="118" y="196" class="s" text-anchor="start">lọc Y (chặn rác, vệ sinh mỗi tuần)</text>
+<text x="200" y="242" class="s" text-anchor="start">ống chia mẫu Ø21</text>
+<path d="M150 250 L150 302" fill="none" stroke="#495057" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="142" y="258" width="16" height="34" rx="2" fill="#fff" stroke="#0e1012" stroke-width="1.3"/>
+<text x="150" y="280" class="tm" text-anchor="middle">FI</text>
+<text x="166" y="272" class="s" text-anchor="start">FI-1 15–30 L/h</text>
+<rect x="128" y="302" width="48" height="98" rx="6" fill="#d0ebff" stroke="#0e1012" stroke-width="1.6"/>
+<rect x="150" y="296" width="12" height="80" rx="4" fill="#495057"/>
+<text x="152" y="396" class="tm" text-anchor="middle">FC</text>
+<text x="60" y="340" class="s" text-anchor="middle">buồng đo</text>
+<text x="60" y="354" class="s" text-anchor="middle">clo dư</text>
+<path d="M152 400 L152 416 L214 416 L214 446" fill="none" stroke="#495057" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M208 444 l6 10 6 -10z" fill="#0e1012"/>
+<path d="M470 250 L470 422 L600 422" fill="none" stroke="#495057" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="458" y="266" width="24" height="52" rx="5" fill="#fff" stroke="#0e1012" stroke-width="1.3"/>
+<text x="452" y="290" class="s" text-anchor="end">F lõi lọc</text>
+<text x="452" y="304" class="s" text-anchor="end">5 µm</text>
+<rect x="463" y="332" width="14" height="34" rx="2" fill="#fff" stroke="#0e1012" stroke-width="1.3"/>
+<text x="458" y="352" class="s" text-anchor="end">FI-2</text>
+<text x="458" y="366" class="s" text-anchor="end">0,5–1 L/phút</text>
+<path d="M600 446 L402 446 L402 462" fill="none" stroke="#495057" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M396 460 l6 10 6 -10z" fill="#0e1012"/>
+<path d="M196 446 V606 H426 V446" fill="none" stroke="#0e1012" stroke-width="2.2"/>
+<rect x="198" y="468" width="226" height="136" fill="#d0ebff" opacity=".75"/>
+<path d="M198 468 L424 468" fill="none" stroke="#1971c2" stroke-width="1" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M426 468 L460 468 L460 660" fill="none" stroke="#495057" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M452 658 l8 14 8 -14z" fill="#0e1012"/>
+<text x="470" y="640" class="s" text-anchor="start">tràn về hố thu</text>
+<path d="M236 606 L236 636" fill="none" stroke="#495057" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M226 616 L246 630 L246 616 L226 630 Z" fill="#fff" stroke="#0e1012" stroke-width="1.4"/>
+<text x="254" y="628" class="s" text-anchor="start">V2 xả cặn</text>
+<text x="254" y="652" class="s" text-anchor="start">TK thùng đo ≈ 25 L</text>
+<path d="M236 436 L404 436" fill="none" stroke="#0e1012" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="260" y="436" width="16" height="140" rx="5" fill="#495057" stroke="#0e1012" stroke-width="1"/>
+<text x="268" y="594" class="b" text-anchor="middle">S1</text>
+<rect x="352" y="436" width="16" height="140" rx="5" fill="#495057" stroke="#0e1012" stroke-width="1"/>
+<text x="360" y="594" class="b" text-anchor="middle">S4</text>
+<path d="M176 330 L562 330 L562 262 L600 262" fill="none" stroke="#0b7285" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M268 436 L268 384 L574 384 L574 342 L600 342" fill="none" stroke="#0b7285" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M360 436 L360 396 L586 396 L586 502 L600 502" fill="none" stroke="#0b7285" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="196" y="374" class="s" text-anchor="start">cáp cảm biến, đi ống ruột gà</text>
+<text x="24" y="474" class="tm" text-anchor="start">S1</text>
+<text x="24" y="489" class="s" text-anchor="start">BH-485-PH: pH, nhiệt độ</text>
+<text x="24" y="508" class="tm" text-anchor="start">S2</text>
+<text x="24" y="523" class="s" text-anchor="start">BH-485-CL: clo dư (buồng FC)</text>
+<text x="24" y="542" class="tm" text-anchor="start">S4</text>
+<text x="24" y="557" class="s" text-anchor="start">ZDYG-2087-01QX: TSS</text>
+<text x="24" y="576" class="tm" text-anchor="start">SD-500</text>
+<text x="24" y="591" class="s" text-anchor="start">đo màu, đặt trong tủ AT-01</text>
+<rect x="600" y="150" width="250" height="560" rx="6" fill="#f1f3f5" stroke="#0e1012" stroke-width="2"/>
+<text x="614" y="174" class="h" text-anchor="start">AT-01 · tủ đo</text>
+<text x="614" y="192" class="t" text-anchor="start">4 bộ đo BOQU, nguồn 220 V</text>
+<text x="614" y="208" class="s" text-anchor="start">IP65, mái che, cạnh thùng đo</text>
+<rect x="594" y="256" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="600" cy="262" r="2.2" fill="#0e1012"/>
+<text x="612" y="266" class="tm" text-anchor="start">CLG-2096Pro</text>
+<text x="612" y="281" class="s" text-anchor="start">← S2 clo dư</text>
+<rect x="594" y="336" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="600" cy="342" r="2.2" fill="#0e1012"/>
+<text x="612" y="346" class="tm" text-anchor="start">pHG-2081S</text>
+<text x="612" y="361" class="s" text-anchor="start">← S1 pH</text>
+<rect x="594" y="416" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="600" cy="422" r="2.2" fill="#0e1012"/>
+<text x="612" y="426" class="tm" text-anchor="start">SD-500 · vào</text>
+<text x="612" y="441" class="s" text-anchor="start"></text>
+<rect x="594" y="496" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="600" cy="502" r="2.2" fill="#0e1012"/>
+<text x="612" y="506" class="tm" text-anchor="start">TSG-2087S</text>
+<text x="612" y="521" class="s" text-anchor="start">← S4 TSS</text>
+<rect x="594" y="440" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="600" cy="446" r="2.2" fill="#0e1012"/>
+<text x="612" y="450" class="tm" text-anchor="start">SD-500 · ra</text>
+<text x="612" y="466" class="s" text-anchor="start">đo màu (nước mẫu)</text>
+<rect x="844" y="174" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="850" cy="180" r="2.2" fill="#0e1012"/>
+<text x="840" y="184" class="tm" text-anchor="end">XT1 L</text>
+<rect x="844" y="198" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="850" cy="204" r="2.2" fill="#0e1012"/>
+<text x="840" y="208" class="tm" text-anchor="end">XT2 N</text>
+<rect x="844" y="222" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="850" cy="228" r="2.2" fill="#0e1012"/>
+<text x="840" y="232" class="tm" text-anchor="end">XT3 PE</text>
+<rect x="844" y="270" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="850" cy="276" r="2.2" fill="#0e1012"/>
+<text x="840" y="280" class="tm" text-anchor="end">XT11</text>
+<rect x="844" y="294" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="850" cy="300" r="2.2" fill="#0e1012"/>
+<text x="840" y="304" class="tm" text-anchor="end">XT12</text>
+<rect x="844" y="318" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="850" cy="324" r="2.2" fill="#0e1012"/>
+<text x="840" y="328" class="tm" text-anchor="end">XT13</text>
+<rect x="844" y="342" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="850" cy="348" r="2.2" fill="#0e1012"/>
+<text x="840" y="352" class="tm" text-anchor="end">XT14</text>
+<rect x="844" y="366" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="850" cy="372" r="2.2" fill="#0e1012"/>
+<text x="840" y="376" class="tm" text-anchor="end">XT15</text>
+<rect x="844" y="390" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="850" cy="396" r="2.2" fill="#0e1012"/>
+<text x="840" y="400" class="tm" text-anchor="end">XT16</text>
+<rect x="844" y="414" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="850" cy="420" r="2.2" fill="#0e1012"/>
+<text x="840" y="424" class="tm" text-anchor="end">XT17</text>
+<rect x="844" y="438" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="850" cy="444" r="2.2" fill="#0e1012"/>
+<text x="840" y="448" class="tm" text-anchor="end">XT18</text>
+<rect x="844" y="462" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="850" cy="468" r="2.2" fill="#0e1012"/>
+<text x="840" y="472" class="tm" text-anchor="end">XT19</text>
+<rect x="844" y="486" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="850" cy="492" r="2.2" fill="#0e1012"/>
+<text x="840" y="496" class="tm" text-anchor="end">XT20</text>
+<rect x="844" y="534" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="850" cy="540" r="2.2" fill="#0e1012"/>
+<text x="840" y="544" class="tm" text-anchor="end">XT21</text>
+<rect x="844" y="558" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="850" cy="564" r="2.2" fill="#0e1012"/>
+<text x="840" y="568" class="tm" text-anchor="end">XT22</text>
+<text x="804" y="292" class="s" text-anchor="end">pH ← pHG I1</text>
+<text x="804" y="340" class="s" text-anchor="end">nhiệt độ ← pHG I2</text>
+<text x="804" y="388" class="s" text-anchor="end">clo ← CLG I1</text>
+<text x="804" y="436" class="s" text-anchor="end">màu ← SD-500 I</text>
+<text x="804" y="484" class="s" text-anchor="end">TSS ← TSG I1</text>
+<text x="804" y="556" class="s" text-anchor="end">cặp dự phòng</text>
+<text x="614" y="676" class="s" text-anchor="start">Đấu dây từng chân bên trong:</text>
+<text x="614" y="692" class="tm" text-anchor="start">xem tờ 2</text>
+<rect x="1010" y="120" width="576" height="866" rx="6" fill="#fbfbf8" stroke="#5c636a" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="1026" y="146" class="h" text-anchor="start">TỦ ĐIỀU KHIỂN PLC · phần thêm mới</text>
+<rect x="1054" y="166" width="24" height="436" rx="2" fill="#e9ecef" stroke="#0e1012" stroke-width="1.2"/>
+<rect x="1057" y="171" width="18" height="18" rx="2" fill="#fff" stroke="#0e1012" stroke-width="1"/>
+<text x="1066" y="184" class="tm" text-anchor="middle">1</text>
+<rect x="1057" y="195" width="18" height="18" rx="2" fill="#fff" stroke="#0e1012" stroke-width="1"/>
+<text x="1066" y="208" class="tm" text-anchor="middle">2</text>
+<rect x="1057" y="219" width="18" height="18" rx="2" fill="#fff" stroke="#0e1012" stroke-width="1"/>
+<text x="1066" y="232" class="tm" text-anchor="middle">3</text>
+<rect x="1057" y="267" width="18" height="18" rx="2" fill="#fff" stroke="#0e1012" stroke-width="1"/>
+<text x="1066" y="280" class="tm" text-anchor="middle">4</text>
+<rect x="1057" y="291" width="18" height="18" rx="2" fill="#fff" stroke="#0e1012" stroke-width="1"/>
+<text x="1066" y="304" class="tm" text-anchor="middle">5</text>
+<rect x="1057" y="315" width="18" height="18" rx="2" fill="#fff" stroke="#0e1012" stroke-width="1"/>
+<text x="1066" y="328" class="tm" text-anchor="middle">6</text>
+<rect x="1057" y="339" width="18" height="18" rx="2" fill="#fff" stroke="#0e1012" stroke-width="1"/>
+<text x="1066" y="352" class="tm" text-anchor="middle">7</text>
+<rect x="1057" y="363" width="18" height="18" rx="2" fill="#fff" stroke="#0e1012" stroke-width="1"/>
+<text x="1066" y="376" class="tm" text-anchor="middle">8</text>
+<rect x="1057" y="387" width="18" height="18" rx="2" fill="#fff" stroke="#0e1012" stroke-width="1"/>
+<text x="1066" y="400" class="tm" text-anchor="middle">9</text>
+<rect x="1057" y="411" width="18" height="18" rx="2" fill="#fff" stroke="#0e1012" stroke-width="1"/>
+<text x="1066" y="424" class="tm" text-anchor="middle">10</text>
+<rect x="1057" y="435" width="18" height="18" rx="2" fill="#fff" stroke="#0e1012" stroke-width="1"/>
+<text x="1066" y="448" class="tm" text-anchor="middle">11</text>
+<rect x="1057" y="459" width="18" height="18" rx="2" fill="#fff" stroke="#0e1012" stroke-width="1"/>
+<text x="1066" y="472" class="tm" text-anchor="middle">12</text>
+<rect x="1057" y="483" width="18" height="18" rx="2" fill="#fff" stroke="#0e1012" stroke-width="1"/>
+<text x="1066" y="496" class="tm" text-anchor="middle">13</text>
+<rect x="1057" y="531" width="18" height="18" rx="2" fill="#fff" stroke="#0e1012" stroke-width="1"/>
+<text x="1066" y="544" class="tm" text-anchor="middle">14</text>
+<rect x="1057" y="555" width="18" height="18" rx="2" fill="#fff" stroke="#0e1012" stroke-width="1"/>
+<text x="1066" y="568" class="tm" text-anchor="middle">15</text>
+<rect x="1057" y="579" width="18" height="18" rx="2" fill="#fff" stroke="#0e1012" stroke-width="1"/>
+<text x="1066" y="592" class="tm" text-anchor="middle">SH</text>
+<text x="1066" y="618" class="b" text-anchor="middle">TA</text>
+<text x="1066" y="634" class="s" text-anchor="middle">cầu đấu 2,5 mm²</text>
+<path d="M856 180 L1057 180" fill="none" stroke="#e03131" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1048" y="176" class="wn" text-anchor="end">106</text>
+<path d="M856 204 L1057 204" fill="none" stroke="#212529" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1048" y="200" class="wn" text-anchor="end">N</text>
+<path d="M856 228 L1057 228" fill="none" stroke="#2f9e44" stroke-width="2.2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1048" y="224" class="wn" text-anchor="end">PE</text>
+<path d="M856 276 L1057 276" fill="none" stroke="#1971c2" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1048" y="272" class="wn" text-anchor="end">AT1+</text>
+<path d="M856 300 L1057 300" fill="none" stroke="#868e96" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1048" y="296" class="wn" text-anchor="end">AT1−</text>
+<path d="M856 324 L1057 324" fill="none" stroke="#1971c2" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1048" y="320" class="wn" text-anchor="end">AT2+</text>
+<path d="M856 348 L1057 348" fill="none" stroke="#868e96" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1048" y="344" class="wn" text-anchor="end">AT2−</text>
+<path d="M856 372 L1057 372" fill="none" stroke="#1971c2" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1048" y="368" class="wn" text-anchor="end">AT3+</text>
+<path d="M856 396 L1057 396" fill="none" stroke="#868e96" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1048" y="392" class="wn" text-anchor="end">AT3−</text>
+<path d="M856 420 L1057 420" fill="none" stroke="#1971c2" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1048" y="416" class="wn" text-anchor="end">AT4+</text>
+<path d="M856 444 L1057 444" fill="none" stroke="#868e96" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1048" y="440" class="wn" text-anchor="end">AT4−</text>
+<path d="M856 468 L1057 468" fill="none" stroke="#1971c2" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1048" y="464" class="wn" text-anchor="end">AT5+</text>
+<path d="M856 492 L1057 492" fill="none" stroke="#868e96" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1048" y="488" class="wn" text-anchor="end">AT5−</text>
+<path d="M856 540 L1057 540" fill="none" stroke="#7048e8" stroke-width="1.6" stroke-dasharray="3 3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M856 564 L1057 564" fill="none" stroke="#7048e8" stroke-width="1.6" stroke-dasharray="3 3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M890 588 L1057 588" fill="none" stroke="#868e96" stroke-width="1.6" stroke-dasharray="2 3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M880 580 l10 16 M886 580 l10 16" stroke="#0e1012" stroke-width="1.4"/>
+<text x="862" y="612" class="s" text-anchor="start">lưới đầu AT-01: cắt bỏ</text>
+<ellipse cx="930" cy="204.0" rx="12" ry="40.0" fill="none" stroke="#0b7285" stroke-width="1.6"/>
+<ellipse cx="930" cy="420.0" rx="12" ry="160.0" fill="none" stroke="#0b7285" stroke-width="1.6"/>
+<text x="930" y="134" class="cab" text-anchor="middle">W1 · CVV 3×1,5 mm²</text>
+<text x="930" y="652" class="cab" text-anchor="middle">W2 · cáp chống nhiễu</text>
+<text x="930" y="667" class="cab" text-anchor="middle">6 cặp xoắn × 0,5 mm²</text>
+<path d="M1075 180 L1156 180" fill="none" stroke="#e03131" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1156" y="168" width="28" height="24" rx="3" fill="#fff" stroke="#0e1012" stroke-width="1.4"/>
+<path d="M1162 180 L1178 180" fill="none" stroke="#0e1012" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1170" y="162" class="tm" text-anchor="middle">F6 · 2 A</text>
+<path d="M1184 180 L1220 180" fill="none" stroke="#e03131" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1226" y="184" class="s" text-anchor="start">← L1 sau QF0</text>
+<text x="1082" y="176" class="wn" text-anchor="start">106</text>
+<path d="M1075 204 L1120 204" fill="none" stroke="#212529" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1126" y="208" class="s" text-anchor="start">→ thanh N (NB)</text>
+<path d="M1075 228 L1120 228" fill="none" stroke="#2f9e44" stroke-width="2.2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1126" y="232" class="s" text-anchor="start">→ thanh PE (PEB)</text>
+<path d="M1075 588 L1120 588" fill="none" stroke="#868e96" stroke-width="1.6" stroke-dasharray="2 3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1126" y="592" class="s" text-anchor="start">→ thanh PE (nối đất lưới, 1 đầu)</text>
+<text x="1082" y="536" class="s" text-anchor="start">để trống, quấn băng</text>
+<rect x="1300" y="254" width="120" height="210" rx="4" fill="#fff" stroke="#0e1012" stroke-width="1.8"/>
+<text x="1372" y="370" class="b" text-anchor="middle">XD-E4AD</text>
+<text x="1372" y="386" class="b" text-anchor="middle">số 1</text>
+<text x="1372" y="404" class="s" text-anchor="middle">ID10000…</text>
+<rect x="1294" y="270" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="1300" cy="276" r="2.2" fill="#0e1012"/>
+<text x="1310" y="280" class="tm" text-anchor="start">AI0</text>
+<rect x="1294" y="294" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="1300" cy="300" r="2.2" fill="#0e1012"/>
+<text x="1310" y="304" class="tm" text-anchor="start">C0</text>
+<rect x="1294" y="318" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="1300" cy="324" r="2.2" fill="#0e1012"/>
+<text x="1310" y="328" class="tm" text-anchor="start">AI1</text>
+<rect x="1294" y="342" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="1300" cy="348" r="2.2" fill="#0e1012"/>
+<text x="1310" y="352" class="tm" text-anchor="start">C1</text>
+<rect x="1294" y="366" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="1300" cy="372" r="2.2" fill="#0e1012"/>
+<text x="1310" y="376" class="tm" text-anchor="start">AI2</text>
+<rect x="1294" y="390" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="1300" cy="396" r="2.2" fill="#0e1012"/>
+<text x="1310" y="400" class="tm" text-anchor="start">C2</text>
+<rect x="1294" y="414" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="1300" cy="420" r="2.2" fill="#0e1012"/>
+<text x="1310" y="424" class="tm" text-anchor="start">AI3</text>
+<rect x="1294" y="438" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="1300" cy="444" r="2.2" fill="#0e1012"/>
+<text x="1310" y="448" class="tm" text-anchor="start">C3</text>
+<path d="M1075 276 L1294 276" fill="none" stroke="#1971c2" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1286" y="272" class="wn" text-anchor="end">AT1+</text>
+<path d="M1075 300 L1294 300" fill="none" stroke="#868e96" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1286" y="296" class="wn" text-anchor="end">AT1−</text>
+<path d="M1075 324 L1294 324" fill="none" stroke="#1971c2" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1286" y="320" class="wn" text-anchor="end">AT2+</text>
+<path d="M1075 348 L1294 348" fill="none" stroke="#868e96" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1286" y="344" class="wn" text-anchor="end">AT2−</text>
+<path d="M1075 372 L1294 372" fill="none" stroke="#1971c2" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1286" y="368" class="wn" text-anchor="end">AT3+</text>
+<path d="M1075 396 L1294 396" fill="none" stroke="#868e96" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1286" y="392" class="wn" text-anchor="end">AT3−</text>
+<path d="M1075 420 L1294 420" fill="none" stroke="#1971c2" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1286" y="416" class="wn" text-anchor="end">AT4+</text>
+<path d="M1075 444 L1294 444" fill="none" stroke="#868e96" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1286" y="440" class="wn" text-anchor="end">AT4−</text>
+<rect x="1300" y="486" width="120" height="210" rx="4" fill="#fff" stroke="#0e1012" stroke-width="1.8"/>
+<text x="1360" y="594" class="b" text-anchor="middle">XD-E4AD</text>
+<text x="1360" y="610" class="b" text-anchor="middle">số 2</text>
+<text x="1360" y="628" class="s" text-anchor="middle">ID10100…</text>
+<rect x="1294" y="502" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="1300" cy="508" r="2.2" fill="#0e1012"/>
+<text x="1310" y="512" class="tm" text-anchor="start">AI0</text>
+<rect x="1294" y="526" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="1300" cy="532" r="2.2" fill="#0e1012"/>
+<text x="1310" y="536" class="tm" text-anchor="start">C0</text>
+<path d="M1075 468 L1212 468 L1212 508 L1294 508" fill="none" stroke="#1971c2" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1286" y="504" class="wn" text-anchor="end">AT5+</text>
+<path d="M1075 492 L1200 492 L1200 532 L1294 532" fill="none" stroke="#868e96" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1286" y="528" class="wn" text-anchor="end">AT5−</text>
+<text x="1290" y="676" class="s" text-anchor="end">E4AD số 2 · CH1 lưu lượng ra, CH2 DO,</text>
+<text x="1290" y="690" class="s" text-anchor="end">CH3 pH điều hòa: mỗi đầu dò 1 cáp riêng</text>
+<rect x="1300" y="720" width="120" height="74" rx="4" fill="#fff" stroke="#0e1012" stroke-width="1.8"/>
+<text x="1310" y="784" class="b" text-anchor="start">XD-E4AD số 3</text>
+<text x="1290" y="748" class="s" text-anchor="end">CH0 ORP, CH1 mức điều hòa,</text>
+<text x="1290" y="762" class="s" text-anchor="end">CH2 COD, CH3 amoni (dự phòng)</text>
+<rect x="1310" y="156" width="266" height="64" rx="4" fill="#fff" stroke="#0e1012" stroke-width="1.8"/>
+<text x="1322" y="182" class="b" text-anchor="start">PLC XD3-48R-E</text>
+<text x="1322" y="200" class="s" text-anchor="start">chân 24V ra (24V, 0V) trên hàng ngõ vào</text>
+<text x="1322" y="214" class="s" text-anchor="start">(xem nhãn PLC)</text>
+<path d="M1452 220 L1452 732" fill="none" stroke="#1971c2" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1452 266 L1426 266" fill="none" stroke="#1971c2" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1452" cy="266" r="3" fill="#1971c2"/>
+<path d="M1452 498 L1426 498" fill="none" stroke="#1971c2" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1452" cy="498" r="3" fill="#1971c2"/>
+<path d="M1452 732 L1426 732" fill="none" stroke="#1971c2" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1452" cy="732" r="3" fill="#1971c2"/>
+<path d="M1474 220 L1474 754" fill="none" stroke="#0b7285" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1474 288 L1426 288" fill="none" stroke="#0b7285" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1474" cy="288" r="3" fill="#0b7285"/>
+<path d="M1474 520 L1426 520" fill="none" stroke="#0b7285" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1474" cy="520" r="3" fill="#0b7285"/>
+<path d="M1474 754 L1426 754" fill="none" stroke="#0b7285" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1474" cy="754" r="3" fill="#0b7285"/>
+<text x="1448" y="238" class="wn" text-anchor="end">+24V</text>
+<text x="1480" y="238" class="wn" text-anchor="start">0V</text>
+<rect x="1414" y="260" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="1420" cy="266" r="2.2" fill="#0e1012"/>
+<text x="1410" y="270" class="tm" text-anchor="end">24V+</text>
+<rect x="1414" y="282" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="1420" cy="288" r="2.2" fill="#0e1012"/>
+<text x="1410" y="292" class="tm" text-anchor="end">24V−</text>
+<rect x="1414" y="492" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="1420" cy="498" r="2.2" fill="#0e1012"/>
+<text x="1410" y="502" class="tm" text-anchor="end">24V+</text>
+<rect x="1414" y="514" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="1420" cy="520" r="2.2" fill="#0e1012"/>
+<text x="1410" y="524" class="tm" text-anchor="end">24V−</text>
+<rect x="1414" y="726" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="1420" cy="732" r="2.2" fill="#0e1012"/>
+<text x="1410" y="736" class="tm" text-anchor="end">24V+</text>
+<rect x="1414" y="748" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
+<circle cx="1420" cy="754" r="2.2" fill="#0e1012"/>
+<text x="1410" y="758" class="tm" text-anchor="end">24V−</text>
+<path d="M1320 220 L1320 254" fill="none" stroke="#7048e8" stroke-width="3" stroke-dasharray="5 3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1320 464 L1320 486" fill="none" stroke="#7048e8" stroke-width="3" stroke-dasharray="5 3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1320 696 L1320 720" fill="none" stroke="#7048e8" stroke-width="3" stroke-dasharray="5 3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1330" y="480" class="s" text-anchor="start">cáp mở rộng</text>
+<text x="1030" y="830" class="tbh" text-anchor="start">NÉT DÂY</text>
+<path d="M1030 844 L1070 844" fill="none" stroke="#e03131" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1078" y="848" class="tb" text-anchor="start">106 · 220 V sau F6 · lõi đỏ</text>
+<path d="M1030 862 L1070 862" fill="none" stroke="#212529" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1078" y="866" class="tb" text-anchor="start">N · lõi đen</text>
+<path d="M1030 880 L1070 880" fill="none" stroke="#2f9e44" stroke-width="2.2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1078" y="884" class="tb" text-anchor="start">PE · vàng–xanh lá</text>
+<path d="M1030 898 L1070 898" fill="none" stroke="#1971c2" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1078" y="902" class="tb" text-anchor="start">tín hiệu + (AT1+…AT5+)</text>
+<path d="M1300 844 L1340 844" fill="none" stroke="#868e96" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1348" y="848" class="tb" text-anchor="start">tín hiệu − (AT1−…AT5−)</text>
+<path d="M1300 862 L1340 862" fill="none" stroke="#868e96" stroke-width="1.6" stroke-dasharray="2 3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1348" y="866" class="tb" text-anchor="start">lưới chống nhiễu</text>
+<path d="M1300 880 L1340 880" fill="none" stroke="#0b7285" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1348" y="884" class="tb" text-anchor="start">cáp cảm biến / 0V module</text>
+<path d="M1300 898 L1340 898" fill="none" stroke="#7048e8" stroke-width="1.6" stroke-dasharray="3 3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1348" y="902" class="tb" text-anchor="start">cặp dự phòng</text>
+<text x="30" y="678" class="tbh" text-anchor="start">LƯU Ý LẮP ĐẶT</text>
+<text x="30" y="696" class="s" text-anchor="start">1. Clo dư: giữ FI-1 15–30 L/h cố định. Màu: nước qua lõi lọc 5 µm, không có bọt khí.</text>
+<text x="30" y="713" class="s" text-anchor="start">2. S1 pH, S4 TSS treo cách thành và đáy thùng ≥ 5 cm; S4 có chổi tự làm sạch.</text>
+<text x="30" y="730" class="s" text-anchor="start">3. Cáp W2 đi ống riêng, cách cáp motor ≥ 30 cm; lưới nối đất 1 đầu ở tủ PLC.</text>
+<text x="30" y="747" class="s" text-anchor="start">4. Thay lõi lọc F khi FI-2 tụt dưới 0,5 L/phút; súc buồng FC mỗi tháng.</text>
+<rect x="16" y="790" width="980" height="200" rx="4" fill="#fff" stroke="#5c636a" stroke-width="1"/>
+<text x="28" y="808" class="tbh" text-anchor="start">BẢNG ĐẤU NỐI</text>
+<text x="28" y="826" class="tbh" text-anchor="start">Dây</text>
+<text x="86" y="826" class="tbh" text-anchor="start">Tủ AT-01</text>
+<text x="186" y="826" class="tbh" text-anchor="start">Cáp</text>
+<text x="346" y="826" class="tbh" text-anchor="start">TA</text>
+<text x="396" y="826" class="tbh" text-anchor="start">Đến trong tủ PLC</text>
+<text x="616" y="826" class="tbh" text-anchor="start">Ý nghĩa</text>
+<path d="M24 831 L988 831" fill="none" stroke="#5c636a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="28" y="846.0" class="wn" text-anchor="start">106</text>
+<text x="86" y="846.0" class="tb" text-anchor="start">XT1</text>
+<text x="186" y="846.0" class="tb" text-anchor="start">W1</text>
+<text x="346" y="846.0" class="tb" text-anchor="start">1</text>
+<text x="396" y="846.0" class="tb" text-anchor="start">F6 ra (F6 vào: L1 sau QF0)</text>
+<text x="616" y="846.0" class="tb" text-anchor="start">nguồn 220 V cho tủ AT-01</text>
+<text x="28" y="860.5" class="wn" text-anchor="start">N</text>
+<text x="86" y="860.5" class="tb" text-anchor="start">XT2</text>
+<text x="186" y="860.5" class="tb" text-anchor="start">W1</text>
+<text x="346" y="860.5" class="tb" text-anchor="start">2</text>
+<text x="396" y="860.5" class="tb" text-anchor="start">thanh N (NB)</text>
+<text x="616" y="860.5" class="tb" text-anchor="start"></text>
+<text x="28" y="875.0" class="wn" text-anchor="start">PE</text>
+<text x="86" y="875.0" class="tb" text-anchor="start">XT3</text>
+<text x="186" y="875.0" class="tb" text-anchor="start">W1</text>
+<text x="346" y="875.0" class="tb" text-anchor="start">3</text>
+<text x="396" y="875.0" class="tb" text-anchor="start">thanh PE (PEB)</text>
+<text x="616" y="875.0" class="tb" text-anchor="start">nối đất vỏ tủ AT-01</text>
+<text x="28" y="889.5" class="wn" text-anchor="start">AT1±</text>
+<text x="86" y="889.5" class="tb" text-anchor="start">XT11 / XT12</text>
+<text x="186" y="889.5" class="tb" text-anchor="start">W2 cặp 1</text>
+<text x="346" y="889.5" class="tb" text-anchor="start">4 / 5</text>
+<text x="396" y="889.5" class="tb" text-anchor="start">E4AD số 1 · AI0 / C0</text>
+<text x="616" y="889.5" class="tb" text-anchor="start">pH (pHG I1) → AI-01 → D400</text>
+<text x="28" y="904.0" class="wn" text-anchor="start">AT2±</text>
+<text x="86" y="904.0" class="tb" text-anchor="start">XT13 / XT14</text>
+<text x="186" y="904.0" class="tb" text-anchor="start">W2 cặp 2</text>
+<text x="346" y="904.0" class="tb" text-anchor="start">6 / 7</text>
+<text x="396" y="904.0" class="tb" text-anchor="start">E4AD số 1 · AI1 / C1</text>
+<text x="616" y="904.0" class="tb" text-anchor="start">nhiệt độ (pHG I2) → AI-02 → D401</text>
+<text x="28" y="918.5" class="wn" text-anchor="start">AT3±</text>
+<text x="86" y="918.5" class="tb" text-anchor="start">XT15 / XT16</text>
+<text x="186" y="918.5" class="tb" text-anchor="start">W2 cặp 3</text>
+<text x="346" y="918.5" class="tb" text-anchor="start">8 / 9</text>
+<text x="396" y="918.5" class="tb" text-anchor="start">E4AD số 1 · AI2 / C2</text>
+<text x="616" y="918.5" class="tb" text-anchor="start">clo dư (CLG I1) → AI-03 → D402</text>
+<text x="28" y="933.0" class="wn" text-anchor="start">AT4±</text>
+<text x="86" y="933.0" class="tb" text-anchor="start">XT17 / XT18</text>
+<text x="186" y="933.0" class="tb" text-anchor="start">W2 cặp 4</text>
+<text x="346" y="933.0" class="tb" text-anchor="start">10 / 11</text>
+<text x="396" y="933.0" class="tb" text-anchor="start">E4AD số 1 · AI3 / C3</text>
+<text x="616" y="933.0" class="tb" text-anchor="start">màu (SD-500 I) → AI-04 → D403</text>
+<text x="28" y="947.5" class="wn" text-anchor="start">AT5±</text>
+<text x="86" y="947.5" class="tb" text-anchor="start">XT19 / XT20</text>
+<text x="186" y="947.5" class="tb" text-anchor="start">W2 cặp 5</text>
+<text x="346" y="947.5" class="tb" text-anchor="start">12 / 13</text>
+<text x="396" y="947.5" class="tb" text-anchor="start">E4AD số 2 · AI0 / C0</text>
+<text x="616" y="947.5" class="tb" text-anchor="start">TSS (TSG I1) → AI-05 → D404</text>
+<text x="28" y="962.0" class="wn" text-anchor="start">dp</text>
+<text x="86" y="962.0" class="tb" text-anchor="start">XT21 / XT22</text>
+<text x="186" y="962.0" class="tb" text-anchor="start">W2 cặp 6</text>
+<text x="346" y="962.0" class="tb" text-anchor="start">14 / 15</text>
+<text x="396" y="962.0" class="tb" text-anchor="start">để trống, quấn băng</text>
+<text x="616" y="962.0" class="tb" text-anchor="start">dự phòng</text>
+<text x="28" y="976.5" class="wn" text-anchor="start">SH</text>
+<text x="86" y="976.5" class="tb" text-anchor="start">— (cắt)</text>
+<text x="186" y="976.5" class="tb" text-anchor="start">lưới W2</text>
+<text x="346" y="976.5" class="tb" text-anchor="start">SH</text>
+<text x="396" y="976.5" class="tb" text-anchor="start">thanh PE</text>
+<text x="616" y="976.5" class="tb" text-anchor="start">chống nhiễu, 1 đầu</text>
+</svg>

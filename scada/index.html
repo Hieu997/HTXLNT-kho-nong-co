@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>SCADA chỉ tiêu nước thải</title>
+<meta name="claude:search" content="Trang SCADA theo dõi chỉ tiêu nước thải của một trạm xử lý nước thải công nghiệp: sơ đồ trạm có số đo trực tiếp, xu hướng, cảnh báo vượt quy chuẩn, báo cáo ngày và hướng dẫn kết nối cảm biến với PLC. Giao diện kiểu phòng điều khiển, nền thép xám, chữ đen, đỏ cho báo động. Còn gọi là màn hình giám sát, quan trắc online, HMI web.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">
+      <h1>SCADA chỉ tiêu nước thải</h1>
+      <p>Trạm XLNT 50 m³/ngày đêm · giới hạn theo QCVN 40:2025/BTNMT, F ≤ 2 000 m³/ngày</p>
+    </div>
+    <div class="stat" id="stat">
+      <span class="pill" id="sVerdict">…</span>
+      <span class="pill dim" id="sXa">—</span>
+      <span class="pill dim" id="sCol">Cột B</span>
+      <span class="pill dim" id="sSrc">Demo</span>
+      <span class="clock" id="sTime">--:--:--</span>
+    </div>
+  </div>
+  <nav class="tabs wrap" aria-label="Các màn hình">
+    <a href="#tong-quan">Tổng quan</a>
+    <a href="#xu-huong">Xu hướng</a>
+    <a href="#canh-bao">Cảnh báo <b id="nAlarm" class="cnt" hidden></b></a>
+    <a href="#bao-cao">Báo cáo</a>
+    <a href="#cau-hinh">Cấu hình</a>
+    <a href="#ket-noi">Kết nối PLC</a>
+  </nav>
+</header>
+
+<p class="wrap demo-note" id="demoNote">Đang chạy số liệu giả lập để xem thử. Khi lắp cảm biến và gateway, chọn nguồn Firebase ở mục Cấu hình.</p>
+<p class="wrap err" id="errNote" hidden></p>
+
+<main class="wrap">
+
+<!-- ============ TỔNG QUAN ============ -->
+<section class="view" id="v-tong-quan" aria-label="Tổng quan">
+  <div class="ov">
+    <div class="panel mimic">
+      <div class="ph"><h2>Sơ đồ trạm</h2><span class="sub" id="mimTime"></span></div>
+      <div class="scroll"><svg id="mim" viewBox="0 0 1000 400" role="img" aria-label="Sơ đồ dây chuyền xử lý với số đo trực tiếp"></svg></div>
+      <p class="hint">Vuốt ngang để xem hết sơ đồ.</p>
+      <div class="ops" id="ops"></div>
+    </div>
+    <div class="panel outp">
+      <div class="ph"><h2>Nước đầu ra</h2><span class="sub" id="outCol">so với cột B</span></div>
+      <p class="fine" id="outXa"></p>
+      <div id="outRows"></div>
+      <p class="fine">Số đo online để tự theo dõi. Kết quả pháp lý vẫn theo mẫu lấy và phân tích đúng phương pháp của quy chuẩn.</p>
+    </div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+</section>
+
+<!-- ============ XU HƯỚNG ============ -->
+<section class="view" id="v-xu-huong" aria-label="Xu hướng" hidden>
+  <div class="bar">
+    <div class="chips" id="trChips" role="group" aria-label="Chọn chỉ tiêu"></div>
+    <div class="seg" id="trRange" role="group" aria-label="Khoảng thời gian">
+      <button type="button" data-r="6">6 giờ</button><button type="button" data-r="24">24 giờ</button><button type="button" data-r="168">7 ngày</button><button type="button" data-r="720">30 ngày</button>
+    </div>
+  </div>
+  <div class="trends" id="trends"></div>
+</section>
+
+<!-- ============ CẢNH BÁO ============ -->
+<section class="view" id="v-canh-bao" aria-label="Cảnh báo" hidden>
+  <div class="panel">
+    <div class="ph"><h2>Đang xảy ra</h2><span class="sub" id="alDelay"></span></div>
+    <div id="alNow"></div>
+  </div>
+  <div class="panel">
+    <div class="ph"><h2>Lịch sử cảnh báo</h2>
+      <div class="seg sm" id="alFilter" role="group" aria-label="Lọc">
+        <button type="button" data-f="all">Tất cả</button><button type="button" data-f="bad">Vượt QCVN</button><button type="button" data-f="warn">Vận hành</button><button type="button" data-f="new">Chưa xác nhận</button>
+      </div>
+    </div>
+    <div class="scroll"><table class="tb" id="alTb"></table></div>
+    <div class="row-end"><button type="button" class="btn" id="alAckAll">Xác nhận tất cả</button></div>
+  </div>
+</section>
+
+<!-- ============ BÁO CÁO ============ -->
+<section class="view" id="v-bao-cao" aria-label="Báo cáo" hidden>
+  <div class="panel">
+    <div class="ph"><h2>Báo cáo theo ngày</h2>
+      <label class="sel">Tháng <select id="rpMonth"></select></label>
+    </div>
+    <div class="rsum" id="rpSum"></div>
+    <div class="scroll"><table class="tb rp" id="rpTb"></table></div>
+    <div class="row-end">
+      <span class="sub" id="rpMsg" aria-live="polite"></span>
+      <button type="button" class="btn" id="rpCopy">Chép CSV</button>
+      <button type="button" class="btn" id="rpDl">Tải CSV</button>
+    </div>
+    <p class="fine">Lưu lượng ngày tính từ số đo 5 phút. "Tải CSV" chỉ chạy khi trang được đưa lên máy chủ riêng; trong khung xem trước hãy dùng "Chép CSV" rồi dán vào Excel.</p>
+  </div>
+</section>
+
+<!-- ============ CẤU HÌNH ============ -->
+<section class="view" id="v-cau-hinh" aria-label="Cấu hình" hidden>
+  <div class="cfg">
+    <div class="panel">
+      <div class="ph"><h2>Quy chuẩn áp dụng</h2></div>
+      <div class="seg" id="cfCol" role="group" aria-label="Cột QCVN"><button type="button" data-c="A">Cột A</button><button type="button" data-c="B">Cột B</button><button type="button" data-c="C">Cột C</button></div>
+      <p class="sub" id="cfColTxt"></p>
+      <label class="fld">Báo động khi vượt liên tục
+        <select id="cfDelay"><option value="5">5 phút</option><option value="15">15 phút</option><option value="30">30 phút</option><option value="60">60 phút</option></select>
+      </label>
+      <div class="scroll"><table class="tb" id="cfLim"></table></div>
+    </div>
+    <div class="panel">
+      <div class="ph"><h2>Nguồn dữ liệu</h2></div>
+      <div class="seg" id="cfSrc" role="group" aria-label="Nguồn"><button type="button" data-s="demo">Demo</button><button type="button" data-s="firebase">Firebase</button></div>
+      <label class="fld">Địa chỉ Realtime Database
+        <input id="cfUrl" type="url" inputmode="url" placeholder="https://ten-du-an-default-rtdb.asia-southeast1.firebasedatabase.app" autocomplete="off">
+      </label>
+      <label class="fld">Đọc lại mỗi
+        <select id="cfEvery"><option value="5">5 giây</option><option value="10">10 giây</option><option value="30">30 giây</option></select>
+      </label>
+      <div class="row-end"><span class="sub" id="cfMsg" aria-live="polite"></span><button type="button" class="btn pri" id="cfApply">Áp dụng</button></div>
+      <p class="fine">Trong khung xem trước của Claude trang không gọi được máy chủ ngoài, nên nguồn Firebase chỉ chạy khi bạn đưa trang lên Firebase Hosting.</p>
+    </div>
+    <div class="panel wide">
+      <div class="ph"><h2>Ngưỡng vận hành</h2><span class="sub">cảnh báo sớm, không phải quy chuẩn</span></div>
+      <div class="scroll"><table class="tb" id="cfProc"></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KẾT NỐI ============ -->
+<section class="view" id="v-ket-noi" aria-label="Kết nối PLC" hidden>
+  <div class="panel">
+    <div class="ph"><h2>Đường đi của số liệu</h2></div>
+    <ol class="flow" id="flow"></ol>
+  </div>
+  <div class="panel">
+    <div class="ph"><h2>Bảng kênh và thanh ghi</h2><span class="sub">3 module XD-E4AD, Modbus RTU trạm 1 trên COM2</span></div>
+    <div class="scroll"><table class="tb" id="chTb"></table></div>
+  </div>
+  <div class="panel">
+    <div class="ph"><h2>Đấu dây trạm đo đầu ra AT-01</h2><span class="sub">4 bộ đo BOQU → tủ PLC · bản in A3 trong gói bản vẽ</span></div>
+    <div class="scroll"><img class="dwg" src="img/dau-day-tram-do-AT01.svg" alt="Tờ 1: đường nước mẫu cuối ống xả, tủ đo AT-01 và cáp W1, W2 về tủ PLC, cầu đấu TA, module XD-E4AD" width="1600" height="1000"></div>
+    <div class="scroll" style="margin-top:12px"><img class="dwg" src="img/dau-day-vao-PLC-AT01.svg" alt="Tờ 3: 5 vòng 4–20 mA từ bộ đo qua XT, cáp W2, TA vào module XD-E4AD; nguồn F6 và 24 V cho 3 module" width="1600" height="1000"></div>
+    <div class="scroll" style="margin-top:12px"><img class="dwg" src="img/dau-day-chi-tiet-AT01.svg" alt="Tờ 2: đấu dây từng chân trong tủ đo AT-01: QA0, cầu chì FU1–FU4, 4 bộ đo BOQU, cảm biến và ngõ 4–20 mA ra cầu đấu XT" width="1600" height="1000"></div>
+  </div>
+  <div class="panel">
+    <div class="ph"><h2>Lắp đặt và chạy thử</h2></div>
+    <ol class="steps" id="steps"></ol>
+  </div>
+  <div class="panel">
+    <div class="ph"><h2>Mã nguồn đi kèm</h2></div>
+    <div class="codes" id="codes"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap foot">Giới hạn: Thông tư 06/2025/TT-BTNMT ban hành QCVN 40:2025/BTNMT, hiệu lực 01/9/2025. Trạm dưới 200 m³/ngày không thuộc diện bắt buộc quan trắc tự động liên tục.</footer>
+
+<script src="js/config.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/store.js"></script>
+<script src="js/chart.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,814 @@
+﻿Nhóm,Phần,Bước,Lệnh,Chú thích
+A,A1 · Lần đầu chạy: nạp giá trị cài đặt mặc định,0,LDI HM10,chưa khởi tạo
+A,A1 · Lần đầu chạy: nạp giá trị cài đặt mặc định,1,MOV K20 HD0,phút luân phiên bơm điều hòa = 20
+A,A1 · Lần đầu chạy: nạp giá trị cài đặt mặc định,2,MOV K120 HD1,phút luân phiên máy thổi khí = 120
+A,A1 · Lần đầu chạy: nạp giá trị cài đặt mặc định,3,MOV K60 HD2,giới hạn bơm hố gom chạy liền (phút) = 60
+A,A1 · Lần đầu chạy: nạp giá trị cài đặt mặc định,4,MOV K60 HD3,giới hạn bể khử trùng cao liền (phút) = 60
+A,A1 · Lần đầu chạy: nạp giá trị cài đặt mặc định,5,MOV K6 HD20,khuấy: giờ bắt đầu = 6
+A,A1 · Lần đầu chạy: nạp giá trị cài đặt mặc định,6,MOV K0 HD21,khuấy: phút bắt đầu = 0
+A,A1 · Lần đầu chạy: nạp giá trị cài đặt mặc định,7,MOV K3 HD22,khuấy: cách mấy giờ = 3
+A,A1 · Lần đầu chạy: nạp giá trị cài đặt mặc định,8,MOV K6 HD23,khuấy: số lần mỗi ngày = 6
+A,A1 · Lần đầu chạy: nạp giá trị cài đặt mặc định,9,MOV K15 HD24,khuấy: số phút mỗi lần = 15
+A,A1 · Lần đầu chạy: nạp giá trị cài đặt mặc định,10,SET HM10,đánh dấu đã khởi tạo
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,11,LDI HM11,chưa nạp lịch bùn 20 lần
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,12,MOV K8 HD200,bơm bùn lần 1: giờ = 8
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,13,MOV K0 HD201,bơm bùn lần 1: phút = 0
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,14,MOV K20 HD202,bơm bùn lần 1: số phút chạy = 20
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,15,MOV K16 HD203,bơm bùn lần 2: giờ = 16
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,16,MOV K0 HD204,bơm bùn lần 2: phút = 0
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,17,MOV K20 HD205,bơm bùn lần 2: số phút chạy = 20
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,18,MOV K0 HD206,bơm bùn lần 3: giờ = 0
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,19,MOV K0 HD207,bơm bùn lần 3: phút = 0
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,20,MOV K20 HD208,bơm bùn lần 3: số phút chạy = 20
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,21,MOV K1 HD209,bơm bùn lần 4: giờ = 1
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,22,MOV K0 HD210,bơm bùn lần 4: phút = 0
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,23,MOV K20 HD211,bơm bùn lần 4: số phút chạy = 20
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,24,MOV K2 HD212,bơm bùn lần 5: giờ = 2
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,25,MOV K0 HD213,bơm bùn lần 5: phút = 0
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,26,MOV K20 HD214,bơm bùn lần 5: số phút chạy = 20
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,27,MOV K3 HD215,bơm bùn lần 6: giờ = 3
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,28,MOV K0 HD216,bơm bùn lần 6: phút = 0
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,29,MOV K20 HD217,bơm bùn lần 6: số phút chạy = 20
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,30,MOV K4 HD218,bơm bùn lần 7: giờ = 4
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,31,MOV K0 HD219,bơm bùn lần 7: phút = 0
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,32,MOV K20 HD220,bơm bùn lần 7: số phút chạy = 20
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,33,MOV K5 HD221,bơm bùn lần 8: giờ = 5
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,34,MOV K0 HD222,bơm bùn lần 8: phút = 0
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,35,MOV K20 HD223,bơm bùn lần 8: số phút chạy = 20
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,36,MOV K6 HD224,bơm bùn lần 9: giờ = 6
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,37,MOV K0 HD225,bơm bùn lần 9: phút = 0
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,38,MOV K20 HD226,bơm bùn lần 9: số phút chạy = 20
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,39,MOV K7 HD227,bơm bùn lần 10: giờ = 7
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,40,MOV K0 HD228,bơm bùn lần 10: phút = 0
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,41,MOV K20 HD229,bơm bùn lần 10: số phút chạy = 20
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,42,MOV K8 HD230,bơm bùn lần 11: giờ = 8
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,43,MOV K0 HD231,bơm bùn lần 11: phút = 0
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,44,MOV K20 HD232,bơm bùn lần 11: số phút chạy = 20
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,45,MOV K9 HD233,bơm bùn lần 12: giờ = 9
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,46,MOV K0 HD234,bơm bùn lần 12: phút = 0
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,47,MOV K20 HD235,bơm bùn lần 12: số phút chạy = 20
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,48,MOV K10 HD236,bơm bùn lần 13: giờ = 10
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,49,MOV K0 HD237,bơm bùn lần 13: phút = 0
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,50,MOV K20 HD238,bơm bùn lần 13: số phút chạy = 20
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,51,MOV K11 HD239,bơm bùn lần 14: giờ = 11
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,52,MOV K0 HD240,bơm bùn lần 14: phút = 0
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,53,MOV K20 HD241,bơm bùn lần 14: số phút chạy = 20
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,54,MOV K12 HD242,bơm bùn lần 15: giờ = 12
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,55,MOV K0 HD243,bơm bùn lần 15: phút = 0
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,56,MOV K20 HD244,bơm bùn lần 15: số phút chạy = 20
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,57,MOV K13 HD245,bơm bùn lần 16: giờ = 13
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,58,MOV K0 HD246,bơm bùn lần 16: phút = 0
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,59,MOV K20 HD247,bơm bùn lần 16: số phút chạy = 20
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,60,MOV K14 HD248,bơm bùn lần 17: giờ = 14
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,61,MOV K0 HD249,bơm bùn lần 17: phút = 0
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,62,MOV K20 HD250,bơm bùn lần 17: số phút chạy = 20
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,63,MOV K15 HD251,bơm bùn lần 18: giờ = 15
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,64,MOV K0 HD252,bơm bùn lần 18: phút = 0
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,65,MOV K20 HD253,bơm bùn lần 18: số phút chạy = 20
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,66,MOV K16 HD254,bơm bùn lần 19: giờ = 16
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,67,MOV K0 HD255,bơm bùn lần 19: phút = 0
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,68,MOV K20 HD256,bơm bùn lần 19: số phút chạy = 20
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,69,MOV K17 HD257,bơm bùn lần 20: giờ = 17
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,70,MOV K0 HD258,bơm bùn lần 20: phút = 0
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,71,MOV K20 HD259,bơm bùn lần 20: số phút chạy = 20
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,72,SET HM20,bật lần 1
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,73,SET HM21,bật lần 2
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,74,ZRST HM22 HM39,tắt lần 3–20
+A,A1b · Lần đầu có lịch bơm bùn 20 lần: nạp mặc định riêng,75,SET HM11,đánh dấu đã nạp lịch bùn
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,76,LD< HD0 K1,phút luân phiên bơm điều hòa: nhỏ hơn 1
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,77,OR> HD0 K600,hoặc lớn hơn 600
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,78,MOV K20 HD0,trả về 20
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,79,LD< HD1 K10,phút luân phiên máy thổi khí: nhỏ hơn 10
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,80,OR> HD1 K1440,hoặc lớn hơn 1440
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,81,MOV K120 HD1,trả về 120
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,82,LD< HD2 K5,giới hạn bơm hố gom chạy liền (phút): nhỏ hơn 5
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,83,OR> HD2 K600,hoặc lớn hơn 600
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,84,MOV K60 HD2,trả về 60
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,85,LD< HD3 K5,giới hạn bể khử trùng cao liền (phút): nhỏ hơn 5
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,86,OR> HD3 K600,hoặc lớn hơn 600
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,87,MOV K60 HD3,trả về 60
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,88,LD< HD20 K0,khuấy: giờ bắt đầu: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,89,OR> HD20 K23,hoặc lớn hơn 23
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,90,MOV K6 HD20,trả về 6
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,91,LD< HD21 K0,khuấy: phút bắt đầu: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,92,OR> HD21 K59,hoặc lớn hơn 59
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,93,MOV K0 HD21,trả về 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,94,LD< HD22 K1,khuấy: cách mấy giờ: nhỏ hơn 1
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,95,OR> HD22 K12,hoặc lớn hơn 12
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,96,MOV K3 HD22,trả về 3
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,97,LD< HD23 K1,khuấy: số lần mỗi ngày: nhỏ hơn 1
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,98,OR> HD23 K24,hoặc lớn hơn 24
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,99,MOV K6 HD23,trả về 6
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,100,LD< HD24 K1,khuấy: số phút mỗi lần: nhỏ hơn 1
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,101,OR> HD24 K120,hoặc lớn hơn 120
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,102,MOV K15 HD24,trả về 15
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,103,LD< HD200 K0,bơm bùn lần 1: giờ: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,104,OR> HD200 K23,hoặc lớn hơn 23
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,105,MOV K8 HD200,trả về 8
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,106,LD< HD201 K0,bơm bùn lần 1: phút: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,107,OR> HD201 K59,hoặc lớn hơn 59
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,108,MOV K0 HD201,trả về 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,109,LD< HD202 K1,bơm bùn lần 1: số phút chạy: nhỏ hơn 1
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,110,OR> HD202 K240,hoặc lớn hơn 240
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,111,MOV K20 HD202,trả về 20
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,112,LD< HD203 K0,bơm bùn lần 2: giờ: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,113,OR> HD203 K23,hoặc lớn hơn 23
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,114,MOV K16 HD203,trả về 16
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,115,LD< HD204 K0,bơm bùn lần 2: phút: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,116,OR> HD204 K59,hoặc lớn hơn 59
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,117,MOV K0 HD204,trả về 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,118,LD< HD205 K1,bơm bùn lần 2: số phút chạy: nhỏ hơn 1
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,119,OR> HD205 K240,hoặc lớn hơn 240
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,120,MOV K20 HD205,trả về 20
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,121,LD< HD206 K0,bơm bùn lần 3: giờ: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,122,OR> HD206 K23,hoặc lớn hơn 23
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,123,MOV K0 HD206,trả về 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,124,LD< HD207 K0,bơm bùn lần 3: phút: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,125,OR> HD207 K59,hoặc lớn hơn 59
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,126,MOV K0 HD207,trả về 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,127,LD< HD208 K1,bơm bùn lần 3: số phút chạy: nhỏ hơn 1
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,128,OR> HD208 K240,hoặc lớn hơn 240
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,129,MOV K20 HD208,trả về 20
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,130,LD< HD209 K0,bơm bùn lần 4: giờ: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,131,OR> HD209 K23,hoặc lớn hơn 23
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,132,MOV K1 HD209,trả về 1
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,133,LD< HD210 K0,bơm bùn lần 4: phút: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,134,OR> HD210 K59,hoặc lớn hơn 59
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,135,MOV K0 HD210,trả về 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,136,LD< HD211 K1,bơm bùn lần 4: số phút chạy: nhỏ hơn 1
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,137,OR> HD211 K240,hoặc lớn hơn 240
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,138,MOV K20 HD211,trả về 20
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,139,LD< HD212 K0,bơm bùn lần 5: giờ: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,140,OR> HD212 K23,hoặc lớn hơn 23
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,141,MOV K2 HD212,trả về 2
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,142,LD< HD213 K0,bơm bùn lần 5: phút: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,143,OR> HD213 K59,hoặc lớn hơn 59
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,144,MOV K0 HD213,trả về 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,145,LD< HD214 K1,bơm bùn lần 5: số phút chạy: nhỏ hơn 1
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,146,OR> HD214 K240,hoặc lớn hơn 240
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,147,MOV K20 HD214,trả về 20
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,148,LD< HD215 K0,bơm bùn lần 6: giờ: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,149,OR> HD215 K23,hoặc lớn hơn 23
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,150,MOV K3 HD215,trả về 3
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,151,LD< HD216 K0,bơm bùn lần 6: phút: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,152,OR> HD216 K59,hoặc lớn hơn 59
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,153,MOV K0 HD216,trả về 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,154,LD< HD217 K1,bơm bùn lần 6: số phút chạy: nhỏ hơn 1
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,155,OR> HD217 K240,hoặc lớn hơn 240
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,156,MOV K20 HD217,trả về 20
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,157,LD< HD218 K0,bơm bùn lần 7: giờ: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,158,OR> HD218 K23,hoặc lớn hơn 23
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,159,MOV K4 HD218,trả về 4
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,160,LD< HD219 K0,bơm bùn lần 7: phút: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,161,OR> HD219 K59,hoặc lớn hơn 59
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,162,MOV K0 HD219,trả về 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,163,LD< HD220 K1,bơm bùn lần 7: số phút chạy: nhỏ hơn 1
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,164,OR> HD220 K240,hoặc lớn hơn 240
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,165,MOV K20 HD220,trả về 20
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,166,LD< HD221 K0,bơm bùn lần 8: giờ: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,167,OR> HD221 K23,hoặc lớn hơn 23
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,168,MOV K5 HD221,trả về 5
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,169,LD< HD222 K0,bơm bùn lần 8: phút: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,170,OR> HD222 K59,hoặc lớn hơn 59
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,171,MOV K0 HD222,trả về 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,172,LD< HD223 K1,bơm bùn lần 8: số phút chạy: nhỏ hơn 1
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,173,OR> HD223 K240,hoặc lớn hơn 240
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,174,MOV K20 HD223,trả về 20
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,175,LD< HD224 K0,bơm bùn lần 9: giờ: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,176,OR> HD224 K23,hoặc lớn hơn 23
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,177,MOV K6 HD224,trả về 6
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,178,LD< HD225 K0,bơm bùn lần 9: phút: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,179,OR> HD225 K59,hoặc lớn hơn 59
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,180,MOV K0 HD225,trả về 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,181,LD< HD226 K1,bơm bùn lần 9: số phút chạy: nhỏ hơn 1
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,182,OR> HD226 K240,hoặc lớn hơn 240
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,183,MOV K20 HD226,trả về 20
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,184,LD< HD227 K0,bơm bùn lần 10: giờ: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,185,OR> HD227 K23,hoặc lớn hơn 23
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,186,MOV K7 HD227,trả về 7
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,187,LD< HD228 K0,bơm bùn lần 10: phút: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,188,OR> HD228 K59,hoặc lớn hơn 59
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,189,MOV K0 HD228,trả về 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,190,LD< HD229 K1,bơm bùn lần 10: số phút chạy: nhỏ hơn 1
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,191,OR> HD229 K240,hoặc lớn hơn 240
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,192,MOV K20 HD229,trả về 20
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,193,LD< HD230 K0,bơm bùn lần 11: giờ: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,194,OR> HD230 K23,hoặc lớn hơn 23
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,195,MOV K8 HD230,trả về 8
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,196,LD< HD231 K0,bơm bùn lần 11: phút: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,197,OR> HD231 K59,hoặc lớn hơn 59
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,198,MOV K0 HD231,trả về 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,199,LD< HD232 K1,bơm bùn lần 11: số phút chạy: nhỏ hơn 1
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,200,OR> HD232 K240,hoặc lớn hơn 240
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,201,MOV K20 HD232,trả về 20
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,202,LD< HD233 K0,bơm bùn lần 12: giờ: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,203,OR> HD233 K23,hoặc lớn hơn 23
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,204,MOV K9 HD233,trả về 9
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,205,LD< HD234 K0,bơm bùn lần 12: phút: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,206,OR> HD234 K59,hoặc lớn hơn 59
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,207,MOV K0 HD234,trả về 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,208,LD< HD235 K1,bơm bùn lần 12: số phút chạy: nhỏ hơn 1
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,209,OR> HD235 K240,hoặc lớn hơn 240
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,210,MOV K20 HD235,trả về 20
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,211,LD< HD236 K0,bơm bùn lần 13: giờ: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,212,OR> HD236 K23,hoặc lớn hơn 23
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,213,MOV K10 HD236,trả về 10
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,214,LD< HD237 K0,bơm bùn lần 13: phút: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,215,OR> HD237 K59,hoặc lớn hơn 59
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,216,MOV K0 HD237,trả về 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,217,LD< HD238 K1,bơm bùn lần 13: số phút chạy: nhỏ hơn 1
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,218,OR> HD238 K240,hoặc lớn hơn 240
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,219,MOV K20 HD238,trả về 20
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,220,LD< HD239 K0,bơm bùn lần 14: giờ: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,221,OR> HD239 K23,hoặc lớn hơn 23
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,222,MOV K11 HD239,trả về 11
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,223,LD< HD240 K0,bơm bùn lần 14: phút: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,224,OR> HD240 K59,hoặc lớn hơn 59
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,225,MOV K0 HD240,trả về 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,226,LD< HD241 K1,bơm bùn lần 14: số phút chạy: nhỏ hơn 1
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,227,OR> HD241 K240,hoặc lớn hơn 240
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,228,MOV K20 HD241,trả về 20
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,229,LD< HD242 K0,bơm bùn lần 15: giờ: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,230,OR> HD242 K23,hoặc lớn hơn 23
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,231,MOV K12 HD242,trả về 12
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,232,LD< HD243 K0,bơm bùn lần 15: phút: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,233,OR> HD243 K59,hoặc lớn hơn 59
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,234,MOV K0 HD243,trả về 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,235,LD< HD244 K1,bơm bùn lần 15: số phút chạy: nhỏ hơn 1
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,236,OR> HD244 K240,hoặc lớn hơn 240
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,237,MOV K20 HD244,trả về 20
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,238,LD< HD245 K0,bơm bùn lần 16: giờ: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,239,OR> HD245 K23,hoặc lớn hơn 23
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,240,MOV K13 HD245,trả về 13
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,241,LD< HD246 K0,bơm bùn lần 16: phút: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,242,OR> HD246 K59,hoặc lớn hơn 59
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,243,MOV K0 HD246,trả về 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,244,LD< HD247 K1,bơm bùn lần 16: số phút chạy: nhỏ hơn 1
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,245,OR> HD247 K240,hoặc lớn hơn 240
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,246,MOV K20 HD247,trả về 20
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,247,LD< HD248 K0,bơm bùn lần 17: giờ: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,248,OR> HD248 K23,hoặc lớn hơn 23
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,249,MOV K14 HD248,trả về 14
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,250,LD< HD249 K0,bơm bùn lần 17: phút: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,251,OR> HD249 K59,hoặc lớn hơn 59
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,252,MOV K0 HD249,trả về 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,253,LD< HD250 K1,bơm bùn lần 17: số phút chạy: nhỏ hơn 1
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,254,OR> HD250 K240,hoặc lớn hơn 240
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,255,MOV K20 HD250,trả về 20
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,256,LD< HD251 K0,bơm bùn lần 18: giờ: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,257,OR> HD251 K23,hoặc lớn hơn 23
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,258,MOV K15 HD251,trả về 15
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,259,LD< HD252 K0,bơm bùn lần 18: phút: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,260,OR> HD252 K59,hoặc lớn hơn 59
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,261,MOV K0 HD252,trả về 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,262,LD< HD253 K1,bơm bùn lần 18: số phút chạy: nhỏ hơn 1
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,263,OR> HD253 K240,hoặc lớn hơn 240
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,264,MOV K20 HD253,trả về 20
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,265,LD< HD254 K0,bơm bùn lần 19: giờ: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,266,OR> HD254 K23,hoặc lớn hơn 23
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,267,MOV K16 HD254,trả về 16
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,268,LD< HD255 K0,bơm bùn lần 19: phút: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,269,OR> HD255 K59,hoặc lớn hơn 59
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,270,MOV K0 HD255,trả về 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,271,LD< HD256 K1,bơm bùn lần 19: số phút chạy: nhỏ hơn 1
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,272,OR> HD256 K240,hoặc lớn hơn 240
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,273,MOV K20 HD256,trả về 20
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,274,LD< HD257 K0,bơm bùn lần 20: giờ: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,275,OR> HD257 K23,hoặc lớn hơn 23
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,276,MOV K17 HD257,trả về 17
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,277,LD< HD258 K0,bơm bùn lần 20: phút: nhỏ hơn 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,278,OR> HD258 K59,hoặc lớn hơn 59
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,279,MOV K0 HD258,trả về 0
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,280,LD< HD259 K1,bơm bùn lần 20: số phút chạy: nhỏ hơn 1
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,281,OR> HD259 K240,hoặc lớn hơn 240
+A,A2 · Kiểm tra giá trị cài đặt mỗi vòng quét: ngoài giới hạn thì trả về mặc định,282,MOV K20 HD259,trả về 20
+B,"B · Dừng khẩn, mất pha, nút Reset, hệ thống sẵn sàng",283,LD X3,đang nhấn dừng khẩn
+B,"B · Dừng khẩn, mất pha, nút Reset, hệ thống sẵn sàng",284,SET M54,M54: chờ Reset sau dừng khẩn
+B,"B · Dừng khẩn, mất pha, nút Reset, hệ thống sẵn sàng",285,LD M100,nút Reset trên màn
+B,"B · Dừng khẩn, mất pha, nút Reset, hệ thống sẵn sàng",286,PLS M101,M101: xung 1 vòng quét
+B,"B · Dừng khẩn, mất pha, nút Reset, hệ thống sẵn sàng",287,LD M101,
+B,"B · Dừng khẩn, mất pha, nút Reset, hệ thống sẵn sàng",288,ZRST M1 M11,xóa lỗi không hút motor 1–11
+B,"B · Dừng khẩn, mất pha, nút Reset, hệ thống sẵn sàng",289,ZRST M61 M71,xóa lỗi contactor dính 1–11
+B,"B · Dừng khẩn, mất pha, nút Reset, hệ thống sẵn sàng",290,LD M101,
+B,"B · Dừng khẩn, mất pha, nút Reset, hệ thống sẵn sàng",291,ANI X3,đã nhả dừng khẩn
+B,"B · Dừng khẩn, mất pha, nút Reset, hệ thống sẵn sàng",292,RST M54,cho chạy lại
+B,"B · Dừng khẩn, mất pha, nút Reset, hệ thống sẵn sàng",293,LD X2,pha tốt (KP 21-24)
+B,"B · Dừng khẩn, mất pha, nút Reset, hệ thống sẵn sàng",294,ANI X3,không nhấn dừng khẩn
+B,"B · Dừng khẩn, mất pha, nút Reset, hệ thống sẵn sàng",295,ANI M54,đã Reset sau dừng khẩn
+B,"B · Dừng khẩn, mất pha, nút Reset, hệ thống sẵn sàng",296,OUT M0,M0: hệ thống sẵn sàng
+B,"B · Dừng khẩn, mất pha, nút Reset, hệ thống sẵn sàng",297,LDI X2,
+B,"B · Dừng khẩn, mất pha, nút Reset, hệ thống sẵn sàng",298,OUT M50,M50: báo mất pha trên màn
+B,"B · Dừng khẩn, mất pha, nút Reset, hệ thống sẵn sàng",299,LD X3,
+B,"B · Dừng khẩn, mất pha, nút Reset, hệ thống sẵn sàng",300,OUT M51,M51: báo đang dừng khẩn trên màn
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",301,LD Y0,lệnh chạy K1 · Bơm hố gom
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",302,ANI X15,K1 chưa hút
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",303,TMR T11 K30 K100,chờ 3 s
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",304,LD T11,
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",305,SET M1,lỗi Bơm hố gom
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",306,LD Y1,lệnh chạy K2 · Bơm điều hòa A
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",307,ANI X16,K2 chưa hút
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",308,TMR T12 K30 K100,chờ 3 s
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",309,LD T12,
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",310,SET M2,lỗi Bơm điều hòa A
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",311,LD Y2,lệnh chạy K3 · Bơm điều hòa B
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",312,ANI X17,K3 chưa hút
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",313,TMR T13 K30 K100,chờ 3 s
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",314,LD T13,
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",315,SET M3,lỗi Bơm điều hòa B
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",316,LD Y3,lệnh chạy K4 · Bơm bùn
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",317,ANI X20,K4 chưa hút
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",318,TMR T14 K30 K100,chờ 3 s
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",319,LD T14,
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",320,SET M4,lỗi Bơm bùn
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",321,LD Y4,lệnh chạy K5 · Máy thổi khí 1
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",322,ANI X21,K5 chưa hút
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",323,TMR T15 K30 K100,chờ 3 s
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",324,LD T15,
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",325,SET M5,lỗi Máy thổi khí 1
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",326,LD Y5,lệnh chạy K6 · Máy thổi khí 2
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",327,ANI X22,K6 chưa hút
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",328,TMR T16 K30 K100,chờ 3 s
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",329,LD T16,
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",330,SET M6,lỗi Máy thổi khí 2
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",331,LD Y6,lệnh chạy K7 · Định lượng 1
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",332,ANI X23,K7 chưa hút
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",333,TMR T17 K30 K100,chờ 3 s
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",334,LD T17,
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",335,SET M7,lỗi Định lượng 1
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",336,LD Y7,lệnh chạy K8 · Định lượng 2
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",337,ANI X24,K8 chưa hút
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",338,TMR T18 K30 K100,chờ 3 s
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",339,LD T18,
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",340,SET M8,lỗi Định lượng 2
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",341,LD Y10,lệnh chạy K9 · Khuấy hóa chất
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",342,ANI X25,K9 chưa hút
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",343,TMR T19 K30 K100,chờ 3 s
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",344,LD T19,
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",345,SET M9,lỗi Khuấy hóa chất
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",346,LD Y11,lệnh chạy K10 · Bơm cột lọc A
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",347,ANI X30,K10 chưa hút
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",348,TMR T20 K30 K100,chờ 3 s
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",349,LD T20,
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",350,SET M10,lỗi Bơm cột lọc A
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",351,LD Y12,lệnh chạy K11 · Bơm cột lọc B
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",352,ANI X31,K11 chưa hút
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",353,TMR T21 K30 K100,chờ 3 s
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",354,LD T21,
+C,"C1 · Có lệnh chạy mà contactor không hút sau 3 giây (rơ le nhiệt nhảy, cuộn đứt, mất dây)",355,SET M11,lỗi Bơm cột lọc B
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",356,LD X4,SA1 Tự động
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",357,ANI Y0,không có lệnh
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",358,AND X15,K1 vẫn hút
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",359,TMR T31 K30 K100,chờ 3 s
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",360,LD T31,
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",361,SET M61,K1 dính · Bơm hố gom
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",362,LD X5,SA2 Tự động
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",363,ANI Y1,không có lệnh
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",364,AND X16,K2 vẫn hút
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",365,TMR T32 K30 K100,chờ 3 s
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",366,LD T32,
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",367,SET M62,K2 dính · Bơm điều hòa A
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",368,LD X6,SA3 Tự động
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",369,ANI Y2,không có lệnh
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",370,AND X17,K3 vẫn hút
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",371,TMR T33 K30 K100,chờ 3 s
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",372,LD T33,
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",373,SET M63,K3 dính · Bơm điều hòa B
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",374,LD X7,SA4 Tự động
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",375,ANI Y3,không có lệnh
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",376,AND X20,K4 vẫn hút
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",377,TMR T34 K30 K100,chờ 3 s
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",378,LD T34,
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",379,SET M64,K4 dính · Bơm bùn
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",380,LD X10,SA5 Tự động
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",381,ANI Y4,không có lệnh
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",382,AND X21,K5 vẫn hút
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",383,TMR T35 K30 K100,chờ 3 s
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",384,LD T35,
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",385,SET M65,K5 dính · Máy thổi khí 1
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",386,LD X11,SA6 Tự động
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",387,ANI Y5,không có lệnh
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",388,AND X22,K6 vẫn hút
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",389,TMR T36 K30 K100,chờ 3 s
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",390,LD T36,
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",391,SET M66,K6 dính · Máy thổi khí 2
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",392,LD X12,SA7 Tự động
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",393,ANI Y6,không có lệnh
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",394,AND X23,K7 vẫn hút
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",395,TMR T37 K30 K100,chờ 3 s
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",396,LD T37,
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",397,SET M67,K7 dính · Định lượng 1
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",398,LD X13,SA8 Tự động
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",399,ANI Y7,không có lệnh
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",400,AND X24,K8 vẫn hút
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",401,TMR T38 K30 K100,chờ 3 s
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",402,LD T38,
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",403,SET M68,K8 dính · Định lượng 2
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",404,LD X14,SA9 Tự động
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",405,ANI Y10,không có lệnh
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",406,AND X25,K9 vẫn hút
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",407,TMR T39 K30 K100,chờ 3 s
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",408,LD T39,
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",409,SET M69,K9 dính · Khuấy hóa chất
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",410,LD X26,SA10 Tự động
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",411,ANI Y11,không có lệnh
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",412,AND X30,K10 vẫn hút
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",413,TMR T40 K30 K100,chờ 3 s
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",414,LD T40,
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",415,SET M70,K10 dính · Bơm cột lọc A
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",416,LD X27,SA11 Tự động
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",417,ANI Y12,không có lệnh
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",418,AND X31,K11 vẫn hút
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",419,TMR T41 K30 K100,chờ 3 s
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",420,LD T41,
+C,"C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)",421,SET M71,K11 dính · Bơm cột lọc B
+D,D1 · Đọc đồng hồ PLC,422,LD SM000,luôn bật
+D,D1 · Đọc đồng hồ PLC,423,BIN SD015 D20,D20 = giờ
+D,D1 · Đọc đồng hồ PLC,424,BIN SD014 D21,D21 = phút
+D,D1 · Đọc đồng hồ PLC,425,MUL D20 K60 D22,D22 = giờ × 60
+D,D1 · Đọc đồng hồ PLC,426,ADD D22 D21 D22,D22 = phút trong ngày
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,427,LD SM000,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,428,MUL HD200 K60 D200,"giờ × 60 (MUL ghi 32 bit, ô kết thúc bị ghi đè ngay sau)"
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,429,ADD D200 HD201 D200,D200 = phút bắt đầu lần 1
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,430,ADD D200 HD202 D201,D201 = phút kết thúc lần 1
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,431,MUL HD203 K60 D202,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,432,ADD D202 HD204 D202,D202 = phút bắt đầu lần 2
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,433,ADD D202 HD205 D203,D203 = phút kết thúc lần 2
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,434,MUL HD206 K60 D204,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,435,ADD D204 HD207 D204,D204 = phút bắt đầu lần 3
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,436,ADD D204 HD208 D205,D205 = phút kết thúc lần 3
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,437,MUL HD209 K60 D206,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,438,ADD D206 HD210 D206,D206 = phút bắt đầu lần 4
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,439,ADD D206 HD211 D207,D207 = phút kết thúc lần 4
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,440,MUL HD212 K60 D208,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,441,ADD D208 HD213 D208,D208 = phút bắt đầu lần 5
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,442,ADD D208 HD214 D209,D209 = phút kết thúc lần 5
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,443,MUL HD215 K60 D210,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,444,ADD D210 HD216 D210,D210 = phút bắt đầu lần 6
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,445,ADD D210 HD217 D211,D211 = phút kết thúc lần 6
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,446,MUL HD218 K60 D212,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,447,ADD D212 HD219 D212,D212 = phút bắt đầu lần 7
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,448,ADD D212 HD220 D213,D213 = phút kết thúc lần 7
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,449,MUL HD221 K60 D214,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,450,ADD D214 HD222 D214,D214 = phút bắt đầu lần 8
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,451,ADD D214 HD223 D215,D215 = phút kết thúc lần 8
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,452,MUL HD224 K60 D216,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,453,ADD D216 HD225 D216,D216 = phút bắt đầu lần 9
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,454,ADD D216 HD226 D217,D217 = phút kết thúc lần 9
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,455,MUL HD227 K60 D218,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,456,ADD D218 HD228 D218,D218 = phút bắt đầu lần 10
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,457,ADD D218 HD229 D219,D219 = phút kết thúc lần 10
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,458,MUL HD230 K60 D220,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,459,ADD D220 HD231 D220,D220 = phút bắt đầu lần 11
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,460,ADD D220 HD232 D221,D221 = phút kết thúc lần 11
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,461,MUL HD233 K60 D222,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,462,ADD D222 HD234 D222,D222 = phút bắt đầu lần 12
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,463,ADD D222 HD235 D223,D223 = phút kết thúc lần 12
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,464,MUL HD236 K60 D224,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,465,ADD D224 HD237 D224,D224 = phút bắt đầu lần 13
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,466,ADD D224 HD238 D225,D225 = phút kết thúc lần 13
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,467,MUL HD239 K60 D226,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,468,ADD D226 HD240 D226,D226 = phút bắt đầu lần 14
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,469,ADD D226 HD241 D227,D227 = phút kết thúc lần 14
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,470,MUL HD242 K60 D228,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,471,ADD D228 HD243 D228,D228 = phút bắt đầu lần 15
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,472,ADD D228 HD244 D229,D229 = phút kết thúc lần 15
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,473,MUL HD245 K60 D230,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,474,ADD D230 HD246 D230,D230 = phút bắt đầu lần 16
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,475,ADD D230 HD247 D231,D231 = phút kết thúc lần 16
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,476,MUL HD248 K60 D232,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,477,ADD D232 HD249 D232,D232 = phút bắt đầu lần 17
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,478,ADD D232 HD250 D233,D233 = phút kết thúc lần 17
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,479,MUL HD251 K60 D234,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,480,ADD D234 HD252 D234,D234 = phút bắt đầu lần 18
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,481,ADD D234 HD253 D235,D235 = phút kết thúc lần 18
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,482,MUL HD254 K60 D236,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,483,ADD D236 HD255 D236,D236 = phút bắt đầu lần 19
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,484,ADD D236 HD256 D237,D237 = phút kết thúc lần 19
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,485,MUL HD257 K60 D238,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,486,ADD D238 HD258 D238,D238 = phút bắt đầu lần 20
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,487,ADD D238 HD259 D239,D239 = phút kết thúc lần 20
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,488,LD HM20,lần 1 bật
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,489,AND>= D22 D200,đã tới giờ
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,490,AND< D22 D201,chưa hết giờ
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,491,LD HM21,lần 2 bật
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,492,AND>= D22 D202,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,493,AND< D22 D203,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,494,ORB,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,495,LD HM22,lần 3 bật
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,496,AND>= D22 D204,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,497,AND< D22 D205,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,498,ORB,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,499,LD HM23,lần 4 bật
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,500,AND>= D22 D206,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,501,AND< D22 D207,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,502,ORB,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,503,LD HM24,lần 5 bật
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,504,AND>= D22 D208,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,505,AND< D22 D209,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,506,ORB,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,507,LD HM25,lần 6 bật
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,508,AND>= D22 D210,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,509,AND< D22 D211,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,510,ORB,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,511,LD HM26,lần 7 bật
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,512,AND>= D22 D212,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,513,AND< D22 D213,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,514,ORB,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,515,LD HM27,lần 8 bật
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,516,AND>= D22 D214,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,517,AND< D22 D215,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,518,ORB,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,519,LD HM28,lần 9 bật
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,520,AND>= D22 D216,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,521,AND< D22 D217,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,522,ORB,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,523,LD HM29,lần 10 bật
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,524,AND>= D22 D218,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,525,AND< D22 D219,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,526,ORB,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,527,LD HM30,lần 11 bật
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,528,AND>= D22 D220,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,529,AND< D22 D221,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,530,ORB,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,531,LD HM31,lần 12 bật
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,532,AND>= D22 D222,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,533,AND< D22 D223,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,534,ORB,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,535,LD HM32,lần 13 bật
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,536,AND>= D22 D224,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,537,AND< D22 D225,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,538,ORB,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,539,LD HM33,lần 14 bật
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,540,AND>= D22 D226,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,541,AND< D22 D227,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,542,ORB,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,543,LD HM34,lần 15 bật
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,544,AND>= D22 D228,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,545,AND< D22 D229,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,546,ORB,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,547,LD HM35,lần 16 bật
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,548,AND>= D22 D230,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,549,AND< D22 D231,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,550,ORB,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,551,LD HM36,lần 17 bật
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,552,AND>= D22 D232,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,553,AND< D22 D233,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,554,ORB,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,555,LD HM37,lần 18 bật
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,556,AND>= D22 D234,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,557,AND< D22 D235,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,558,ORB,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,559,LD HM38,lần 19 bật
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,560,AND>= D22 D236,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,561,AND< D22 D237,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,562,ORB,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,563,LD HM39,lần 20 bật
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,564,AND>= D22 D238,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,565,AND< D22 D239,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,566,ORB,
+D,D2 · Lịch bơm bùn tuần hoàn 20 lần → M30,567,OUT M30,M30: đến giờ bơm bùn
+D,D3 · Lịch khuấy bồn hóa chất 2 → M31,568,LD SM000,
+D,D3 · Lịch khuấy bồn hóa chất 2 → M31,569,MUL HD20 K60 D40,
+D,D3 · Lịch khuấy bồn hóa chất 2 → M31,570,ADD D40 HD21 D40,D40 = phút bắt đầu
+D,D3 · Lịch khuấy bồn hóa chất 2 → M31,571,SUB D22 D40 D42,D42 = số phút đã qua
+D,D3 · Lịch khuấy bồn hóa chất 2 → M31,572,MUL HD22 K60 D44,D44 = chu kỳ (phút)
+D,D3 · Lịch khuấy bồn hóa chất 2 → M31,573,LD>= D22 D40,đã qua giờ bắt đầu
+D,D3 · Lịch khuấy bồn hóa chất 2 → M31,574,AND> D44 K0,chu kỳ khác 0
+D,D3 · Lịch khuấy bồn hóa chất 2 → M31,575,DIV D42 D44 D46,"D46 = lần thứ mấy, D47 = phút dư"
+D,D3 · Lịch khuấy bồn hóa chất 2 → M31,576,LD>= D22 D40,
+D,D3 · Lịch khuấy bồn hóa chất 2 → M31,577,AND> D44 K0,
+D,D3 · Lịch khuấy bồn hóa chất 2 → M31,578,AND< D46 HD23,chưa quá số lần
+D,D3 · Lịch khuấy bồn hóa chất 2 → M31,579,AND< D47 HD24,đang trong phút khuấy
+D,D3 · Lịch khuấy bồn hóa chất 2 → M31,580,OUT M31,M31: đến giờ khuấy
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,581,LD SM000,luôn bật
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,582,TRD D50,"D50–D56 = năm, tháng, ngày, giờ, phút, giây, thứ"
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,583,LD M103,"nút ""Lấy giờ hiện tại"" trên màn"
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,584,PLS M106,xung 1 vòng quét
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,585,LD M106,
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,586,BMOV D50 D60 K7,chép giờ hiện tại sang ô nhập D60–D66
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,587,LD< D60 K0,năm nhỏ hơn 0
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,588,OR> D60 K99,năm lớn hơn 99
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,589,OR< D61 K1,tháng
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,590,OR> D61 K12,
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,591,OR< D62 K1,ngày
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,592,OR> D62 K31,
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,593,OR< D63 K0,giờ
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,594,OR> D63 K23,
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,595,OR< D64 K0,phút
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,596,OR> D64 K59,
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,597,OR< D65 K0,giây
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,598,OR> D65 K59,
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,599,OR< D66 K0,thứ
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,600,OR> D66 K6,
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,601,OUT M105,"M105: ô nhập giờ sai, màn báo đỏ, không ghi"
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,602,LD M102,"nút ""Ghi vào PLC"" trên màn hoặc bật từ laptop"
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,603,PLS M104,xung 1 vòng quét
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,604,LD M104,
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,605,ANI M105,các ô nhập đều đúng
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,606,TWR D60,ghi giờ mới vào đồng hồ PLC
+E,E1 · Bơm hố gom (Y0 · K1),607,LD X4,SA1 Tự động
+E,E1 · Bơm hố gom (Y0 · K1),608,ANI M1,không lỗi
+E,E1 · Bơm hố gom (Y0 · K1),609,AND M0,hệ thống sẵn sàng
+E,E1 · Bơm hố gom (Y0 · K1),610,AND X0,phao LS1 nổi
+E,E1 · Bơm hố gom (Y0 · K1),611,OUT Y0,K1 bơm hố gom
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",612,LD X5,SA2 Tự động
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",613,ANI M2,A không lỗi
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",614,AND M0,
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",615,OUT M40,M40: bơm A sẵn sàng
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",616,LD X6,SA3 Tự động
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",617,ANI M3,B không lỗi
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",618,AND M0,
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",619,OUT M41,M41: bơm B sẵn sàng
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",620,LD X1,phao LS2 nổi
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",621,LD X16,K2 đã hút
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",622,OR X17,hoặc K3 đã hút
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",623,ANB,
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",624,ANDP SM014,sườn lên xung 1 phút: chỉ đếm đúng mốc phút
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",625,CNT C0 HD0,đếm phút chạy
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",626,LDP C0,đủ HD0 phút
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",627,ALT M20,"đổi phiên: M20 tắt = A, bật = B"
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",628,LD C0,
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",629,RST C0,đếm lại từ 0
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",630,LD X1,phao LS2 nổi
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",631,AND M40,A sẵn sàng
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",632,LDI M20,đang phiên A
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",633,ORI M41,hoặc B không sẵn sàng
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",634,ANB,
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",635,ANI X17,K3 không hút
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",636,OUT Y1,K2 bơm điều hòa A
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",637,LD X1,
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",638,AND M41,B sẵn sàng
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",639,LD M20,đang phiên B
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",640,ORI M40,hoặc A không sẵn sàng
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",641,ANB,
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",642,ANI Y1,khóa chéo với lệnh A
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",643,ANI X16,K2 không hút
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",644,OUT Y2,K3 bơm điều hòa B
+E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",645,LD X12,SA7 Tự động
+E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",646,ANI M7,
+E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",647,AND M0,
+E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",648,LD X16,K2 đã hút
+E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",649,OR X17,hoặc K3 đã hút
+E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",650,ANB,
+E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",651,OUT Y6,K7 định lượng 1 · hóa chất 1
+E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",652,LD X13,SA8 Tự động
+E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",653,ANI M8,
+E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",654,AND M0,
+E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",655,LD X16,K2 đã hút
+E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",656,OR X17,hoặc K3 đã hút
+E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",657,ANB,
+E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",658,OUT Y7,K8 định lượng 2 · hóa chất 2
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",659,LD X10,SA5 Tự động
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",660,ANI M5,
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",661,AND M0,
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",662,OUT M42,M42: máy 1 sẵn sàng
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",663,LD X11,SA6 Tự động
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",664,ANI M6,
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",665,AND M0,
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",666,OUT M43,M43: máy 2 sẵn sàng
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",667,LD M0,
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",668,LD X21,K5 đã hút
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",669,OR X22,hoặc K6 đã hút
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",670,ANB,
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",671,ANDP SM014,sườn lên xung 1 phút: chỉ đếm đúng mốc phút
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",672,CNT C1 HD1,đếm phút chạy
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",673,LDP C1,
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",674,ALT M21,"đổi máy: M21 tắt = máy 1, bật = máy 2"
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",675,LD C1,
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",676,RST C1,
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",677,LD M42,
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",678,LDI M21,phiên máy 1
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",679,ORI M43,hoặc máy 2 không sẵn sàng
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",680,ANB,
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",681,ANI X22,K6 không hút
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",682,OUT Y4,K5 máy thổi khí 1
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",683,LD M43,
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",684,LD M21,phiên máy 2
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",685,ORI M42,hoặc máy 1 không sẵn sàng
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",686,ANB,
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",687,ANI Y4,khóa chéo với lệnh máy 1
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",688,ANI X21,K5 không hút
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",689,OUT Y5,K6 máy thổi khí 2
+E,E5 · Bơm bùn tuần hoàn bể lắng → bể aerotank (Y3 · K4),690,LD X7,SA4 Tự động
+E,E5 · Bơm bùn tuần hoàn bể lắng → bể aerotank (Y3 · K4),691,ANI M4,
+E,E5 · Bơm bùn tuần hoàn bể lắng → bể aerotank (Y3 · K4),692,AND M0,
+E,E5 · Bơm bùn tuần hoàn bể lắng → bể aerotank (Y3 · K4),693,AND M30,đến giờ
+E,E5 · Bơm bùn tuần hoàn bể lắng → bể aerotank (Y3 · K4),694,OUT Y3,K4 bơm bùn
+E,E6 · Motor khuấy bồn hóa chất 2 (Y10 · K9),695,LD X14,SA9 Tự động
+E,E6 · Motor khuấy bồn hóa chất 2 (Y10 · K9),696,ANI M9,
+E,E6 · Motor khuấy bồn hóa chất 2 (Y10 · K9),697,AND M0,
+E,E6 · Motor khuấy bồn hóa chất 2 (Y10 · K9),698,AND M31,đến giờ
+E,E6 · Motor khuấy bồn hóa chất 2 (Y10 · K9),699,OUT Y10,K9 khuấy hóa chất
+E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",700,LD X26,SA10 Tự động
+E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",701,ANI M10,bơm A không lỗi
+E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",702,AND M0,
+E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",703,AND X32,phao LS3 nổi
+E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",704,OUT Y11,K10 bơm cột lọc A
+E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",705,LD X27,SA11 Tự động
+E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",706,ANI M11,bơm B không lỗi
+E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",707,AND M0,
+E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",708,AND X32,phao LS3 nổi
+E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",709,OUT Y12,K11 bơm cột lọc B
+F,"F1 · Bơm hố gom chạy liền quá HD2 phút (phao kẹt, bơm không lên nước)",710,LD X15,K1 đang hút
+F,"F1 · Bơm hố gom chạy liền quá HD2 phút (phao kẹt, bơm không lên nước)",711,ANDP SM014,sườn lên xung 1 phút: chỉ đếm đúng mốc phút
+F,"F1 · Bơm hố gom chạy liền quá HD2 phút (phao kẹt, bơm không lên nước)",712,CNT C2 HD2,đếm phút chạy liền
+F,"F1 · Bơm hố gom chạy liền quá HD2 phút (phao kẹt, bơm không lên nước)",713,LDI X15,K1 nhả
+F,"F1 · Bơm hố gom chạy liền quá HD2 phút (phao kẹt, bơm không lên nước)",714,RST C2,đếm lại
+F,"F1 · Bơm hố gom chạy liền quá HD2 phút (phao kẹt, bơm không lên nước)",715,LD C2,đủ HD2 phút
+F,"F1 · Bơm hố gom chạy liền quá HD2 phút (phao kẹt, bơm không lên nước)",716,OUT M52,M52: cảnh báo trên màn
+F,"F2 · Bể khử trùng ở mức cao liền quá HD3 phút (bơm cột lọc không bơm được, cột lọc tắc, phao LS3 kẹt)",717,LD X32,phao LS3 nổi
+F,"F2 · Bể khử trùng ở mức cao liền quá HD3 phút (bơm cột lọc không bơm được, cột lọc tắc, phao LS3 kẹt)",718,ANDP SM014,sườn lên xung 1 phút: chỉ đếm đúng mốc phút
+F,"F2 · Bể khử trùng ở mức cao liền quá HD3 phút (bơm cột lọc không bơm được, cột lọc tắc, phao LS3 kẹt)",719,CNT C3 HD3,đếm phút mức cao
+F,"F2 · Bể khử trùng ở mức cao liền quá HD3 phút (bơm cột lọc không bơm được, cột lọc tắc, phao LS3 kẹt)",720,LDI X32,phao LS3 chìm
+F,"F2 · Bể khử trùng ở mức cao liền quá HD3 phút (bơm cột lọc không bơm được, cột lọc tắc, phao LS3 kẹt)",721,RST C3,đếm lại
+F,"F2 · Bể khử trùng ở mức cao liền quá HD3 phút (bơm cột lọc không bơm được, cột lọc tắc, phao LS3 kẹt)",722,LD C3,đủ HD3 phút
+F,"F2 · Bể khử trùng ở mức cao liền quá HD3 phút (bơm cột lọc không bơm được, cột lọc tắc, phao LS3 kẹt)",723,OUT M53,M53: cảnh báo trên màn
+G,G · Đếm giờ chạy và số lần chạy từng motor,724,LD X15,K1 đang hút · Bơm hố gom
+G,G · Đếm giờ chạy và số lần chạy từng motor,725,ANDP SM014,mỗi phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,726,INC HD101,cộng 1 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,727,LD>= HD101 K60,đủ 60 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,728,INC HD100,cộng 1 giờ
+G,G · Đếm giờ chạy và số lần chạy từng motor,729,MOV K0 HD101,
+G,G · Đếm giờ chạy và số lần chạy từng motor,730,LDP X15,K vừa hút
+G,G · Đếm giờ chạy và số lần chạy từng motor,731,INC HD130,cộng 1 lần chạy
+G,G · Đếm giờ chạy và số lần chạy từng motor,732,LD X16,K2 đang hút · Bơm điều hòa A
+G,G · Đếm giờ chạy và số lần chạy từng motor,733,ANDP SM014,mỗi phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,734,INC HD103,cộng 1 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,735,LD>= HD103 K60,đủ 60 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,736,INC HD102,cộng 1 giờ
+G,G · Đếm giờ chạy và số lần chạy từng motor,737,MOV K0 HD103,
+G,G · Đếm giờ chạy và số lần chạy từng motor,738,LDP X16,K vừa hút
+G,G · Đếm giờ chạy và số lần chạy từng motor,739,INC HD131,cộng 1 lần chạy
+G,G · Đếm giờ chạy và số lần chạy từng motor,740,LD X17,K3 đang hút · Bơm điều hòa B
+G,G · Đếm giờ chạy và số lần chạy từng motor,741,ANDP SM014,mỗi phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,742,INC HD105,cộng 1 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,743,LD>= HD105 K60,đủ 60 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,744,INC HD104,cộng 1 giờ
+G,G · Đếm giờ chạy và số lần chạy từng motor,745,MOV K0 HD105,
+G,G · Đếm giờ chạy và số lần chạy từng motor,746,LDP X17,K vừa hút
+G,G · Đếm giờ chạy và số lần chạy từng motor,747,INC HD132,cộng 1 lần chạy
+G,G · Đếm giờ chạy và số lần chạy từng motor,748,LD X20,K4 đang hút · Bơm bùn
+G,G · Đếm giờ chạy và số lần chạy từng motor,749,ANDP SM014,mỗi phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,750,INC HD107,cộng 1 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,751,LD>= HD107 K60,đủ 60 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,752,INC HD106,cộng 1 giờ
+G,G · Đếm giờ chạy và số lần chạy từng motor,753,MOV K0 HD107,
+G,G · Đếm giờ chạy và số lần chạy từng motor,754,LDP X20,K vừa hút
+G,G · Đếm giờ chạy và số lần chạy từng motor,755,INC HD133,cộng 1 lần chạy
+G,G · Đếm giờ chạy và số lần chạy từng motor,756,LD X21,K5 đang hút · Máy thổi khí 1
+G,G · Đếm giờ chạy và số lần chạy từng motor,757,ANDP SM014,mỗi phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,758,INC HD109,cộng 1 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,759,LD>= HD109 K60,đủ 60 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,760,INC HD108,cộng 1 giờ
+G,G · Đếm giờ chạy và số lần chạy từng motor,761,MOV K0 HD109,
+G,G · Đếm giờ chạy và số lần chạy từng motor,762,LDP X21,K vừa hút
+G,G · Đếm giờ chạy và số lần chạy từng motor,763,INC HD134,cộng 1 lần chạy
+G,G · Đếm giờ chạy và số lần chạy từng motor,764,LD X22,K6 đang hút · Máy thổi khí 2
+G,G · Đếm giờ chạy và số lần chạy từng motor,765,ANDP SM014,mỗi phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,766,INC HD111,cộng 1 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,767,LD>= HD111 K60,đủ 60 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,768,INC HD110,cộng 1 giờ
+G,G · Đếm giờ chạy và số lần chạy từng motor,769,MOV K0 HD111,
+G,G · Đếm giờ chạy và số lần chạy từng motor,770,LDP X22,K vừa hút
+G,G · Đếm giờ chạy và số lần chạy từng motor,771,INC HD135,cộng 1 lần chạy
+G,G · Đếm giờ chạy và số lần chạy từng motor,772,LD X23,K7 đang hút · Định lượng 1
+G,G · Đếm giờ chạy và số lần chạy từng motor,773,ANDP SM014,mỗi phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,774,INC HD113,cộng 1 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,775,LD>= HD113 K60,đủ 60 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,776,INC HD112,cộng 1 giờ
+G,G · Đếm giờ chạy và số lần chạy từng motor,777,MOV K0 HD113,
+G,G · Đếm giờ chạy và số lần chạy từng motor,778,LDP X23,K vừa hút
+G,G · Đếm giờ chạy và số lần chạy từng motor,779,INC HD136,cộng 1 lần chạy
+G,G · Đếm giờ chạy và số lần chạy từng motor,780,LD X24,K8 đang hút · Định lượng 2
+G,G · Đếm giờ chạy và số lần chạy từng motor,781,ANDP SM014,mỗi phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,782,INC HD115,cộng 1 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,783,LD>= HD115 K60,đủ 60 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,784,INC HD114,cộng 1 giờ
+G,G · Đếm giờ chạy và số lần chạy từng motor,785,MOV K0 HD115,
+G,G · Đếm giờ chạy và số lần chạy từng motor,786,LDP X24,K vừa hút
+G,G · Đếm giờ chạy và số lần chạy từng motor,787,INC HD137,cộng 1 lần chạy
+G,G · Đếm giờ chạy và số lần chạy từng motor,788,LD X25,K9 đang hút · Khuấy hóa chất
+G,G · Đếm giờ chạy và số lần chạy từng motor,789,ANDP SM014,mỗi phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,790,INC HD117,cộng 1 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,791,LD>= HD117 K60,đủ 60 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,792,INC HD116,cộng 1 giờ
+G,G · Đếm giờ chạy và số lần chạy từng motor,793,MOV K0 HD117,
+G,G · Đếm giờ chạy và số lần chạy từng motor,794,LDP X25,K vừa hút
+G,G · Đếm giờ chạy và số lần chạy từng motor,795,INC HD138,cộng 1 lần chạy
+G,G · Đếm giờ chạy và số lần chạy từng motor,796,LD X30,K10 đang hút · Bơm cột lọc A
+G,G · Đếm giờ chạy và số lần chạy từng motor,797,ANDP SM014,mỗi phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,798,INC HD119,cộng 1 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,799,LD>= HD119 K60,đủ 60 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,800,INC HD118,cộng 1 giờ
+G,G · Đếm giờ chạy và số lần chạy từng motor,801,MOV K0 HD119,
+G,G · Đếm giờ chạy và số lần chạy từng motor,802,LDP X30,K vừa hút
+G,G · Đếm giờ chạy và số lần chạy từng motor,803,INC HD139,cộng 1 lần chạy
+G,G · Đếm giờ chạy và số lần chạy từng motor,804,LD X31,K11 đang hút · Bơm cột lọc B
+G,G · Đếm giờ chạy và số lần chạy từng motor,805,ANDP SM014,mỗi phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,806,INC HD121,cộng 1 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,807,LD>= HD121 K60,đủ 60 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,808,INC HD120,cộng 1 giờ
+G,G · Đếm giờ chạy và số lần chạy từng motor,809,MOV K0 HD121,
+G,G · Đếm giờ chạy và số lần chạy từng motor,810,LDP X31,K vừa hút
+G,G · Đếm giờ chạy và số lần chạy từng motor,811,INC HD140,cộng 1 lần chạy
+,Kết thúc,812,END,

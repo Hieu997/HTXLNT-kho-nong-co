@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tủ điều khiển nước thải</title>
+<meta name="claude:search" content="Mô phỏng tủ điều khiển trạm xử lý nước thải đấu bằng mạch rơ le: bơm hố gom theo phao, 2 bơm điều hòa luân phiên theo phao và timer đôi, bơm bùn theo timer DTS-100, 2 máy thổi khí luân phiên, 2 bơm định lượng chạy theo bơm điều hòa, 2 bơm cột lọc sau bể khử trùng chạy song song theo phao, mỗi motor một công tắc Tự động – Dừng – Tay. Không dùng PLC và HMI, trạng thái xem bằng đèn trên cửa tủ. Có cửa tủ, bản vẽ mạch động lực, mạch điều khiển 220V với số dây và chân tiếp điểm, bản vẽ đấu dây toàn tủ, tất cả đổi màu theo trạng thái.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="band top">
+  <h1>Tủ điều khiển xử lý nước thải</h1>
+  <p>Toàn bộ điều khiển đấu bằng mạch rơ le: phao qua rơ le KF, 2 timer đôi lo luân phiên (bơm điều hòa, máy thổi khí), DTS-100 cho bơm bùn, một DTS-100 nữa cho motor khuấy bồn hóa chất. Không có PLC, không có màn hình: xem trạng thái bằng đèn xanh (đang chạy) và đèn đỏ (quá tải) của từng motor trên cửa tủ. Mỗi motor một công tắc Tự động – Dừng – Tay. Xoay công tắc, nhấn dừng khẩn hoặc dùng bảng mô phỏng, rồi xem bản vẽ đấu dây đổi màu theo.</p>
+</header>
+
+<main class="band stage">
+  <section class="door" aria-label="Cửa tủ điện">
+    <div class="np-main">Tủ điều khiển trạm xử lý nước thải · 380V 3 pha</div>
+    <div class="toprow">
+      <div class="ph"><span class="lamp l1" id="ph1"></span><small>HL1 · L1</small></div>
+      <div class="ph"><span class="lamp l2" id="ph2"></span><small>HL2 · L2</small></div>
+      <div class="ph"><span class="lamp l3" id="ph3"></span><small>HL3 · L3</small></div>
+      <div class="es-wrap"><button type="button" class="estop" id="estop" aria-pressed="false" aria-label="Nút dừng khẩn cấp SB0"><span>Dừng<br>khẩn</span></button><small id="esTx">SB0 · bấm để nhấn, bấm lại để nhả</small></div>
+    </div>
+    <div class="motors" id="doorMotors"></div>
+  </section>
+
+  <aside class="sim" aria-label="Bảng mô phỏng">
+    <h2>Bảng mô phỏng</h2>
+    <p class="clock"><span>Giờ trong mô phỏng</span><b id="simClock">--:--:--</b></p>
+    <label class="fld">Tốc độ
+      <select id="speed">
+        <option value="1">×1 (thật)</option>
+        <option value="10">×10</option>
+        <option value="60" selected>×60 (1 phút = 1 giây)</option>
+        <option value="300">×300</option>
+        <option value="900">×900</option>
+      </select>
+    </label>
+    <div class="btns">
+      <button class="btn" type="button" id="skip10">Tua 10 phút</button>
+      <button class="btn" type="button" id="skipDts">Tua tới lịch bơm bùn</button>
+      <button class="btn" type="button" id="skipMx">Tua tới lịch khuấy</button>
+    </div>
+    <label class="fld col">Nước thải vào hố gom <b id="qinTx">3,0 m³/h</b>
+      <input type="range" id="qin" min="0" max="8" step="0.5" value="3">
+    </label>
+    <div class="lv"><span>Hố gom</span><i><b id="lvHg"></b></i><em id="lvHgTx"></em></div>
+    <div class="lv"><span>Bể điều hòa</span><i><b id="lvDh"></b></i><em id="lvDhTx"></em></div>
+    <div class="lv"><span>Bể khử trùng</span><i><b id="lvKt"></b></i><em id="lvKtTx"></em></div>
+    <h3>Núm chỉnh timer trong tủ</h3>
+    <label class="fld">TT1 bơm điều hòa, mỗi phiên <span class="nb"><input type="number" id="t1" min="1" max="120" value="20"> phút</span></label>
+    <label class="fld">TT2 máy thổi khí, mỗi phiên <span class="nb"><input type="number" id="t2" min="10" max="600" value="120"> phút</span></label>
+    <h3>Nguồn điện</h3>
+    <label class="sw"><input type="checkbox" id="swCb" checked> CB tổng QF0 đóng</label>
+    <label class="sw warn"><input type="checkbox" id="swL3"> Mất pha L3</label>
+    <label class="sw warn"><input type="checkbox" id="swSeq"> Sai thứ tự pha</label>
+    <h3>Quá tải (rơ le nhiệt nhảy)</h3>
+    <div class="olgrid" id="olGrid"></div>
+    <p class="small">Lịch mẫu · DTS1 (bơm bùn): 08:00–08:20 và 16:00–16:20 · DTS2 (khuấy): mỗi 3 giờ khuấy 15 phút, từ 06:00 tới 21:15.</p>
+    <button class="btn wide" type="button" id="reset">Đặt lại mô phỏng</button>
+  </aside>
+</main>
+
+<section class="band dwg">
+  <h2>Bản vẽ đấu dây</h2>
+  <p class="lead">Dây có điện tô màu (đỏ: 220V điều khiển, màu pha: động lực), dây không có điện màu xám. Tiếp điểm đang đóng có vạch xanh lá ở giữa. Số nhỏ cạnh dây là số dây để đánh ống lồng.</p>
+  <h3>1 · Mạch động lực</h3>
+  <div class="scroll paper"><svg id="dPow" viewBox="0 0 1200 600" role="img" aria-label="Bản vẽ mạch động lực 11 motor"></svg></div>
+  <h3>2 · Nguồn, bảo vệ pha, đèn pha, DTS-100, quạt</h3>
+  <div class="scroll paper"><svg id="dSup" viewBox="0 0 1200 400" role="img" aria-label="Bản vẽ nguồn và bảo vệ"></svg></div>
+  <h3>3 · Mạch điều khiển 220V</h3>
+  <div class="scroll paper"><svg id="dLad" viewBox="0 0 1200 1600" role="img" aria-label="Bản vẽ mạch điều khiển 220V dạng thang"></svg></div>
+</section>
+
+<section class="band overall" id="overall">
+  <h2>Bản vẽ tổng thể · đấu dây toàn tủ</h2>
+  <p class="lead">Toàn bộ thiết bị và toàn bộ dây trong tủ trên một bản vẽ: hàng trên là nguồn vào, phao và cầu đấu phao; tiếp theo là cầu chì, bảo vệ pha, dừng khẩn, đèn báo pha, quạt, timer bơm bùn; rồi 3 rơ le phao và 2 timer đôi; bên dưới là 4 dải motor (mỗi dải 3 motor: contactor + rơ le nhiệt, công tắc và đèn trên cửa, cầu đấu X1, motor). Dây cùng một điện thế đi chung một đường ngang, chấm đen là chỗ rẽ nhánh. Chữ xám nhỏ sau số dây là cỡ dây (mm²); cáp ra motor và cáp phao ghi cỡ ngay cạnh cáp. Chạm vào một thiết bị để làm nổi các dây của nó và xem từng chân đi đâu.</p>
+  <div class="wl-bar" id="ovZoom" role="group" aria-label="Thu phóng bản vẽ tổng thể">
+    <button type="button" class="zb" data-z="fit" aria-pressed="true">Vừa khung</button>
+    <button type="button" class="zb" data-z="1" aria-pressed="false">100%</button>
+    <button type="button" class="zb" data-z="1.5" aria-pressed="false">150%</button>
+  </div>
+  <div class="scroll paper" id="ovWrap"><svg id="dAll" viewBox="0 0 1800 2800" role="img" aria-label="Bản vẽ tổng thể đấu dây toàn tủ"></svg></div>
+  <div class="wcap acap" id="aCap" aria-live="polite"></div>
+</section>
+
+<section class="band fr">
+  <h2>Dây phao và dây rơ le · từng chân đi vào thiết bị nào</h2>
+  <p class="lead">Mỗi thẻ có đường đi của tín hiệu và bảng từng chân: số dây, loại dây, nối tới thiết bị và chân nào. Bấm "Xem trên bản vẽ" để làm nổi thiết bị đó trên bản vẽ tổng thể.</p>
+  <div class="frgrid" id="frList"></div>
+</section>
+
+<section class="band wiring" id="wiring">
+  <h2>Sơ đồ đấu dây từng mạch</h2>
+  <p class="lead">Mỗi thiết bị vẽ đủ chân, dây nối từ chân tới chân như khi đi dây trong tủ, số dây ghi dọc ở hai đầu (đánh ống lồng theo số này). Đường bên trong thiết bị là tiếp điểm hoặc cuộn dây nối giữa hai chân, đổi màu theo trạng thái. Vị trí chân được xếp cho dễ nhìn; khi đấu, theo số chân in trên thiết bị. Rê chuột hoặc chạm vào dây để xem nó đi từ đâu tới đâu.</p>
+  <div class="wtabs" id="wTabs" role="tablist" aria-label="Chọn mạch"></div>
+  <div class="scroll paper"><svg id="dWire" viewBox="0 0 1200 800" role="img" aria-label="Sơ đồ đấu dây thực tế theo từng mạch"></svg></div>
+  <p class="wcap" id="wCap" aria-live="polite">Chọn một dây để xem chi tiết.</p>
+</section>
+
+<section class="band pins">
+  <h2>Sơ đồ chân từng thiết bị</h2>
+  <p class="lead">Chân nào làm gì và trong tủ này nối đi đâu. Số chân lấy theo tài liệu hãng; chỗ nào mình chưa chắc có ghi chú để bạn kiểm lại trên nhãn thiết bị trước khi đấu.</p>
+  <div class="pgrid" id="pinGrid"></div>
+</section>
+
+<section class="band wlist">
+  <h2>Bảng đấu nối từng sợi dây</h2>
+  <div class="wl-bar"><label for="wlFilter">Lọc theo mạch</label> <select id="wlFilter"></select> <span id="wlCount" class="mute"></span></div>
+  <div class="scroll plain"><table class="iot wlt"><thead><tr><th>Số dây</th><th>Từ</th><th>Tới</th><th>Loại dây</th><th>Mạch</th></tr></thead><tbody id="wlT"></tbody></table></div>
+</section>
+
+<section class="band inside">
+  <h2>Bên trong tủ</h2>
+  <p class="lead">Đèn trên rơ le phao và timer sáng theo trạng thái thật. Cuộn contactor sáng xanh khi hút; bấm vào rơ le nhiệt để giả lập quá tải.</p>
+  <div class="scroll"><svg id="inside" viewBox="0 0 1200 530" role="img" aria-label="Bố trí thiết bị bên trong tủ điện"></svg></div>
+</section>
+
+<section class="band route" id="di-day">
+  <h2>Đi dây trong tủ</h2>
+  <p class="lead">Từng sợi dây vẽ đúng chỗ trên tấm gắn và mặt sau cánh trong, theo tỉ lệ mm của vỏ 1000 × 800 × 400: ra khỏi chân thiết bị, chui vào máng nào, đi tới chân nào. Nhãn ở mỗi chân ghi số dây, cỡ dây (mm²) và đầu bên kia. Dây phân phối về các nhóm cầu đấu có cầu nối răng lược ở hàng 3: X0 (L1 L2 L3 sau QF0), XB (dây 3, N), X2 (phao). Thiết bị trên cánh trong nối tiếp nhau ngay trên cửa, nên mỗi số dây chỉ có 1 sợi qua bó dây bản lề. Bấm vào dây hoặc nhãn để xem dây đó đi đâu.</p>
+  <div class="wl-bar" id="rtZoom" role="group" aria-label="Thu phóng bản vẽ đi dây">
+    <button type="button" class="zb" data-z="fit" aria-pressed="false">Vừa khung</button>
+    <button type="button" class="zb" data-z="2" aria-pressed="true">2×</button>
+    <button type="button" class="zb" data-z="3" aria-pressed="false">3×</button>
+  </div>
+  <div class="wcap" id="rtCap" aria-live="polite"></div>
+  <div id="rtFig">
+    <div class="scroll paper" id="rtWrapP"><svg id="rtPlate" viewBox="0 0 800 1000" role="img" aria-label="Đi dây trên tấm gắn thiết bị"></svg></div>
+    <div class="scroll paper" id="rtWrapD"><svg id="rtDoor" viewBox="0 0 800 1000" role="img" aria-label="Đi dây trên mặt sau cánh trong"></svg></div>
+  </div>
+  <p class="small" id="rtCount"></p>
+  <h3>Trình tự đi dây</h3>
+  <ol class="rt-steps" id="rtSteps">
+    <li><b>Cắt và đánh số trước.</b> Cắt từng sợi theo cột "Dài cắt" trong bảng đi dây bên dưới, xỏ ống lồng số dây vào cả 2 đầu, bó theo mạch.</li>
+    <li><b>Lắp phần cứng.</b> Gắn ray, máng, thiết bị, cầu đấu theo tờ tấm gắn. Lắp cầu nối răng lược cho các nhóm X0 (L1 L2 L3), XB (dây 3, N) đúng số cầu đấu trong bảng cầu đấu. Ray có cầu đấu PE bắt chặt vào tấm gắn, nối về thanh PE.</li>
+    <li><b>Cáp nguồn.</b> Luồn cáp nguồn qua ốc siết M25, lõi L1 L2 L3 lên máng đứng trái, máng trên, vào đầu trên QF0; lõi N vào đầu dưới cầu đấu đầu nhóm N (đổi cái này sang loại 6 mm², thêm 1 cái so với bảng vật tư); lõi PE thẳng vào thanh PE.</li>
+    <li><b>Dây động lực 2,5 mm² trước.</b> QF0 xuống nhóm L1 L2 L3, nhóm lên từng contactor và cầu chì; rơ le nhiệt xuống cầu đấu X1. Dây động lực nằm sát đáy máng.</li>
+    <li><b>Dây điều khiển 1,0 mm².</b> Đi dây 3 và N trước, rồi từng mạch motor. Mỗi lỗ chân thiết bị tối đa 2 dây; 2 dây chung 1 lỗ cầu đấu thì bấm cos pin đôi.</li>
+    <li><b>Bó dây sang cánh trong.</b> Các dây ra cửa đi lên máng đứng trái tới điểm ra cửa, luồn ống ruột gà, chừa vòng đủ mở cánh hết cỡ, kẹp chặt 2 đầu ống. Trên cánh, dây 3, N nối tiếp từ công tắc, đèn này sang cái kế như hình, chỉ 1 sợi mỗi số đi qua bản lề.</li>
+    <li><b>Dừng khẩn trên cánh ngoài.</b> Dây SB0 đi ống mềm riêng qua bản lề cánh ngoài.</li>
+    <li><b>Cáp hiện trường.</b> Cáp motor CVV 4×1,5 vào đầu dưới cầu đấu X1, lõi PE vào cầu đấu PE kế bên. Cáp phao lên máng đứng trái, vào đầu dưới cầu đấu X2.</li>
+    <li><b>Kiểm trước khi đóng điện.</b> Đo thông từng dây theo bảng đi dây, kéo nhẹ từng đầu cos, siết lại cầu đấu động lực. Đo cách điện mạch động lực bằng megger 500 V sau khi tháo dây timer, rơ le bảo vệ pha. Đóng nắp máng rồi mới đóng điện.</li>
+  </ol>
+  <div class="rt-grid">
+    <div><h3>Cầu đấu hàng 3 · nhóm chia và cầu nối</h3>
+      <div class="scroll plain rt-tall"><table class="iot"><thead><tr><th>Cầu đấu</th><th>Dây</th><th>Cầu nối</th><th>Đầu trên nối tới</th><th>Đầu dưới nối tới</th></tr></thead><tbody id="rtTS"></tbody></table></div></div>
+    <div><h3>Độ đầy máng</h3>
+      <div class="scroll plain"><table class="iot"><thead><tr><th>Máng</th><th>Cỡ mm</th><th>Dây nhiều nhất</th><th>Tiết diện dây mm²</th><th>Đầy</th></tr></thead><tbody id="rtFill"></tbody></table></div>
+      <p class="small">Đầy tính theo tiết diện ngoài cả vỏ của dây (ước đoán), nên giữ dưới 50 % để còn đóng nắp máng và thêm dây sau này.</p>
+      <h3>Chiều dài dây cần cắt</h3>
+      <div class="scroll plain"><table class="iot"><thead><tr><th>Loại dây</th><th>Tổng m</th></tr></thead><tbody id="rtSum"></tbody></table></div>
+      <p class="small">Đã cộng 150 mm mỗi sợi để tuốt, bấm cos và uốn. Mua thêm khoảng 20 % cho hao hụt.</p></div>
+  </div>
+  <h3>Bảng đi dây từng sợi</h3>
+  <div class="scroll plain rt-tall"><table class="iot rt-list"><thead><tr><th>#</th><th>Số dây</th><th>Cỡ, màu</th><th>Từ</th><th>Tới</th><th>Đi qua</th><th>Dài cắt mm</th></tr></thead><tbody id="rtT"></tbody></table></div>
+</section>
+
+<section class="band io one">
+  <div>
+    <h2>Cách tủ chạy</h2>
+    <ul class="logic">
+      <li><b>Mạch 220V điều khiển (dây 3)</b> đi qua cầu chì F4 → tiếp điểm 11-14 của rơ le bảo vệ pha KP → nút dừng khẩn SB0 (11-12). Mất pha, sai thứ tự pha hoặc nhấn dừng khẩn thì mọi contactor nhả, kể cả motor đang chạy Tay.</li>
+      <li><b>Mỗi motor:</b> nhánh Tự động (điều kiện → SA 13-14) song song nhánh Tay (SA 23-24) → khóa chéo nếu có → OL 95-96 → cuộn contactor. Đèn xanh HG mắc song song cuộn contactor.</li>
+      <li><b>Bơm hố gom:</b> phao LS1 → rơ le KF1; tiếp điểm KF1 9-5 cho chạy.</li>
+      <li><b>2 bơm điều hòa:</b> phao LS2 → KF2; KF2 9-5 cấp dây 20 vào chân chung 8 của TT1. TT1 tắt (8-5) là phiên A, bật (8-6) là phiên B. Khóa chéo K2 – K3. Bơm A quá tải thì bơm B vẫn chỉ chạy trong phiên B, muốn B chạy liền thì gạt SA3 sang Tay.</li>
+      <li><b>2 bơm cột lọc (sau bể khử trùng), chạy song song:</b> phao LS3 trong bể khử trùng → KF3; KF3 9-5 cấp dây 200 vào chân 13 của cả SA10 và SA11, nên 2 bơm cùng chạy, không khóa chéo. Một bơm quá tải thì bơm kia vẫn chạy một mình. Nước xuống thấp, phao LS3 chìm thì cả 2 bơm dừng.</li>
+      <li><b>Bơm bùn (tuần hoàn bùn từ bể lắng về bể aerotank):</b> tiếp điểm ra của DTS1 cho chạy.</li>
+      <li><b>Motor khuấy bồn hóa chất 2:</b> tiếp điểm ra của DTS2 (một DTS-100 riêng) cho chạy theo lịch khuấy. Đủ bộ như các motor khác: K9, OL9, SA9, HG9, HR9.</li>
+      <li><b>2 máy thổi khí:</b> TT2 luôn có điện, 8-5 là phiên máy 1, 8-6 là phiên máy 2. Khóa chéo K5 – K6.</li>
+      <li><b>2 bơm định lượng:</b> định lượng 1 bơm hóa chất 1 vào bể anoxic, định lượng 2 bơm hóa chất 2 vào bể khử trùng. Tiếp điểm phụ 53-54 của K2 song song K3 cấp dây 70; bơm điều hòa nào chạy thì định lượng ở Tự động chạy theo.</li>
+      <li><b>Đèn đỏ báo lỗi HR (220V):</b> dây 3 → tiếp điểm 97-98 của rơ le nhiệt → đèn HR → N. Rơ le nhiệt nhảy thì đèn đỏ của motor đó sáng. Khi đang nhấn dừng khẩn hoặc mất pha thì dây 3 mất điện nên đèn đỏ cũng tắt.</li>
+      <li><b>Xem trạng thái:</b> 3 đèn pha HL1–HL3, đèn xanh HG (đang chạy) và đèn đỏ HR (quá tải) của từng motor trên cửa tủ, đèn LED trên rơ le bảo vệ pha KP, rơ le phao và timer trong tủ.</li>
+    </ul>
+    <p class="note">Tủ chỉ có CB tổng QF0, không có CB riêng từng motor: một motor bị chạm chập thì QF0 nhảy và cả trạm dừng, rơ le nhiệt nhỏ có thể hỏng trước khi QF0 kịp cắt, và không ngắt riêng được một motor để sửa. Công suất motor đang tạm chọn: bơm 0,75 kW (kể cả 2 bơm cột lọc), máy thổi khí 2,2 kW, định lượng 0,37 kW. Bơm cột lọc áp lực thường lớn hơn: xem công suất trên nhãn bơm thật rồi chọn lại dải rơ le nhiệt OL10, OL11. Mức nước và lịch DTS-100 là số mẫu để mô phỏng; tủ thật chỉ biết phao bật hay tắt.</p>
+  </div>
+</section>
+
+<script src="js/app.js"></script>
+<script src="js/wiring.js"></script>
+<script src="js/tu-data.js"></script>
+<script src="js/tu-calc.js"></script>
+<script src="js/routing.js"></script>
+</body>
+</html>

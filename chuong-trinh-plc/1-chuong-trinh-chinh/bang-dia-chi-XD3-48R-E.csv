@@ -1,0 +1,294 @@
+﻿Địa chỉ,Nhóm,Dùng làm gì,Ai ghi
+X0,Vào,Phao LS1 (hố gom) (TF:1-2) · bật khi: Nước hố gom cao,Thiết bị
+X1,Vào,Phao LS2 (bể điều hòa) (TF:3-4) · bật khi: Nước bể điều hòa cao,Thiết bị
+X2,Vào,Rơ le bảo vệ pha KP (21-24) · bật khi: Pha tốt,Thiết bị
+X3,Vào,Nút dừng khẩn SB0 (13-14) · bật khi: Đang nhấn dừng khẩn,Thiết bị
+X4,Vào,Công tắc SA1 · Bơm hố gom (13-14) · bật khi: Ở vị trí Tự động,Thiết bị
+X5,Vào,Công tắc SA2 · Bơm điều hòa A (13-14) · bật khi: Ở vị trí Tự động,Thiết bị
+X6,Vào,Công tắc SA3 · Bơm điều hòa B (13-14) · bật khi: Ở vị trí Tự động,Thiết bị
+X7,Vào,Công tắc SA4 · Bơm bùn (13-14) · bật khi: Ở vị trí Tự động,Thiết bị
+X10,Vào,Công tắc SA5 · Máy thổi khí 1 (13-14) · bật khi: Ở vị trí Tự động,Thiết bị
+X11,Vào,Công tắc SA6 · Máy thổi khí 2 (13-14) · bật khi: Ở vị trí Tự động,Thiết bị
+X12,Vào,Công tắc SA7 · Định lượng 1 (13-14) · bật khi: Ở vị trí Tự động,Thiết bị
+X13,Vào,Công tắc SA8 · Định lượng 2 (13-14) · bật khi: Ở vị trí Tự động,Thiết bị
+X14,Vào,Công tắc SA9 · Khuấy hóa chất (13-14) · bật khi: Ở vị trí Tự động,Thiết bị
+X15,Vào,Contactor K1 · Bơm hố gom (13-14) · bật khi: Contactor đã hút,Thiết bị
+X16,Vào,Contactor K2 · Bơm điều hòa A (13-14) · bật khi: Contactor đã hút,Thiết bị
+X17,Vào,Contactor K3 · Bơm điều hòa B (13-14) · bật khi: Contactor đã hút,Thiết bị
+X20,Vào,Contactor K4 · Bơm bùn (13-14) · bật khi: Contactor đã hút,Thiết bị
+X21,Vào,Contactor K5 · Máy thổi khí 1 (13-14) · bật khi: Contactor đã hút,Thiết bị
+X22,Vào,Contactor K6 · Máy thổi khí 2 (13-14) · bật khi: Contactor đã hút,Thiết bị
+X23,Vào,Contactor K7 · Định lượng 1 (13-14) · bật khi: Contactor đã hút,Thiết bị
+X24,Vào,Contactor K8 · Định lượng 2 (13-14) · bật khi: Contactor đã hút,Thiết bị
+X25,Vào,Contactor K9 · Khuấy hóa chất (13-14) · bật khi: Contactor đã hút,Thiết bị
+X26,Vào,Công tắc SA10 · Bơm cột lọc A (13-14) · bật khi: Ở vị trí Tự động,Thiết bị
+X27,Vào,Công tắc SA11 · Bơm cột lọc B (13-14) · bật khi: Ở vị trí Tự động,Thiết bị
+X30,Vào,Contactor K10 · Bơm cột lọc A (13-14) · bật khi: Contactor đã hút,Thiết bị
+X31,Vào,Contactor K11 · Bơm cột lọc B (13-14) · bật khi: Contactor đã hút,Thiết bị
+X32,Vào,Phao LS3 (bể khử trùng) (TF:5-6) · bật khi: Nước bể khử trùng cao,Thiết bị
+Y0,Ra,K1 · Bơm hố gom · dây 10 → SA1:33,PLC
+Y1,Ra,K2 · Bơm điều hòa A · dây 20 → SA2:33,PLC
+Y2,Ra,K3 · Bơm điều hòa B · dây 30 → SA3:33,PLC
+Y3,Ra,K4 · Bơm bùn · dây 40 → SA4:33,PLC
+Y4,Ra,K5 · Máy thổi khí 1 · dây 50 → SA5:33,PLC
+Y5,Ra,K6 · Máy thổi khí 2 · dây 60 → SA6:33,PLC
+Y6,Ra,K7 · Định lượng 1 · dây 70 → SA7:33,PLC
+Y7,Ra,K8 · Định lượng 2 · dây 80 → SA8:33,PLC
+Y10,Ra,K9 · Khuấy hóa chất · dây 90 → SA9:33,PLC
+Y11,Ra,K10 · Bơm cột lọc A · dây 200 → SA10:33,PLC
+Y12,Ra,K11 · Bơm cột lọc B · dây 210 → SA11:33,PLC
+M0,B,Hệ thống sẵn sàng,PLC
+M1,C1,Lỗi không hút · Bơm hố gom,PLC
+M2,C1,Lỗi không hút · Bơm điều hòa A,PLC
+M3,C1,Lỗi không hút · Bơm điều hòa B,PLC
+M4,C1,Lỗi không hút · Bơm bùn,PLC
+M5,C1,Lỗi không hút · Máy thổi khí 1,PLC
+M6,C1,Lỗi không hút · Máy thổi khí 2,PLC
+M7,C1,Lỗi không hút · Định lượng 1,PLC
+M8,C1,Lỗi không hút · Định lượng 2,PLC
+M9,C1,Lỗi không hút · Khuấy hóa chất,PLC
+M10,C1,Lỗi không hút · Bơm cột lọc A,PLC
+M11,C1,Lỗi không hút · Bơm cột lọc B,PLC
+M20,E2,"Phiên bơm điều hòa: tắt = A, bật = B",PLC
+M21,E4,"Phiên máy thổi khí: tắt = máy 1, bật = máy 2",PLC
+M30,D2,Đến giờ bơm bùn,PLC
+M31,D3,Đến giờ khuấy,PLC
+M40,E2,Bơm điều hòa A sẵn sàng,PLC
+M41,E2,Bơm điều hòa B sẵn sàng,PLC
+M42,E4,Máy thổi khí 1 sẵn sàng,PLC
+M43,E4,Máy thổi khí 2 sẵn sàng,PLC
+M50,B,Báo mất pha,PLC
+M51,B,Báo đang dừng khẩn,PLC
+M52,F1,Cảnh báo bơm hố gom chạy liền,PLC
+M53,F2,Cảnh báo bể khử trùng cao liền,PLC
+M54,B,Chờ Reset sau dừng khẩn,PLC
+M61,C2,Contactor hoặc ngõ ra dính · Bơm hố gom,PLC
+M62,C2,Contactor hoặc ngõ ra dính · Bơm điều hòa A,PLC
+M63,C2,Contactor hoặc ngõ ra dính · Bơm điều hòa B,PLC
+M64,C2,Contactor hoặc ngõ ra dính · Bơm bùn,PLC
+M65,C2,Contactor hoặc ngõ ra dính · Máy thổi khí 1,PLC
+M66,C2,Contactor hoặc ngõ ra dính · Máy thổi khí 2,PLC
+M67,C2,Contactor hoặc ngõ ra dính · Định lượng 1,PLC
+M68,C2,Contactor hoặc ngõ ra dính · Định lượng 2,PLC
+M69,C2,Contactor hoặc ngõ ra dính · Khuấy hóa chất,PLC
+M70,C2,Contactor hoặc ngõ ra dính · Bơm cột lọc A,PLC
+M71,C2,Contactor hoặc ngõ ra dính · Bơm cột lọc B,PLC
+M100,B,Nút Reset trên màn (nhấn nhả),Màn hình
+M101,B,Xung Reset 1 vòng quét,PLC
+M102,D4,"Nút Ghi giờ vào PLC (nhấn nhả, hoặc bật từ laptop)",Màn hình
+M103,D4,Nút Lấy giờ hiện tại (nhấn nhả),Màn hình
+M104,D4,Xung ghi giờ,PLC
+M105,D4,"Ô nhập giờ sai, không ghi",PLC
+M106,D4,Xung lấy giờ,PLC
+HM20,D2,Bật/tắt bơm bùn lần 1,Màn hình
+HM21,D2,Bật/tắt bơm bùn lần 2,Màn hình
+HM22,D2,Bật/tắt bơm bùn lần 3,Màn hình
+HM23,D2,Bật/tắt bơm bùn lần 4,Màn hình
+HM24,D2,Bật/tắt bơm bùn lần 5,Màn hình
+HM25,D2,Bật/tắt bơm bùn lần 6,Màn hình
+HM26,D2,Bật/tắt bơm bùn lần 7,Màn hình
+HM27,D2,Bật/tắt bơm bùn lần 8,Màn hình
+HM28,D2,Bật/tắt bơm bùn lần 9,Màn hình
+HM29,D2,Bật/tắt bơm bùn lần 10,Màn hình
+HM30,D2,Bật/tắt bơm bùn lần 11,Màn hình
+HM31,D2,Bật/tắt bơm bùn lần 12,Màn hình
+HM32,D2,Bật/tắt bơm bùn lần 13,Màn hình
+HM33,D2,Bật/tắt bơm bùn lần 14,Màn hình
+HM34,D2,Bật/tắt bơm bùn lần 15,Màn hình
+HM35,D2,Bật/tắt bơm bùn lần 16,Màn hình
+HM36,D2,Bật/tắt bơm bùn lần 17,Màn hình
+HM37,D2,Bật/tắt bơm bùn lần 18,Màn hình
+HM38,D2,Bật/tắt bơm bùn lần 19,Màn hình
+HM39,D2,Bật/tắt bơm bùn lần 20,Màn hình
+HM10,A1,Đã nạp giá trị mặc định,PLC
+HM11,A1b,Đã nạp lịch bơm bùn 20 lần,PLC
+T11,C1,Chờ 3 s contactor hút · Bơm hố gom,PLC
+T12,C1,Chờ 3 s contactor hút · Bơm điều hòa A,PLC
+T13,C1,Chờ 3 s contactor hút · Bơm điều hòa B,PLC
+T14,C1,Chờ 3 s contactor hút · Bơm bùn,PLC
+T15,C1,Chờ 3 s contactor hút · Máy thổi khí 1,PLC
+T16,C1,Chờ 3 s contactor hút · Máy thổi khí 2,PLC
+T17,C1,Chờ 3 s contactor hút · Định lượng 1,PLC
+T18,C1,Chờ 3 s contactor hút · Định lượng 2,PLC
+T19,C1,Chờ 3 s contactor hút · Khuấy hóa chất,PLC
+T20,C1,Chờ 3 s contactor hút · Bơm cột lọc A,PLC
+T21,C1,Chờ 3 s contactor hút · Bơm cột lọc B,PLC
+T31,C2,Chờ 3 s contactor dính · Bơm hố gom,PLC
+T32,C2,Chờ 3 s contactor dính · Bơm điều hòa A,PLC
+T33,C2,Chờ 3 s contactor dính · Bơm điều hòa B,PLC
+T34,C2,Chờ 3 s contactor dính · Bơm bùn,PLC
+T35,C2,Chờ 3 s contactor dính · Máy thổi khí 1,PLC
+T36,C2,Chờ 3 s contactor dính · Máy thổi khí 2,PLC
+T37,C2,Chờ 3 s contactor dính · Định lượng 1,PLC
+T38,C2,Chờ 3 s contactor dính · Định lượng 2,PLC
+T39,C2,Chờ 3 s contactor dính · Khuấy hóa chất,PLC
+T40,C2,Chờ 3 s contactor dính · Bơm cột lọc A,PLC
+T41,C2,Chờ 3 s contactor dính · Bơm cột lọc B,PLC
+C0,E2,Đếm phút đổi phiên bơm điều hòa,PLC
+C1,E4,Đếm phút đổi phiên máy thổi khí,PLC
+C2,F1,Đếm phút bơm hố gom chạy liền,PLC
+C3,F2,Đếm phút bể khử trùng cao liền,PLC
+D20,D1,Giờ hiện tại,PLC
+D21,D1,Phút hiện tại,PLC
+D22,D1,Phút trong ngày (D23 bị MUL dùng),PLC
+D200,D2,Bơm bùn lần 1: phút bắt đầu,PLC
+D201,D2,Bơm bùn lần 1: phút kết thúc,PLC
+D202,D2,Bơm bùn lần 2: phút bắt đầu,PLC
+D203,D2,Bơm bùn lần 2: phút kết thúc,PLC
+D204,D2,Bơm bùn lần 3: phút bắt đầu,PLC
+D205,D2,Bơm bùn lần 3: phút kết thúc,PLC
+D206,D2,Bơm bùn lần 4: phút bắt đầu,PLC
+D207,D2,Bơm bùn lần 4: phút kết thúc,PLC
+D208,D2,Bơm bùn lần 5: phút bắt đầu,PLC
+D209,D2,Bơm bùn lần 5: phút kết thúc,PLC
+D210,D2,Bơm bùn lần 6: phút bắt đầu,PLC
+D211,D2,Bơm bùn lần 6: phút kết thúc,PLC
+D212,D2,Bơm bùn lần 7: phút bắt đầu,PLC
+D213,D2,Bơm bùn lần 7: phút kết thúc,PLC
+D214,D2,Bơm bùn lần 8: phút bắt đầu,PLC
+D215,D2,Bơm bùn lần 8: phút kết thúc,PLC
+D216,D2,Bơm bùn lần 9: phút bắt đầu,PLC
+D217,D2,Bơm bùn lần 9: phút kết thúc,PLC
+D218,D2,Bơm bùn lần 10: phút bắt đầu,PLC
+D219,D2,Bơm bùn lần 10: phút kết thúc,PLC
+D220,D2,Bơm bùn lần 11: phút bắt đầu,PLC
+D221,D2,Bơm bùn lần 11: phút kết thúc,PLC
+D222,D2,Bơm bùn lần 12: phút bắt đầu,PLC
+D223,D2,Bơm bùn lần 12: phút kết thúc,PLC
+D224,D2,Bơm bùn lần 13: phút bắt đầu,PLC
+D225,D2,Bơm bùn lần 13: phút kết thúc,PLC
+D226,D2,Bơm bùn lần 14: phút bắt đầu,PLC
+D227,D2,Bơm bùn lần 14: phút kết thúc,PLC
+D228,D2,Bơm bùn lần 15: phút bắt đầu,PLC
+D229,D2,Bơm bùn lần 15: phút kết thúc,PLC
+D230,D2,Bơm bùn lần 16: phút bắt đầu,PLC
+D231,D2,Bơm bùn lần 16: phút kết thúc,PLC
+D232,D2,Bơm bùn lần 17: phút bắt đầu,PLC
+D233,D2,Bơm bùn lần 17: phút kết thúc,PLC
+D234,D2,Bơm bùn lần 18: phút bắt đầu,PLC
+D235,D2,Bơm bùn lần 18: phút kết thúc,PLC
+D236,D2,Bơm bùn lần 19: phút bắt đầu,PLC
+D237,D2,Bơm bùn lần 19: phút kết thúc,PLC
+D238,D2,Bơm bùn lần 20: phút bắt đầu,PLC
+D239,D2,Bơm bùn lần 20: phút kết thúc,PLC
+D50,D4,Đồng hồ PLC đọc bằng TRD: năm (2 số),PLC
+D60,D4,Ô nhập giờ mới: năm (2 số),Màn hình
+D51,D4,Đồng hồ PLC đọc bằng TRD: tháng,PLC
+D61,D4,Ô nhập giờ mới: tháng,Màn hình
+D52,D4,Đồng hồ PLC đọc bằng TRD: ngày,PLC
+D62,D4,Ô nhập giờ mới: ngày,Màn hình
+D53,D4,Đồng hồ PLC đọc bằng TRD: giờ,PLC
+D63,D4,Ô nhập giờ mới: giờ,Màn hình
+D54,D4,Đồng hồ PLC đọc bằng TRD: phút,PLC
+D64,D4,Ô nhập giờ mới: phút,Màn hình
+D55,D4,Đồng hồ PLC đọc bằng TRD: giây,PLC
+D65,D4,Ô nhập giờ mới: giây,Màn hình
+D56,D4,Đồng hồ PLC đọc bằng TRD: thứ (0 = Chủ nhật),PLC
+D66,D4,Ô nhập giờ mới: thứ (0 = Chủ nhật),Màn hình
+D40,D3,Khuấy: phút bắt đầu,PLC
+D42,D3,Khuấy: số phút đã qua,PLC
+D44,D3,Khuấy: chu kỳ (phút),PLC
+D46,D3,Khuấy: lần thứ mấy,PLC
+D47,D3,Khuấy: phút dư,PLC
+HD0,A,"phút luân phiên bơm điều hòa · giới hạn 1–600, mặc định 20",Màn hình
+HD1,A,"phút luân phiên máy thổi khí · giới hạn 10–1440, mặc định 120",Màn hình
+HD2,A,"giới hạn bơm hố gom chạy liền (phút) · giới hạn 5–600, mặc định 60",Màn hình
+HD3,A,"giới hạn bể khử trùng cao liền (phút) · giới hạn 5–600, mặc định 60",Màn hình
+HD20,A,"khuấy: giờ bắt đầu · giới hạn 0–23, mặc định 6",Màn hình
+HD21,A,"khuấy: phút bắt đầu · giới hạn 0–59, mặc định 0",Màn hình
+HD22,A,"khuấy: cách mấy giờ · giới hạn 1–12, mặc định 3",Màn hình
+HD23,A,"khuấy: số lần mỗi ngày · giới hạn 1–24, mặc định 6",Màn hình
+HD24,A,"khuấy: số phút mỗi lần · giới hạn 1–120, mặc định 15",Màn hình
+HD200,A,"bơm bùn lần 1: giờ · giới hạn 0–23, mặc định 8",Màn hình
+HD201,A,"bơm bùn lần 1: phút · giới hạn 0–59, mặc định 0",Màn hình
+HD202,A,"bơm bùn lần 1: số phút chạy · giới hạn 1–240, mặc định 20",Màn hình
+HD203,A,"bơm bùn lần 2: giờ · giới hạn 0–23, mặc định 16",Màn hình
+HD204,A,"bơm bùn lần 2: phút · giới hạn 0–59, mặc định 0",Màn hình
+HD205,A,"bơm bùn lần 2: số phút chạy · giới hạn 1–240, mặc định 20",Màn hình
+HD206,A,"bơm bùn lần 3: giờ · giới hạn 0–23, mặc định 0",Màn hình
+HD207,A,"bơm bùn lần 3: phút · giới hạn 0–59, mặc định 0",Màn hình
+HD208,A,"bơm bùn lần 3: số phút chạy · giới hạn 1–240, mặc định 20",Màn hình
+HD209,A,"bơm bùn lần 4: giờ · giới hạn 0–23, mặc định 1",Màn hình
+HD210,A,"bơm bùn lần 4: phút · giới hạn 0–59, mặc định 0",Màn hình
+HD211,A,"bơm bùn lần 4: số phút chạy · giới hạn 1–240, mặc định 20",Màn hình
+HD212,A,"bơm bùn lần 5: giờ · giới hạn 0–23, mặc định 2",Màn hình
+HD213,A,"bơm bùn lần 5: phút · giới hạn 0–59, mặc định 0",Màn hình
+HD214,A,"bơm bùn lần 5: số phút chạy · giới hạn 1–240, mặc định 20",Màn hình
+HD215,A,"bơm bùn lần 6: giờ · giới hạn 0–23, mặc định 3",Màn hình
+HD216,A,"bơm bùn lần 6: phút · giới hạn 0–59, mặc định 0",Màn hình
+HD217,A,"bơm bùn lần 6: số phút chạy · giới hạn 1–240, mặc định 20",Màn hình
+HD218,A,"bơm bùn lần 7: giờ · giới hạn 0–23, mặc định 4",Màn hình
+HD219,A,"bơm bùn lần 7: phút · giới hạn 0–59, mặc định 0",Màn hình
+HD220,A,"bơm bùn lần 7: số phút chạy · giới hạn 1–240, mặc định 20",Màn hình
+HD221,A,"bơm bùn lần 8: giờ · giới hạn 0–23, mặc định 5",Màn hình
+HD222,A,"bơm bùn lần 8: phút · giới hạn 0–59, mặc định 0",Màn hình
+HD223,A,"bơm bùn lần 8: số phút chạy · giới hạn 1–240, mặc định 20",Màn hình
+HD224,A,"bơm bùn lần 9: giờ · giới hạn 0–23, mặc định 6",Màn hình
+HD225,A,"bơm bùn lần 9: phút · giới hạn 0–59, mặc định 0",Màn hình
+HD226,A,"bơm bùn lần 9: số phút chạy · giới hạn 1–240, mặc định 20",Màn hình
+HD227,A,"bơm bùn lần 10: giờ · giới hạn 0–23, mặc định 7",Màn hình
+HD228,A,"bơm bùn lần 10: phút · giới hạn 0–59, mặc định 0",Màn hình
+HD229,A,"bơm bùn lần 10: số phút chạy · giới hạn 1–240, mặc định 20",Màn hình
+HD230,A,"bơm bùn lần 11: giờ · giới hạn 0–23, mặc định 8",Màn hình
+HD231,A,"bơm bùn lần 11: phút · giới hạn 0–59, mặc định 0",Màn hình
+HD232,A,"bơm bùn lần 11: số phút chạy · giới hạn 1–240, mặc định 20",Màn hình
+HD233,A,"bơm bùn lần 12: giờ · giới hạn 0–23, mặc định 9",Màn hình
+HD234,A,"bơm bùn lần 12: phút · giới hạn 0–59, mặc định 0",Màn hình
+HD235,A,"bơm bùn lần 12: số phút chạy · giới hạn 1–240, mặc định 20",Màn hình
+HD236,A,"bơm bùn lần 13: giờ · giới hạn 0–23, mặc định 10",Màn hình
+HD237,A,"bơm bùn lần 13: phút · giới hạn 0–59, mặc định 0",Màn hình
+HD238,A,"bơm bùn lần 13: số phút chạy · giới hạn 1–240, mặc định 20",Màn hình
+HD239,A,"bơm bùn lần 14: giờ · giới hạn 0–23, mặc định 11",Màn hình
+HD240,A,"bơm bùn lần 14: phút · giới hạn 0–59, mặc định 0",Màn hình
+HD241,A,"bơm bùn lần 14: số phút chạy · giới hạn 1–240, mặc định 20",Màn hình
+HD242,A,"bơm bùn lần 15: giờ · giới hạn 0–23, mặc định 12",Màn hình
+HD243,A,"bơm bùn lần 15: phút · giới hạn 0–59, mặc định 0",Màn hình
+HD244,A,"bơm bùn lần 15: số phút chạy · giới hạn 1–240, mặc định 20",Màn hình
+HD245,A,"bơm bùn lần 16: giờ · giới hạn 0–23, mặc định 13",Màn hình
+HD246,A,"bơm bùn lần 16: phút · giới hạn 0–59, mặc định 0",Màn hình
+HD247,A,"bơm bùn lần 16: số phút chạy · giới hạn 1–240, mặc định 20",Màn hình
+HD248,A,"bơm bùn lần 17: giờ · giới hạn 0–23, mặc định 14",Màn hình
+HD249,A,"bơm bùn lần 17: phút · giới hạn 0–59, mặc định 0",Màn hình
+HD250,A,"bơm bùn lần 17: số phút chạy · giới hạn 1–240, mặc định 20",Màn hình
+HD251,A,"bơm bùn lần 18: giờ · giới hạn 0–23, mặc định 15",Màn hình
+HD252,A,"bơm bùn lần 18: phút · giới hạn 0–59, mặc định 0",Màn hình
+HD253,A,"bơm bùn lần 18: số phút chạy · giới hạn 1–240, mặc định 20",Màn hình
+HD254,A,"bơm bùn lần 19: giờ · giới hạn 0–23, mặc định 16",Màn hình
+HD255,A,"bơm bùn lần 19: phút · giới hạn 0–59, mặc định 0",Màn hình
+HD256,A,"bơm bùn lần 19: số phút chạy · giới hạn 1–240, mặc định 20",Màn hình
+HD257,A,"bơm bùn lần 20: giờ · giới hạn 0–23, mặc định 17",Màn hình
+HD258,A,"bơm bùn lần 20: phút · giới hạn 0–59, mặc định 0",Màn hình
+HD259,A,"bơm bùn lần 20: số phút chạy · giới hạn 1–240, mặc định 20",Màn hình
+HD100,G,Giờ chạy · Bơm hố gom,PLC
+HD101,G,Phút lẻ · Bơm hố gom,PLC
+HD102,G,Giờ chạy · Bơm điều hòa A,PLC
+HD103,G,Phút lẻ · Bơm điều hòa A,PLC
+HD104,G,Giờ chạy · Bơm điều hòa B,PLC
+HD105,G,Phút lẻ · Bơm điều hòa B,PLC
+HD106,G,Giờ chạy · Bơm bùn,PLC
+HD107,G,Phút lẻ · Bơm bùn,PLC
+HD108,G,Giờ chạy · Máy thổi khí 1,PLC
+HD109,G,Phút lẻ · Máy thổi khí 1,PLC
+HD110,G,Giờ chạy · Máy thổi khí 2,PLC
+HD111,G,Phút lẻ · Máy thổi khí 2,PLC
+HD112,G,Giờ chạy · Định lượng 1,PLC
+HD113,G,Phút lẻ · Định lượng 1,PLC
+HD114,G,Giờ chạy · Định lượng 2,PLC
+HD115,G,Phút lẻ · Định lượng 2,PLC
+HD116,G,Giờ chạy · Khuấy hóa chất,PLC
+HD117,G,Phút lẻ · Khuấy hóa chất,PLC
+HD118,G,Giờ chạy · Bơm cột lọc A,PLC
+HD119,G,Phút lẻ · Bơm cột lọc A,PLC
+HD120,G,Giờ chạy · Bơm cột lọc B,PLC
+HD121,G,Phút lẻ · Bơm cột lọc B,PLC
+HD130,G,Số lần chạy · Bơm hố gom,PLC
+HD131,G,Số lần chạy · Bơm điều hòa A,PLC
+HD132,G,Số lần chạy · Bơm điều hòa B,PLC
+HD133,G,Số lần chạy · Bơm bùn,PLC
+HD134,G,Số lần chạy · Máy thổi khí 1,PLC
+HD135,G,Số lần chạy · Máy thổi khí 2,PLC
+HD136,G,Số lần chạy · Định lượng 1,PLC
+HD137,G,Số lần chạy · Định lượng 2,PLC
+HD138,G,Số lần chạy · Khuấy hóa chất,PLC
+HD139,G,Số lần chạy · Bơm cột lọc A,PLC
+HD140,G,Số lần chạy · Bơm cột lọc B,PLC
