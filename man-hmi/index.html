@@ -33,7 +33,7 @@
 <li><strong>Tọa độ.</strong> Cột x, y, Rộng, Cao tính bằng điểm ảnh trên khung 800 × 480 của màn, góc trên bên trái là (0, 0). Gõ thẳng các số này vào thẻ <strong>Position</strong> của đối tượng. Lệch vài điểm ảnh cũng không sao.</li>
 <li><strong>Cột Đối tượng</strong> ghi tên loại đối tượng trong TouchWin: Text, Lamp, Lamp button, Screen jump, Digital display, Digital input. <strong>Cột Địa chỉ</strong> ghi ô nhớ PLC cần nối, luôn ở trạm 1.</li>
 <li><strong>Ô sửa được</strong> (ô nhập, nút) có ghi giới hạn, kiểu bấm và mức mật khẩu.</li>
-<li><strong>Làm theo đợt.</strong> Nên dựng trang 1, chạy thử off-line, rồi mới sang trang tiếp. Với người mới, mỗi trang mất khoảng 1–3 giờ (ước đoán).</li>
+<li><strong>Làm theo đợt.</strong> Nên dựng trang 1, chạy thử bằng File → RunOffLine, rồi mới sang trang tiếp. Với người mới, mỗi trang mất khoảng 1–3 giờ (ước đoán).</li>
 </ul>
 <div class="tbl"><table>
 <thead>
@@ -85,14 +85,16 @@
 <h2 id="chuan-bi-du-an">Chuẩn bị dự án</h2>
 <p>Tạo dự án đúng loại màn và đúng cổng PLC trước, vì mọi đối tượng sau này đều đọc PLC qua cổng này.</p>
 <ol>
-<li>Cài TouchWin cho màn dòng TG và driver USB của màn (xem trang Cài và dùng phần mềm, phần A–C).</li>
+<li>Cài TouchWin V2.E.9 cho màn dòng TG và driver USB của màn (xem trang Cài và dùng phần mềm, phần A–C). Bộ cài còn cài kèm XNetConfigTool và Npcap: để mặc định, cài tiếp. Windows 11 có thể báo “A driver cannot load on this device” với XnetUsb64.sys: bấm Cancel; driver này của PLC, không ảnh hưởng màn.</li>
 <li>Mở TouchWin → <strong>File → New</strong>.</li>
-<li><strong>HMI type</strong>: chọn <strong>TG765-MT</strong>, đúng mã in trên nhãn sau màn.</li>
-<li><strong>PLC port</strong>: thiết bị <strong>Xinje XD series</strong>, tốc độ <strong>19200</strong>, <strong>8</strong> bit dữ liệu, kiểm tra <strong>Even</strong>, <strong>1</strong> bit dừng. Thông số này phải giống cổng COM1 của PLC.</li>
-<li><strong>Download port</strong>: chọn không dùng.</li>
+<li><strong>HMI type</strong>: mở nhóm <strong>TG60 SERIES TOUCH PANEL</strong>, chọn <strong>TG765(S)-MT/UT/ET/XT/NT</strong> (dòng mô tả ghi 800*480, true colors). Để trống ô <strong>Turn Screen</strong>.</li>
+<li><strong>PLC Port</strong> (cây bên trái: Device → COM Device → PLC Port): Device mode <strong>Single mode</strong>, chọn <strong>Thinget XD/XL/XE/XG Series</strong> (Thinget là tên hãng của Xinje; không chọn Thinget XC Series). Parameters <strong>19200, 8, Even, 1</strong>, station 1, giống cổng COM1 của PLC.</li>
+<li><strong>DownLoad Port</strong>: chọn <strong>Do not use DownLoad Port</strong>. Net Device để nguyên.</li>
 <li>Tên dự án <code>HTXLNT-man-TG765</code> → <strong>Finish</strong> → <strong>File → Save</strong> vào <code>C:\HTXLNT</code>.</li>
-<li>Thêm đủ 7 trang: chuột phải mục <strong>Screen</strong> ở cây dự án → <strong>Insert</strong>. Ô <em>Screen number</em> gõ đúng số trang theo bảng ở phần Cách dùng tài liệu, ô <em>Screen name</em> gõ tên trang.</li>
-<li>Mọi đối tượng có địa chỉ: thẻ Object chọn thiết bị Xinje XD, <strong>trạm 1</strong>.</li>
+<li>Thêm đủ 7 trang: chuột phải <strong>User Screen</strong> ở cây dự án → <strong>Insert</strong>. Gõ số trang theo bảng ở phần Cách dùng tài liệu và tên trang <strong>không dấu</strong>: Tong quan, Motor, Cai dat, Lich bun 1-10, Bao loi, Vao ra, Lich bun 11-20. Trang 1 có sẵn, chuột phải để đổi tên.</li>
+<li>Tạo cửa sổ: chuột phải <strong>User Window</strong> → <strong>Insert</strong>. Hộp Window: ID <strong>1</strong>, Name <code>Xac nhan Reset</code>, <strong>Width 420</strong>, <strong>Height 170</strong>, Frame Single, Back Color 255, 244, 230 → OK.</li>
+<li>Mọi đối tượng có địa chỉ: thẻ Object chọn Device <strong>PLC Port</strong>, Station <strong>1</strong>, ObjType chọn loại (X, Y, M, D, HD, HM) rồi gõ số.</li>
+<li>Alarm Window, Print Window, Macro Function ở cây dự án: không dùng.</li>
 </ol>
 <h2 id="cai-tung-loai-doi-tuong-lay-o-dau-nhap-vao-the-nao">Cài từng loại đối tượng: lấy ở đâu, nhập vào thẻ nào</h2>
 <p>Mọi đối tượng làm theo một vòng: lấy đối tượng trên thanh công cụ → bấm vào trang để đặt → <strong>bấm đúp</strong> (hoặc chuột phải → attribute) mở hộp thuộc tính → bấm từng <strong>thẻ</strong> ở đầu hộp, điền các ô có số đỏ trong hình → <strong>OK</strong>. Bảng ở mỗi trang (Trang 1 đến 7) cho biết dùng loại nào, địa chỉ nào; phần này cho biết nhập các con số đó vào ô nào.</p>
@@ -108,7 +110,7 @@
 <tbody>
 <tr>
 <td>Thanh vẽ (Drawing tool bar)</td>
-<td>Insert map (ảnh nền)</td>
+<td>nút Map, ô thứ 9 ở hàng công cụ thứ 2 (ảnh nền)</td>
 </tr>
 <tr>
 <td>Thanh đối tượng (Component tool bar)</td>
@@ -120,8 +122,8 @@
 </tr>
 </tbody>
 </table></div>
-<p>Không thấy thanh nào thì mở menu <strong>View</strong> và tick tên thanh đó. Các đối tượng cũng có trong menu <strong>Part</strong>.</p>
-<h3 id="1-anh-nen-insert-map-va-mau-nen-trang">1 · Ảnh nền (Insert map) và màu nền trang</h3>
+<p>Rê chuột lên nút trên thanh công cụ để xem tên. Không thấy thanh nào thì mở menu <strong>View</strong> và tick tên thanh đó. Menu <strong>Part</strong> chia đối tượng theo nhóm có mũi tên ▸: <strong>Text ▸</strong>, <strong>Operate ▸</strong> (Lamp button, Screen jump), <strong>Display ▸</strong>, <strong>Input ▸</strong> (Digital input), <strong>Window ▸</strong>…; mở từng nhóm để tìm đúng tên.</p>
+<h3 id="1-anh-nen-nut-map-va-mau-nen-trang">1 · Ảnh nền (nút Map) và màu nền trang</h3>
 <p>Làm đầu tiên ở mỗi trang, trước mọi đối tượng khác, để ảnh nằm dưới cùng.</p>
 <figure><a href="img/hop-thoai/1-anh-nen.png" target="_blank"><img src="img/hop-thoai/1-anh-nen.png" alt="Screen attribute và Insert map" loading="lazy"></a><figcaption>Screen attribute và Insert map</figcaption></figure>
 <div class="tbl"><table>
@@ -138,17 +140,17 @@
 <td>1</td>
 <td>Screen attribute</td>
 <td>Screen background</td>
-<td>màu #EEF1F4</td>
+<td>238, 241, 244</td>
 </tr>
 <tr>
 <td>2–5</td>
-<td>Insert map, thẻ Position</td>
+<td>Ảnh (Map), thẻ Position</td>
 <td>X, Y, Width, Height</td>
 <td>0, 0, 800, 480</td>
 </tr>
 <tr>
 <td>6</td>
-<td>Insert map, thẻ Position</td>
+<td>Ảnh (Map), thẻ Position</td>
 <td>Lock</td>
 <td>tick</td>
 </tr>
@@ -156,10 +158,10 @@
 </table></div>
 <ol>
 <li>Screen attribute: chọn trang ở cây dự án → bấm biểu tượng <strong>Screen attribute</strong> trên thanh công cụ. Màu này chỉ để lót dưới ảnh.</li>
-<li>Thanh vẽ → <strong>Insert map</strong> → bấm vào trang → hộp chọn file mở ra → chọn <code>trangN-nen-800x480.bmp</code> của đúng trang.</li>
+<li>Bấm nút <strong>Map</strong> (rê chuột hiện “Insert a Map the size is indicated”) → <strong>kéo một khung</strong> trên trang → hộp chọn file mở ra → chọn <code>trangN-nen-800x480.bmp</code> của đúng trang.</li>
 <li>Bấm đúp ảnh → thẻ <strong>Position</strong> → gõ 0, 0, 800, 480 → tick Lock → OK.</li>
 </ol>
-<p>Sổ tay ghi Insert map nhận BMP và JPG, nên dùng file BMP; JPG nhẹ hơn, dùng khi màn báo thiếu bộ nhớ. Lỡ đặt ảnh sau các đối tượng khác thì ảnh che mất chúng: xóa ảnh, đặt các đối tượng lại sau ảnh.</p>
+<p>Dùng file BMP; JPG nhẹ hơn, dùng khi màn báo thiếu bộ nhớ. Đối tượng đặt sau nằm đè lên đối tượng đặt trước, nên ảnh nền luôn đặt <strong>đầu tiên</strong>. Lỡ đặt ảnh sau thì cắt dán lại: chọn ảnh → Ctrl+X, chọn đối tượng bị che → Ctrl+X, Ctrl+V lần 1 (ảnh) chỉnh Position 0, 0, Ctrl+V lần 2 (đối tượng) chỉnh lại Position. Ảnh đã Lock thì bỏ tick Lock trước khi cắt.</p>
 <h3 id="2-text-chu-co-dinh">2 · Text (chữ cố định)</h3>
 <figure><a href="img/hop-thoai/2-text.png" target="_blank"><img src="img/hop-thoai/2-text.png" alt="Thuộc tính Text" loading="lazy"></a><figcaption>Thuộc tính Text</figcaption></figure>
 <div class="tbl"><table>
@@ -216,7 +218,7 @@
 <td>1</td>
 <td>Object</td>
 <td>Station</td>
-<td>1 (Xinje XD)</td>
+<td>PLC Port, Station 1</td>
 </tr>
 <tr>
 <td>2</td>
@@ -266,36 +268,49 @@
 <tr>
 <td>1</td>
 <td>Object</td>
-<td>Operate object</td>
-<td>M 103 (bit màn ghi vào PLC)</td>
+<td>Operate Object: Device, Station, ObjType</td>
+<td>PLC Port, 1, M 103 (bit màn ghi vào PLC)</td>
 </tr>
 <tr>
 <td>2</td>
 <td>Object</td>
-<td>Watch object</td>
-<td>M 103 (bit màn đọc để đổi màu)</td>
+<td>Monitoring object</td>
+<td>để trống: nút tự lấy M103 để đổi màu</td>
 </tr>
 <tr>
 <td>3</td>
 <td>General</td>
-<td>Button operate</td>
-<td>ON instant</td>
+<td>Button Operate</td>
+<td>ON Instant</td>
 </tr>
 <tr>
 <td>4–5</td>
 <td>General</td>
 <td>Password, Level</td>
-<td>tick, 2</td>
+<td>tick, Level2</td>
 </tr>
 <tr>
 <td>—</td>
 <td>Aspect</td>
-<td>chữ, màu cho ON và OFF</td>
-<td>như cột Cài đặt</td>
+<td>Change…, Text</td>
+<td>Change chọn kiểu nút; chọn ON, tick Text, gõ chữ; chọn OFF, tick Text, gõ chữ; Font chọn cỡ</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Color</td>
+<td>ON Color, OFF Color, ON Text Color, OFF Text Color</td>
+<td>màu theo cột Cài đặt; More… để gõ số Red, Green, Blue</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Position</td>
+<td>X, Y, Width, Height, Lock</td>
+<td>theo bảng của trang</td>
 </tr>
 </tbody>
 </table></div>
 <p>Kiểu nút lấy ở cột Cài đặt: <strong>ON instant</strong> (nhấn bật, buông tắt) cho M100 Reset, M102 Ghi giờ, M103 Lấy giờ; <strong>reverse</strong> (bấm bật, bấm lại tắt) cho HM20–HM39 bật/tắt từng lần bơm bùn. Nút không ghi mật khẩu thì bỏ tick Password.</p>
+<p>Kiểu nút có hình 3D sẵn (nút tròn, bầu dục) thường giữ màu của hình và giữ tỉ lệ khung; muốn đúng màu và đúng cỡ trong bảng thì ở Change chọn kiểu nút phẳng hình chữ nhật. Chữ địa chỉ màu đỏ (ví dụ M100) ở góc nút chỉ hiện trong TouchWin.</p>
 <h3 id="5-screen-jump-nut-chuyen-trang">5 · Screen jump (nút chuyển trang)</h3>
 <figure><a href="img/hop-thoai/5-screen-jump.png" target="_blank"><img src="img/hop-thoai/5-screen-jump.png" alt="Thuộc tính Screen jump" loading="lazy"></a><figcaption>Thuộc tính Screen jump</figcaption></figure>
 <div class="tbl"><table>
@@ -401,8 +416,8 @@
 <tr>
 <td>2</td>
 <td>Object</td>
-<td>Watch object</td>
-<td>HD 0 (ô màn đọc để hiện)</td>
+<td>Monitoring object</td>
+<td>để trống: ô tự đọc lại HD0 để hiện</td>
 </tr>
 <tr>
 <td>3–4</td>
@@ -426,7 +441,7 @@
 </table></div>
 <p>Mỗi ô nhập có giới hạn riêng ghi ở cột Cài đặt (ví dụ HD1 là 10–1440); chữ <strong>MK 2</strong> trong bảng nghĩa là tick Password, Level 2. Thẻ Display: Decimal, Length bằng số chữ số lớn nhất của giới hạn. Trên màn thật, chạm ô sẽ hiện bàn phím; số ngoài giới hạn bị từ chối.</p>
 <h3 id="8-cua-so-va-window-button">8 · Cửa sổ và Window button</h3>
-<p>Tạo cửa sổ trước: cây dự án, chuột phải <strong>Window</strong> → <strong>Insert</strong> → số 1, tên "Xác nhận Reset". Kéo khung cửa sổ thành 420 × 170 trong vùng vẽ (sổ tay không nói rõ ô nhập cỡ cửa sổ; nếu thuộc tính cửa sổ có ô Width, Height thì gõ ở đó). Đặt W2–W4 vào trong cửa sổ.</p>
+<p>Tạo cửa sổ trước: chuột phải <strong>User Window</strong> ở cây dự án → <strong>Insert</strong> → hộp Window: ID <strong>1</strong>, Name <code>Xac nhan Reset</code>, <strong>Width 420</strong>, <strong>Height 170</strong>, Frame Single, Back Color 255, 244, 230 → OK. Đặt W2–W4 vào trong cửa sổ; tọa độ của chúng tính từ góc trên trái cửa sổ.</p>
 <figure><a href="img/hop-thoai/8-window-button.png" target="_blank"><img src="img/hop-thoai/8-window-button.png" alt="Thuộc tính Window button" loading="lazy"></a><figcaption>Thuộc tính Window button</figcaption></figure>
 <div class="tbl"><table>
 <thead>
@@ -610,43 +625,57 @@
 <tr>
 <th>Dùng cho</th>
 <th>Màu</th>
-<th>Mã màu</th>
+<th>Mã</th>
+<th>Red, Green, Blue</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Thanh tiêu đề, nút đang chọn</td>
+<td>Thanh tiêu đề, nút đáy, nút đang chọn</td>
 <td>Xanh than</td>
 <td>#1F3A52</td>
+<td>31, 58, 82</td>
 </tr>
 <tr>
 <td>Nền trang</td>
 <td>Xám rất nhạt</td>
 <td>#EEF1F4</td>
+<td>238, 241, 244</td>
 </tr>
 <tr>
 <td>Đang chạy, sẵn sàng, bật</td>
 <td>Xanh lá</td>
 <td>#2F9E44</td>
+<td>47, 158, 68</td>
 </tr>
 <tr>
 <td>Lỗi, nút Reset</td>
 <td>Đỏ</td>
 <td>#E03131</td>
+<td>224, 49, 49</td>
 </tr>
 <tr>
 <td>Tắt, dừng</td>
 <td>Xám</td>
 <td>#C9CED4</td>
+<td>201, 206, 212</td>
 </tr>
 <tr>
 <td>Ngõ vào/ra đang bật (trang 6)</td>
 <td>Cam</td>
 <td>#F59F00</td>
+<td>245, 159, 0</td>
+</tr>
+<tr>
+<td>Nền cửa sổ Reset</td>
+<td>Vàng nhạt</td>
+<td>#FFF4E6</td>
+<td>255, 244, 230</td>
 </tr>
 </tbody>
 </table></div>
 <p>Chữ dùng Arial đậm: cỡ 22 cho tiêu đề, 17 cho chữ thường, 14 cho chữ nhỏ. Thử dấu tiếng Việt trên màn thật trước khi dựng hết.</p>
+<p>Hộp màu (thẻ Color → <strong>More…</strong>) là hộp màu của Windows, không có ô gõ mã #: gõ 3 số vào ô <strong>Red</strong>, <strong>Green</strong>, <strong>Blue</strong>, bấm <strong>Add to Custom Colors</strong> để lần sau bấm chọn lại. Nên thêm cả 7 màu trên vào Custom colors trước khi dựng.</p>
 <p><strong>Cách đặt và nối một đối tượng</strong></p>
 <ol>
 <li>Đặt ảnh nền trước (mục Cài từng loại đối tượng, phần 1).</li>
@@ -2126,7 +2155,7 @@
 </table></div>
 <p>Thứ tự motor cho M1–M11 và M61–M71: Bơm hố gom, Bơm điều hòa A, Bơm điều hòa B, Bơm bùn, Máy thổi khí 1, Máy thổi khí 2, Định lượng 1, Định lượng 2, Khuấy hóa chất, Bơm cột lọc A, Bơm cột lọc B. Ví dụ M4 là "Bơm bùn: có lệnh chạy…", M64 là "Bơm bùn: contactor dính…".</p>
 <p><strong>2 · Cửa sổ 1 · Xác nhận Reset</strong></p>
-<p>Chuột phải mục <strong>Window</strong> ở cây dự án → Insert, số 1, tên "Xác nhận Reset". Một lần chạm nhầm, kể cả lần chạm đánh thức màn, không xóa được lỗi.</p>
+<p>Chuột phải <strong>User Window</strong> ở cây dự án → Insert: ID 1, Name <code>Xac nhan Reset</code>, Width 420, Height 170 (như mục Chuẩn bị dự án). Một lần chạm nhầm, kể cả lần chạm đánh thức màn, không xóa được lỗi.</p>
 <figure><a href="img/ban-ve/cua-so1.png" target="_blank"><img src="img/ban-ve/cua-so1.png" alt="Bản vẽ cửa sổ 1 · Xác nhận Reset, W1–W4" loading="lazy"></a><figcaption>Bản vẽ cửa sổ 1 · Xác nhận Reset, W1–W4</figcaption></figure>
 <div class="tbl"><table>
 <thead>
@@ -2144,7 +2173,7 @@
 <td>Cửa sổ 1</td>
 <td>—</td>
 <td>190, 150 · 420×170</td>
-<td>Cỡ 420×170, nền vàng nhạt, viền đỏ. Chỗ hiện 190, 150 gõ ở nút số 1 (Window button, thẻ Operate)</td>
+<td>Cỡ 420×170, nền vàng nhạt 255, 244, 230, khung Single. Chỗ hiện 190, 150 gõ ở nút số 1 (Window button, thẻ Operate)</td>
 </tr>
 <tr>
 <td>W2</td>
@@ -2359,7 +2388,7 @@
 <p>Thử trên laptop trước, nạp sau, rồi kiểm tra từng trang tại tủ theo danh sách dưới đây.</p>
 <p><strong>Chạy thử trên laptop</strong></p>
 <ol>
-<li><strong>File → off-line simulation</strong>. Không cần PLC, các số đều bằng 0.</li>
+<li><strong>File → RunOffLine(M)</strong>. Không cần PLC, các số đều bằng 0.</li>
 <li>Bấm qua 6 nút ở đáy, mỗi nút phải sang đúng trang. Trang 4 có nút sang trang 7 và ngược lại.</li>
 <li>Bấm một ô nhập khi chưa đăng nhập: không sửa được. Bấm Đăng nhập, nhập mật khẩu cấp 2: sửa được.</li>
 <li>Gõ số ngoài giới hạn, ví dụ 700 vào ô HD0: bị chặn.</li>
@@ -2368,7 +2397,7 @@
 <ol>
 <li>Cắm cáp USB-A ↔ USB-B vào mặt sau màn.</li>
 <li>Lần đầu vào <strong>Tool → Option</strong>, cổng nạp chọn <strong>USB</strong>.</li>
-<li><strong>File → Download</strong>. Không chọn Complete download.</li>
+<li><strong>File → Download</strong>. Không chọn Full DownLoad.</li>
 </ol>
 <p><strong>Kiểm tra tại tủ</strong></p>
 <ul>
