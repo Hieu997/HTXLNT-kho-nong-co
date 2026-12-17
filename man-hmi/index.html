@@ -217,42 +217,42 @@
 <tr>
 <td>1</td>
 <td>Object</td>
-<td>Station</td>
-<td>PLC Port, Station 1</td>
+<td>Device, Station</td>
+<td>PLC Port, 1</td>
 </tr>
 <tr>
 <td>2</td>
 <td>Object</td>
-<td>Object</td>
-<td>chọn X, gõ 15</td>
+<td>ObjType</td>
+<td>X, 15</td>
 </tr>
 <tr>
 <td>3</td>
 <td>Lamp</td>
-<td>trạng thái</td>
-<td>chọn ON trước</td>
+<td>Aspect: ON / OFF</td>
+<td>chọn ON trước, giữ tick Visible</td>
 </tr>
 <tr>
 <td>4</td>
 <td>Lamp</td>
-<td>Change aspect</td>
-<td>hình theo cột Đối tượng: tròn, bầu dục hoặc chữ nhật</td>
+<td>Change Aspect</td>
+<td>hình theo cột Đối tượng: tròn, bầu dục hoặc chữ nhật phẳng</td>
 </tr>
 <tr>
 <td>5</td>
-<td>Lamp hoặc Color</td>
-<td>màu</td>
-<td>màu khi bật, theo cột Cài đặt</td>
+<td>Lamp</td>
+<td>Use Text, Font</td>
+<td>tick, gõ chữ khi bật; Font Arial Bold, cỡ vừa khung</td>
 </tr>
 <tr>
 <td>6</td>
-<td>Lamp</td>
-<td>Use text → Content</td>
-<td>chữ khi bật, ví dụ P1</td>
+<td>Color</td>
+<td>màu nền, màu chữ cho ON và OFF</td>
+<td>theo cột Cài đặt; số Red, Green, Blue ở mục Quy ước chung</td>
 </tr>
 </tbody>
 </table></div>
-<p>Sau đó chọn <strong>OFF</strong> và đặt màu, chữ khi tắt. Đèn lỗi M1–M11: thẻ <strong>Twinkle</strong> chọn nhấp nháy khi ON. Màu có thể nằm ở Change aspect hoặc ở thẻ Color, tùy bản TouchWin.</p>
+<p>Sau đó chọn <strong>OFF</strong>, tick Use Text, gõ chữ khi tắt. Font mặc định là kiểu Times cỡ lớn nên chữ dễ tràn khung: chọn Arial Bold, cỡ 10–12 cho đèn nhỏ, xem ô xem trước để chắc chữ nằm gọn. Đèn lỗi M1–M11: thẻ <strong>Twinkle</strong> chọn nhấp nháy khi ON.</p>
 <h3 id="4-lamp-button-nut-bam">4 · Lamp button (nút bấm)</h3>
 <figure><a href="img/hop-thoai/4-lamp-button.png" target="_blank"><img src="img/hop-thoai/4-lamp-button.png" alt="Thuộc tính Lamp button" loading="lazy"></a><figcaption>Thuộc tính Lamp button</figcaption></figure>
 <div class="tbl"><table>
@@ -350,7 +350,7 @@
 </tbody>
 </table></div>
 <p>Dùng cho 6 nút đáy màn (Screen ID 1 đến 6) và nút mở trang 7 ở trang 4.</p>
-<h3 id="6-digital-display-o-hien-so">6 · Digital display (ô hiện số)</h3>
+<h3 id="6-digital-display-o-hien-so-hop-thuoc-tinh-ten-display-data">6 · Digital display (ô hiện số, hộp thuộc tính tên Display Data)</h3>
 <figure><a href="img/hop-thoai/6-digital-display.png" target="_blank"><img src="img/hop-thoai/6-digital-display.png" alt="Thuộc tính Digital display" loading="lazy"></a><figcaption>Thuộc tính Digital display</figcaption></figure>
 <div class="tbl"><table>
 <thead>
@@ -365,36 +365,42 @@
 <tr>
 <td>1</td>
 <td>Object</td>
-<td>Object</td>
-<td>chọn D, gõ 20</td>
+<td>Device, Station, ObjType</td>
+<td>PLC Port, 1, D 20</td>
 </tr>
 <tr>
 <td>2</td>
 <td>Object</td>
-<td>Data</td>
-<td>Word (16 bit)</td>
+<td>Value: Data Type</td>
+<td>Word</td>
 </tr>
 <tr>
 <td>3</td>
 <td>Display</td>
-<td>Type</td>
-<td>Decimal</td>
+<td>Format</td>
+<td>Dec</td>
 </tr>
 <tr>
 <td>4</td>
 <td>Display</td>
-<td>Length</td>
-<td>2 cho giờ, phút; 5 cho giờ chạy, số lần chạy</td>
+<td>Bit Length: Total, Float</td>
+<td>Total 2 cho giờ, phút; 5 cho giờ chạy, số lần chạy. Float 0</td>
 </tr>
 <tr>
 <td>5</td>
 <td>Display</td>
-<td>0 lead</td>
+<td>Aspect</td>
+<td>bỏ tick cho ô nhỏ trên thanh tiêu đề (khung đen che số)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Display</td>
+<td>0 Lead (góc dưới phải)</td>
 <td>tick cho giờ, phút; bỏ tick cho số khác</td>
 </tr>
 </tbody>
 </table></div>
-<p>Thẻ Font: Arial đậm, cỡ theo phần Quy ước chung. Thẻ Color: màu chữ theo cột Cài đặt.</p>
+<p>Giữ Align Center / Middle, bỏ trống Convert và Coil control. Thẻ Font: Arial Bold, cỡ 12 cho ô giờ (số nằm gọn trong 25 × 24). Thẻ Color: màu chữ theo cột Cài đặt; ô trên thanh tiêu đề dùng chữ trắng. Chạy RunOffLine không có PLC thì số hiện 00.</p>
 <h3 id="7-digital-input-o-nhap-so">7 · Digital input (ô nhập số)</h3>
 <figure><a href="img/hop-thoai/7-digital-input.png" target="_blank"><img src="img/hop-thoai/7-digital-input.png" alt="Thuộc tính Digital input" loading="lazy"></a><figcaption>Thuộc tính Digital input</figcaption></figure>
 <div class="tbl"><table>
