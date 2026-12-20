@@ -42,7 +42,7 @@ const live = n => !!NET[n];
 /* trạm đo AT-01 lắp sau (TU.LATER.at01): bản vẽ tổng thể và đi dây không có AD1–AD3, TA, F10, cáp tủ đo; ?at01=1 xem bản đầy đủ khi lắp */
 const AT01_LATER = !!(window.TU && TU.LATER && TU.LATER.at01) && !(typeof location !== 'undefined' && /[?&]at01=1\b/.test(location.search));
 const wtype = n => n == null ? 'ac' : n === 'N' ? 'n' : (n === 'PE' || n === 'SH') ? 'pe' : (n === 'COM' || n === '0V' || n === '24M') ? 'm' : n === 'RS232' ? 'com'
-  : /^AT\d[+-]$/.test(n) ? 'ai' : (n === '+24V' || n === '24P' || n === '24A' || n === '24L' || /^LF\d$/.test(n) || /^X\d/.test(n)) ? 'dc' : /^(L1|101|\d+U)$/.test(n) ? 'p1' : /^(L2|102|\d+V)$/.test(n) ? 'p2'
+  : /^AT\d[+-]$/.test(n) ? 'ai' : (n === '+24V' || n === '24P' || n === '24A' || /^X\d/.test(n)) ? 'dc' : /^(L1|101|\d+U)$/.test(n) ? 'p1' : /^(L2|102|\d+V)$/.test(n) ? 'p2'
   : /^(L3|103|\d+W)$/.test(n) ? 'p3' : 'ac';
 const wt = n => /^10[123]$/.test(String(n)) ? 'VCm 1,0 mm² ' + ['đỏ', 'vàng', 'xanh dương'][+String(n)[2] - 1] : WTXT[wtype(n)];
 const WTXT = {
@@ -107,13 +107,6 @@ function fHMI(top) {
   const s = top ? 't' : 'b';
   return { id: 'HMI', kind: 'hmi', tag: 'Màn TG765', sub: 'trên cửa tủ', w: 150, h: 130,
     T: [tm('24V+', s, 20), tm('0V', s, 46), tm('FG', s, 72), tm('PLC', s, 118, { lab: 'cổng PLC' })] };
-}
-/* rơ le cách ly phao KF1–KF3 (24VDC, 1 tiếp điểm đảo, rộng 6,2 mm): cáp phao chỉ chạm cuộn rơ le, PLC chỉ nhận tiếp điểm khô */
-function fRly(id, f, top) {
-  const s = top === false ? 'b' : 't';
-  return { id, kind: 'rly', tag: id, sub: 'rơ le cách ly 24VDC', w: 100, h: 80,
-    T: [tm('A1', s, 14), tm('A2', s, 36), tm('11', s, 64), tm('14', s, 86)],
-    inner: [{ a: 'A1', b: 'A2', k: 'coil', f }, { a: '11', b: '14', k: 'no', f, lv: 1 }] };
 }
 const fStrip = (id, tag, h, T) => ({ id, kind: 'strip', tag, w: 100, h, T });
 function fTB(id, tag, names, pins) {
@@ -209,16 +202,14 @@ function layoutMotor(m) {
     w(p + '1', `${SA}:24`, 'IK:21'); w(p + '2', 'IK:22', `${K}:95`);
     w(pp + '1', `${K}:21`, off(`dây ${pp}1`, `↔ SA${pn}:24`)); w(pp + '2', `${K}:22`, off(`dây ${pp}2`, `→ OL${pn}:95`));
   } else w(p + '1', `${SA}:24`, `${K}:95`);
-  let tf = null, fl = null, kd = null;
+  let tf = null, fl = null;
   if (flt) {
     const [a, b] = [FL[2], FL[3]];
     const f = () => S()[FL[4]];
-    const kf = 'KF' + flt.slice(2), lf = 'LF' + flt.slice(2);
-    tf = add(fTB('TF', 'TF · phao', [a, b])); fl = add(fFloat(flt, f)); kd = add(fRly(kf, () => f() && SM.plcOn()));
-    /* phao → cuộn rơ le KF (24V riêng của PS1 qua F9); tiếp điểm khô KF 11-14 → ngõ vào PLC */
-    w('24L', off('dây 24L', '← F9 ra (24V PS1)'), 'TF:' + a); w(lf, 'TF:' + b, kf + ':A1'); w('0V', kf + ':A2', off('dây 0V', '→ PS1 −V'));
-    w('COM', 'PLC:COM@b', kf + ':11'); w(fx, kf + ':14', 'PLC:' + fx);
-    w('24L', `TF:${a}@b`, flt + ':COM', { direct: 1, cable: 'cáp phao' }); w(lf, flt + ':NO', `TF:${b}@b`, { direct: 1, cable: 'cáp phao' });
+    /* phao nối thẳng ngõ vào PLC: COM (0V của PLC) → TF → dây chung phao; phao nổi → TF → X */
+    tf = add(fTB('TF', 'TF · phao', [a, b])); fl = add(fFloat(flt, f));
+    w('COM', 'PLC:COM@b', 'TF:' + a); w(fx, 'TF:' + b, 'PLC:' + fx);
+    w('COM', `TF:${a}@b`, flt + ':COM', { direct: 1, cable: 'cáp phao' }); w(fx, flt + ':NO', `TF:${b}@b`, { direct: 1, cable: 'cáp phao' });
   }
   /* hàng dưới */
   const TM = add(fTB('TM', 'TM · ra motor', ['U', 'V', 'W', 'PE'], [20, 46, 72, null]));
@@ -226,7 +217,7 @@ function layoutMotor(m) {
   const tnNets = ['PE', '3', 'N'].filter(k => W.some(q => q.a === 'TN:' + k || q.b === 'TN:' + k));
   const TN = add(fStrip('TN', 'TN · thanh N, PE, dây 3', 46, tnNets.map(k => tm(k, 't', null, { net: k }))));
   const row2 = [TM, TN];
-  if (tf) row2.push(tf, kd);
+  if (tf) row2.push(tf);
   row2.push(...offs);
   const L = { D, W, key: id, title: `Sơ đồ đấu dây · ${m.name} (M${n})`, rows: [Y1], H: 800,
     CH: [{ y0: Y0 + 46, y1: Y1 }, { y0: Y1 + 130, y1: Y2 }] };
@@ -284,15 +275,14 @@ function layoutChung() {
   w('+24V', 'PS1:+V', 'HMI:24V+'); w('0V', 'PS1:-V', 'HMI:0V');
   w('PE', 'PLC:FG', 'OPE:x'); w('PE', 'HMI:FG', 'OPE:x');
   w('RS232', 'PLC:COM1', 'HMI:PLC', { cable: 'cáp truyền thông Xinje' });
-  /* F8: dây 3 → 3Y chỉ cấp cho chung ngõ ra PLC (COM0–COM6), cầu chì nhỏ hơn dòng tiếp điểm 3 A · F9: 24V PS1 → 24L cấp cho phao và cuộn KF */
-  const F8 = add(fFuse('F8', 'T2A')), F9 = add(fFuse('F9', 'F0,5A'));
+  /* F8: dây 3 → 3Y chỉ cấp cho chung ngõ ra PLC (COM0–COM6), cầu chì nhỏ hơn dòng tiếp điểm 3 A */
+  const F8 = add(fFuse('F8', 'T2A'));
   w('3', 'TC:3', 'F8:vào'); w('3Y', 'F8:ra', 'TC:3Y');
-  w('+24V', 'PS1:+V', 'F9:vào'); w('24L', 'F9:ra', 'TC:24L'); w('0V', 'PS1:-V', 'TC:0V');
-  const TC = add(fStrip('TC', 'TC · cầu đấu điều khiển → dây 3, 3Y, COM, 24L, 0V đi sang các trang motor', 46, ['3', '3Y', 'COM', '24L', '0V'].map(k => tm(k, 't', null, { net: k }))));
+  const TC = add(fStrip('TC', 'TC · cầu đấu điều khiển → dây 3, 3Y, COM đi sang các trang motor', 46, ['3', '3Y', 'COM'].map(k => tm(k, 't', null, { net: k }))));
   const avoid = Object.values(D).filter(d => d.y === Y3c).flatMap(d => d.T.filter(t => t.s === 'b').map(t => d.x + t.dx));
   placeRow([TC], 60, Y4c, avoid);
   TC.w = Math.max(TC.w, 760);
-  Object.assign(F8, { x: TC.x + TC.w + 60, y: Y4c - 10 }); Object.assign(F9, { x: TC.x + TC.w + 130, y: Y4c - 10 });
+  Object.assign(F8, { x: TC.x + TC.w + 60, y: Y4c - 10 });
   const L = { D, W, key: 'chung', title: 'Sơ đồ đấu dây · Nguồn chung, PLC, màn, quạt', H: 880,
     CH: [{ y0: 86, y1: Y1c }, { y0: Y1c + 80, y1: Y2c }, { y0: Y2c + 70, y1: Y3c }, { y0: Y3c + 130, y1: Y4c }] };
   finish(L, 'X0IN', 'Cáp nguồn vào 3 pha + N + PE');
@@ -929,9 +919,8 @@ function layoutAll() {
   put(r1, fCB(), 60);
   put(r1, { id: 'NB', kind: 'strip', tag: 'Thanh N', w: 100, h: 80, T: [tm('N', 't', 20, { net: 'N' }), tm('N', 'b', 70, { net: 'N' })] }, 230);
   put(r1, { id: 'PEB', kind: 'strip', tag: 'Thanh PE', w: 100, h: 80, T: [tm('PE', 't', 20, { net: 'PE' }), tm('PE', 'b', 70, { net: 'PE' })] }, 350);
-  put(r1, fFuse('F8', 'T2A'), 520); put(r1, fFuse('F9', 'F0,5A'), 590);
+  put(r1, fFuse('F8', 'T2A'), 520);
   const tf = fTB('TF', 'TF · cầu đấu phao (24V)', ['1', '2', '3', '4', '5', '6'], [20, 46, 120, 146, 220, 246]); tf.w = 270; put(r1, tf, 900);
-  put(r1, fRly('KF1', () => ls1() && SM.plcOn()), 1190); put(r1, fRly('KF2', () => ls2() && SM.plcOn()), 1300); put(r1, fRly('KF3', () => ls3() && SM.plcOn()), 1410);
   /* hàng 2: cầu chì, bảo vệ pha, dừng khẩn, đèn pha, quạt, nguồn 24V, màn hình */
   const r2 = row();
   ['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7'].forEach((f, i) => put(r2, fFuse(f, NOAT && f === 'F6' ? 'dự phòng' : ['2A', '2A', '2A', '6A', '2A', '2A', '2A'][i]), 60 + i * 48));
@@ -975,9 +964,9 @@ function layoutAll() {
   /* dây */
   ['L1', 'L2', 'L3'].forEach((p, i) => w(p, 'X0IN:' + p, 'QF0:' + ['1/L1', '3/L2', '5/L3'][i]));
   w('N', 'X0IN:N', 'NB:N@t'); w('PE', 'X0IN:PE', 'PEB:PE@t');
-  w('24L', 'LS1:COM', 'TF:1@t', { cable: 'cáp phao' }); w('LF1', 'LS1:NO', 'TF:2@t', { cable: 'cáp phao' });
-  w('24L', 'LS2:COM', 'TF:3@t', { cable: 'cáp phao' }); w('LF2', 'LS2:NO', 'TF:4@t', { cable: 'cáp phao' });
-  w('24L', 'LS3:COM', 'TF:5@t', { cable: 'cáp phao' }); w('LF3', 'LS3:NO', 'TF:6@t', { cable: 'cáp phao' });
+  w('COM', 'LS1:COM', 'TF:1@t', { cable: 'cáp phao' }); w('X0', 'LS1:NO', 'TF:2@t', { cable: 'cáp phao' });
+  w('COM', 'LS2:COM', 'TF:3@t', { cable: 'cáp phao' }); w('X1', 'LS2:NO', 'TF:4@t', { cable: 'cáp phao' });
+  w('COM', 'LS3:COM', 'TF:5@t', { cable: 'cáp phao' }); w('X32', 'LS3:NO', 'TF:6@t', { cable: 'cáp phao' });
   const QO = { L1: 'QF0:2/T1', L2: 'QF0:4/T2', L3: 'QF0:6/T3' };
   w('L1', QO.L1, 'F1:vào'); w('L2', QO.L2, 'F2:vào'); w('L3', QO.L3, 'F3:vào'); w('L1', QO.L1, 'F4:vào'); w('L1', QO.L1, 'F5:vào'); w('L1', QO.L1, 'F6:vào'); w('L1', QO.L1, 'F7:vào');
   ['1', '2', '3'].forEach(i => { w('10' + i, `F${i}:ra`, `HL${i}:1`); w('10' + i, `F${i}:ra`, 'KP:L' + i); w('N', 'NB:N@b', `HL${i}:2`); });
@@ -985,12 +974,6 @@ function layoutAll() {
   ['PS1', 'PLC'].forEach(d => { w('105', 'F5:ra', d + ':L'); w('N', 'NB:N@b', d + ':N'); });
   w('107', 'F7:ra', 'TH1:1'); w('105A', 'TH1:2', 'FAN:L'); w('N', 'NB:N@b', 'FAN:N'); w('PE', 'PEB:PE@b', 'FAN:PE');
   w('+24V', 'PS1:+V', 'HMI:24V+'); w('0V', 'PS1:-V', 'HMI:0V');
-  /* phao cách ly: 24V PS1 → F9 → 24L → dây chung 3 phao; phao nổi → LF → cuộn KF; tiếp điểm khô KF 11-14 → X PLC */
-  w('+24V', 'PS1:+V', 'F9:vào'); ['TF:1@b', 'TF:3@b', 'TF:5@b'].forEach(t => w('24L', 'F9:ra', t));
-  [['1', '2', 'X0'], ['2', '4', 'X1'], ['3', '6', 'X32']].forEach(([k, tn, x]) => {
-    w('LF' + k, `TF:${tn}@b`, `KF${k}:A1`); w('0V', 'PS1:-V', `KF${k}:A2`);
-    w('COM', 'PLC:COM@t', `KF${k}:11`); w(x, `KF${k}:14`, 'PLC:' + x);
-  });
   /* chân tiếp đất FG của PLC và màn về thanh PE */
   w('PE', 'PEB:PE@b', 'PLC:FG'); w('PE', 'PEB:PE@b', 'HMI:FG');
   /* trạm đo AT-01 */
@@ -1006,8 +989,8 @@ function layoutAll() {
   ['F8:vào', ...MOT.flatMap(m => [`SA${m.n}:23`, `K${m.n}:97`])].forEach(t => w('3', 'SB0:12', t));
   [...new Set(MOT.map(CG))].sort().forEach(c => w('3Y', 'F8:ra', 'PLC:' + c));
   MOT.flatMap(m => [`K${m.n}:A2`, `HG${m.n}:2`, `HR${m.n}:2`]).forEach(t => w('N', 'NB:N@b', t));
-  ['KP:21', 'SB0:13'].forEach(t => w('COM', 'PLC:COM@t', t));
-  w('X2', 'KP:24', 'PLC:X2'); w('X3', 'SB0:14', 'PLC:X3');
+  ['TF:1@b', 'TF:3@b', 'TF:5@b', 'KP:21', 'SB0:13'].forEach(t => w('COM', 'PLC:COM@t', t));
+  w('X0', 'TF:2@b', 'PLC:X0'); w('X1', 'TF:4@b', 'PLC:X1'); w('X32', 'TF:6@b', 'PLC:X32'); w('X2', 'KP:24', 'PLC:X2'); w('X3', 'SB0:14', 'PLC:X3');
   MOT.forEach(m => {
     const n = m.n, wp = m.wp, K = 'K' + n;
     ['L1', 'L2', 'L3'].forEach((p, i) => w(p, QO[p], `${K}:${['1/L1', '3/L2', '5/L3'][i]}`));
@@ -1135,7 +1118,6 @@ const FN = {
   plc: plcFn,
   ps: { L: 'Vào 220V', N: 'Vào N', '+V': 'Ra +24V', '-V': 'Ra 0V' },
   hmi: { '24V+': 'Nguồn +24V', '0V': 'Nguồn 0V', FG: 'Tiếp đất, dây vàng–xanh về thanh PE', PLC: 'Cổng nối PLC' },
-  rly: { A1: 'Cuộn (+): dây LF từ phao (24V của PS1 qua F9)', A2: 'Cuộn (−): về 0V của PS1', 11: 'Chung tiếp điểm: nhận COM của PLC', 14: 'Đóng khi phao nổi: về ngõ vào X của PLC' },
   th: { 1: 'Vào: dây 107 sau F7', 2: 'Ra quạt: dây 105A (đóng khi tủ ≥ 35 °C)' },
   fan: { L: 'Nguồn 220V qua thermostat', N: 'N', PE: 'Nối đất vỏ quạt' },
   e4ad: { AI0: 'Kênh 0 · vào dòng 4–20 mA (+)', C0: 'Kênh 0 · chung (−)', AI1: 'Kênh 1 · (+)', C1: 'Kênh 1 · (−)', AI2: 'Kênh 2 · (+)', C2: 'Kênh 2 · (−)', AI3: 'Kênh 3 · (+)', C3: 'Kênh 3 · (−)', '24V+': 'Nguồn module +24V', '24V-': 'Nguồn module 0V' },
@@ -1185,17 +1167,14 @@ $('ovZoom').addEventListener('click', e => { const b = e.target.closest('button[
 
 /* ---------- dây phao, dây tín hiệu, PLC: từng chân đi đâu ---------- */
 const PATHS = {
-  LS1: '24V của nguồn PS1 qua F9 thành dây 24L ra TF:1, theo cáp phao tới dây chung của phao LS1. Nước dâng, phao nổi, tiếp điểm đóng: dây về TF:2 thành dây LF1 vào cuộn rơ le cách ly KF1 (A1 → A2 → 0V của PS1). KF1 hút: tiếp điểm khô 11-14 nối COM của PLC vào X0, đèn X0 sáng. Cáp phao không chạm PLC. PLC thấy X0 và SA1 đang ở Tự động (X4) thì đóng ngõ ra Y0: dây 3Y (sau F8) từ chân chung COM0 qua Y0 ra dây 10, vào SA1 khối 33-34, ra dây 11, qua OL1 95-96, dây 13 vào K1 A1: bơm hố gom chạy. K1 hút thì tiếp điểm phụ 13-14 nối COM vào X15 để PLC biết K1 đã hút thật.',
-  LS2: 'Dây 24L ra TF:3 tới dây chung phao LS2. Phao nổi: dây về TF:4 thành dây LF2 vào cuộn KF2; tiếp điểm KF2 11-14 nối COM vào X1. PLC chọn bơm theo phiên (bit M20, đổi sau mỗi HD0 phút chạy): phiên A đóng Y1 → dây 20 → SA2 33-34 → K3 21-22 (khóa chéo) → OL2 → K2: bơm A chạy. Phiên B đóng Y2 → dây 30 → SA3 → K2 21-22 → OL3 → K3. Bơm tới phiên mà lỗi hoặc không ở Tự động thì PLC cho bơm kia chạy thay. K2 hoặc K3 hút (X16, X17) thì PLC cho 2 bơm định lượng chạy.',
-  LS3: 'Phao trong bể khử trùng. Dây 24L ra TF:5 tới dây chung phao LS3. Nước dâng, phao nổi: dây về TF:6 thành dây LF3 vào cuộn KF3; tiếp điểm KF3 11-14 nối COM vào X32. PLC đóng cả Y11 và Y12 (bơm nào đang Tự động, không lỗi): Y11 → dây 200 → SA10 33-34 → dây 201 → OL10 → dây 203 → K10; Y12 → dây 210 → SA11 → OL11 → K11. 2 bơm cột lọc chạy song song, không khóa chéo; bơm này lỗi thì bơm kia vẫn chạy. Nước xuống thấp, phao chìm, X32 tắt: cả 2 bơm dừng. Phao nổi liền quá HD3 phút thì màn cảnh báo (M53).',
-  TF: 'Phía trên là cáp phao đi ra bể, phía dưới là dây trong tủ: chân lẻ (1, 3, 5) nhận dây 24L từ F9, chân chẵn (2, 4, 6) ra cuộn rơ le cách ly KF1, KF2, KF3. Phao dùng 24V của nguồn riêng PS1, không phải 24V của PLC, và không nối thẳng vào PLC. Dây thứ ba của phao (đóng khi phao chìm) bọc cách điện, để trống. 1-2 phao hố gom, 3-4 phao bể điều hòa, 5-6 phao bể khử trùng.',
+  LS1: 'Chân COM của PLC (0V) ra TF:1, theo cáp phao tới dây chung của phao LS1. Nước dâng, phao nổi, tiếp điểm đóng: dây về TF:2 thành dây X0, vào chân X0 của PLC, đèn X0 sáng. Cáp phao nối thẳng ngõ vào PLC: đi ống riêng, cách cáp bơm, chỗ nối cáp trong hộp kín trên miệng bể. PLC thấy X0 và SA1 đang ở Tự động (X4) thì đóng ngõ ra Y0: dây 3Y (sau F8) từ chân chung COM0 qua Y0 ra dây 10, vào SA1 khối 33-34, ra dây 11, qua OL1 95-96, dây 13 vào K1 A1: bơm hố gom chạy. K1 hút thì tiếp điểm phụ 13-14 nối COM vào X15 để PLC biết K1 đã hút thật.',
+  LS2: 'COM ra TF:3 tới dây chung phao LS2. Phao nổi: dây về TF:4 thành dây X1 vào PLC. PLC chọn bơm theo phiên (bit M20, đổi sau mỗi HD0 phút chạy): phiên A đóng Y1 → dây 20 → SA2 33-34 → K3 21-22 (khóa chéo) → OL2 → K2: bơm A chạy. Phiên B đóng Y2 → dây 30 → SA3 → K2 21-22 → OL3 → K3. Bơm tới phiên mà lỗi hoặc không ở Tự động thì PLC cho bơm kia chạy thay. K2 hoặc K3 hút (X16, X17) thì PLC cho 2 bơm định lượng chạy.',
+  LS3: 'Phao trong bể khử trùng. COM ra TF:5 tới dây chung phao LS3. Nước dâng, phao nổi: dây về TF:6 thành dây X32 vào PLC. PLC đóng cả Y11 và Y12 (bơm nào đang Tự động, không lỗi): Y11 → dây 200 → SA10 33-34 → dây 201 → OL10 → dây 203 → K10; Y12 → dây 210 → SA11 → OL11 → K11. 2 bơm cột lọc chạy song song, không khóa chéo; bơm này lỗi thì bơm kia vẫn chạy. Nước xuống thấp, phao chìm, X32 tắt: cả 2 bơm dừng. Phao nổi liền quá HD3 phút thì màn cảnh báo (M53).',
+  TF: 'Phía dưới là cáp phao đi ra bể, phía trên là dây trong tủ về PLC: chân lẻ (1, 3, 5) nhận COM của PLC, chân chẵn (2, 4, 6) về X0, X1, X32. Tín hiệu phao là 24V lấy từ PLC, không phải 220V như bản rơ le. Dây thứ ba của phao (đóng khi phao chìm) bọc cách điện, để trống. 1-2 phao hố gom, 3-4 phao bể điều hòa, 5-6 phao bể khử trùng.',
   KP: 'Đo 3 pha qua F1–F3 (dây 101–103). 11-14 đóng khi pha tốt: F4 cấp dây 1 vào 11, ra 14 thành dây 2 sang SB0, cắt cứng toàn bộ mạch 220V khi mất pha. 21-24 cũng đóng khi pha tốt: nối COM vào X2 để PLC biết pha tốt; mất pha thì X2 tắt, màn hình báo lỗi.',
   SB0: '11-12 thường đóng: dây 2 qua thành dây 3, nhấn là cắt cứng mọi contactor, không chờ PLC. 13-14 thường mở, đóng khi nhấn: nối COM vào X3 để PLC biết đang dừng khẩn và hiện trên màn.',
   PLC: 'Nguồn 220V lấy sau F5 (dây 105), trước dừng khẩn, nên nhấn dừng khẩn PLC vẫn chạy và màn vẫn báo lỗi. Ngõ ra: XD3-48R-E có nhiều chân COM ở hàng ngõ ra (Y0, Y1, Y2, Y3 mỗi cái 1 COM riêng, Y4–Y5 chung COM4, Y6–Y7 chung COM5, Y10–Y13 chung COM6): mọi chân COM của các Y đang dùng đều nhận dây 3Y (sau cầu chì F8 T2A, nhỏ hơn 3 A của tiếp điểm), đấu theo nhãn in trên PLC. Ngõ vào: COM là chung 0V, mỗi tiếp điểm khô nối giữa COM và một chân X (kiểu NPN, dùng nguồn 24V trong PLC). Y đóng thì dây 3Y ra dây n0 tới khối 33-34 của công tắc motor đó. Chân FG nối thanh PE. Cổng COM1 nối màn hình. Chân 24V, 0V nguồn cảm biến để trống đợt này (dành cho 3 module analog khi lắp trạm đo AT-01). Còn trống X33 và Y13–Y23 để dự phòng.',
-  PS1: 'Nguồn 24VDC riêng: màn hình và mạch phao. Đầu vào L, N lấy dây 105 sau F5 và thanh N. +V ra 2 chân: màn TG765 và cầu chì F9 (dây 24L ra 3 phao). -V (0V) ra màn và chân A2 của 3 rơ le KF1–KF3.',
-  KF1: 'Rơ le cách ly phao LS1 (G2RV-SR500-AP DC24, rộng 6,2 mm, kẹp liền cuối dải TF). Cuộn A1 nhận dây LF1 từ TF:2, A2 về 0V của PS1. Tiếp điểm khô 11-14: 11 nhận COM của PLC, 14 ra X0. Sự cố cáp phao chỉ làm đứt F9 hoặc hỏng KF1, không lan vào PLC.',
-  KF2: 'Rơ le cách ly phao LS2. Cuộn A1 nhận dây LF2 từ TF:4, A2 về 0V của PS1. Tiếp điểm 11-14: COM → X1.',
-  KF3: 'Rơ le cách ly phao LS3. Cuộn A1 nhận dây LF3 từ TF:6, A2 về 0V của PS1. Tiếp điểm 11-14: COM → X32.',
+  PS1: 'Nguồn 24VDC riêng cho màn hình. Đầu vào L, N lấy dây 105 sau F5 và thanh N. +V, -V ra 2 chân nguồn của màn TG765.',
   HMI: 'Màn hình gắn trên cửa tủ. Nguồn 24VDC từ PS1, chân FG nối thanh PE. Cổng PLC của màn nối cổng COM1 của PLC bằng cáp truyền thông Xinje. Trên màn: xem trạng thái, cài thời gian luân phiên, lịch bơm bùn, lịch khuấy, xem giờ chạy và bấm Reset lỗi.',
   TH1: 'Thermostat làm mát KTS 011, tiếp điểm thường hở, gắn ray ở hàng trên. Dây 107 từ cầu chì riêng F7 vào chân 1; tủ nóng tới 35 °C thì đóng, chân 2 ra dây 105A sang quạt. Nguội khoảng 28 °C mới mở lại nên quạt không bật tắt liên tục.',
   FAN: 'Quạt hút ở hông trên bên phải, cửa gió có lọc ở hông dưới. Chỉ chạy khi TH1 đóng. Có cầu chì riêng F7 nên quạt hoặc dây quạt chập không làm tắt PLC. Vỏ quạt kim loại nối PE về thanh PE.',
@@ -1203,7 +1182,7 @@ const PATHS = {
   TA: 'LẮP SAU cùng trạm đo (đợt này chưa lắp, chừa chỗ cuối hàng H3). Ranh giới giữa tủ PLC và tủ đo AT-01. Phía dưới: cáp W1 (nguồn 220V, N, PE) và cáp W2 (5 cặp tín hiệu + 1 cặp dự phòng, có lưới). Phía trên: dây 106 từ F6, N từ nhóm TN, dây tín hiệu sang AD1, AD2. Lưới W2 nối đất ở TA:SH, đầu phía tủ đo cắt bỏ.',
   AT01: 'LẮP SAU. Tủ đo đặt ở điểm cuối đầu ra. Lấy 220V qua F6 (dây 106), trước dừng khẩn nên nhấn dừng khẩn vẫn đo. 4 bộ đo xuất 5 tín hiệu 4–20 mA chủ động (tự cấp dòng), đi về TA. Chi tiết trong tủ đo xem bản vẽ AT-01.'
 };
-const FR = [['LS1', 'Phao hố gom', 'phao cáp nghiêng 3 dây'], ['LS2', 'Phao bể điều hòa', 'phao cáp nghiêng 3 dây'], ['LS3', 'Phao bể khử trùng', 'phao cáp nghiêng 3 dây'], ['TF', 'Cầu đấu phao', 'cầu đấu gắn ray 2,5 mm²'], ['KF1', 'Rơ le cách ly phao LS1', 'Omron G2RV-SR500-AP DC24 · tiếp điểm mạ vàng'], ['KF2', 'Rơ le cách ly phao LS2', 'Omron G2RV-SR500-AP DC24'], ['KF3', 'Rơ le cách ly phao LS3', 'Omron G2RV-SR500-AP DC24'],
+const FR = [['LS1', 'Phao hố gom', 'phao cáp nghiêng 3 dây'], ['LS2', 'Phao bể điều hòa', 'phao cáp nghiêng 3 dây'], ['LS3', 'Phao bể khử trùng', 'phao cáp nghiêng 3 dây'], ['TF', 'Cầu đấu phao', 'cầu đấu gắn ray 2,5 mm²'],
   ['KP', 'Rơ le bảo vệ pha', 'Schneider RM22TR33'], ['SB0', 'Nút dừng khẩn', 'Nấm đỏ phi 22, 1NC + 1NO'],
   ['PLC', 'PLC Xinje XD3-48R-E', '28 vào NPN 24V · 20 ra rơ le · nguồn 220V · nhóm chân chung ngõ ra theo nhãn trên PLC (Ước đoán)'],
   ['PS1', 'Nguồn 24V', 'Mean Well HDR-30-24 (24V 1,5A)'], ['HMI', 'Màn hình Xinje TG765', '7 inch · 24VDC'],
@@ -1270,21 +1249,18 @@ const m2 = byId('P2A');
 const CARDS = [
   { t: 'CB tổng QF0', s: 'LS ABN53c 3P 30A · bảo vệ ngắn mạch duy nhất của tủ', dev: () => fCB(), rows: [
     ['1/L1 3/L2 5/L3', 'Đầu vào', 'Cáp nguồn L1 L2 L3'], ['2/T1 4/T2 6/T3', 'Đầu ra', `Cầu đấu TB L1 L2 L3 → K1…K${MOT.length}, F1…F7`]] },
-  { t: 'Cầu chì F1–F7 (đế 10×38) và F8–F10 (cầu đấu cầu chì 5×20)', s: 'F1–F7: ống 10×38 mm loại gG + đế, hàng H1 · F8, F9: kẹp cuối dải TC (hàng H4) · F10: cuối dải TA (lắp sau cùng trạm đo)', dev: () => fFuse('F4', '6A'), rows: [
-    ['vào', 'Đầu trên', 'F1, F4, F5, F6, F7: L1 · F2: L2 · F3: L3 · F8: dây 3 · F9: +24V của PS1 · F10: chân 24V của PLC'],
-    ['ra', 'Đầu dưới', 'F1–F3 (2A): dây 101–103 → đèn pha, KP · F4 (6A): dây 1 → KP 11 · F5 (2A): dây 105 → PLC, nguồn 24V PS1 · F6 (2A): dây 106 → trạm đo AT-01, đợt này để trống · F7 (2A): dây 107 → thermostat TH1 → quạt · F8 (T2A): dây 3Y → COM0–COM6 của PLC · F9 (F0,5A): dây 24L → 3 phao · F10 (F0,5A, lắp sau): dây 24A → 3 module analog']] },
+  { t: 'Cầu chì F1–F7 (đế 10×38), F8 và F10 (cầu đấu cầu chì 5×20)', s: 'F1–F7: ống 10×38 mm loại gG + đế, hàng H1 · F8: kẹp cuối dải TC (hàng H4) · F10: cuối dải TA (lắp sau cùng trạm đo)', dev: () => fFuse('F4', '6A'), rows: [
+    ['vào', 'Đầu trên', 'F1, F4, F5, F6, F7: L1 · F2: L2 · F3: L3 · F8: dây 3 · F10: chân 24V của PLC'],
+    ['ra', 'Đầu dưới', 'F1–F3 (2A): dây 101–103 → đèn pha, KP · F4 (6A): dây 1 → KP 11 · F5 (2A): dây 105 → PLC, nguồn 24V PS1 · F6 (2A): dây 106 → trạm đo AT-01, đợt này để trống · F7 (2A): dây 107 → thermostat TH1 → quạt · F8 (T2A): dây 3Y → COM0–COM6 của PLC · F10 (F0,5A, lắp sau): dây 24A → 3 module analog']] },
   { t: 'PLC Xinje XD3-48R-E', s: 'Nguồn 220V · 28 vào NPN 24V · 20 ra rơ le · hình dưới chỉ vẽ các chân của bơm điều hòa A', dev: () => fPLCm(m2), rows: [
-    ['L, N', 'Nguồn 220VAC', 'Dây 105 (F5), N · lấy trước dừng khẩn'], ['COM', 'Chung ngõ vào (0V)', 'Tới chân 13 của các công tắc, chân 13 phụ của contactor, KP 21, SB0 13, chân 11 của KF1–KF3. Không nối 0V của PS1, PE, N'],
+    ['L, N', 'Nguồn 220VAC', 'Dây 105 (F5), N · lấy trước dừng khẩn'], ['COM', 'Chung ngõ vào (0V)', 'Tới chân 13 của các công tắc, chân 13 phụ của contactor, KP 21, SB0 13, TF 1, 3, 5 (dây chung phao). Không nối 0V của PS1, PE, N'],
     ['FG', 'Tiếp đất', 'Dây vàng–xanh 2,5 mm² về thanh PE'],
-    ['X0, X1, X32', 'Phao LS1, LS2, LS3 qua rơ le cách ly', 'Chân 14 của KF1, KF2, KF3 (không nối dây phao thẳng vào PLC)'], ['X2', 'Pha tốt', 'KP 24'], ['X3', 'Đang dừng khẩn', 'SB0 14'],
+    ['X0, X1, X32', 'Phao LS1, LS2, LS3', 'TF:2, TF:4, TF:6'], ['X2', 'Pha tốt', 'KP 24'], ['X3', 'Đang dừng khẩn', 'SB0 14'],
     ['X4–X14, X26, X27', 'Công tắc SA1–SA9, SA10, SA11 ở Tự động', 'Chân 14 của từng công tắc (bỏ X8, X9 vì đánh số bát phân)'], ['X15–X25, X30, X31', 'Contactor K1–K9, K10, K11 đã hút', 'Chân 14 phụ của từng contactor'],
     ['COM0–COM6 (hàng ngõ ra)', 'Chung ngõ ra rơ le', 'Dây 3Y (sau F8 T2A) vào cả 7 chân · COM0: Y0 · COM1: Y1 · COM2: Y2 · COM3: Y3 · COM4: Y4–Y5 · COM5: Y6–Y7 · COM6: Y10–Y12 (theo sổ tay Xinje, đối chiếu nhãn trên PLC)'], ['Y0–Y12', 'Ngõ ra rơ le', 'Dây n0 (10, 20 … 90, 200, 210) → chân 33 của công tắc SA1–SA11'],
     ['Cổng RS232 (COM1)', 'Truyền thông', 'Cáp truyền thông tới màn TG765'], ['24V, 0V (hàng ngõ ra)', 'Nguồn cảm biến 24V ra', 'Đợt này để trống. Khi lắp trạm đo: 24V → F10 → AD1 → AD2 → AD3 chân 24V+, 0V → 24V− (mỗi module khoảng 13–17 mA)'], ['X33, Y13–Y23', 'Dự phòng', 'Để trống']] },
-  { t: 'Nguồn 24V PS1', s: 'Mean Well HDR-30-24 · gắn ray · nuôi màn hình và mạch phao, tách khỏi nguồn 24V trong PLC', dev: () => fPS(), rows: [
-    ['L, N', 'Vào 220VAC', 'Dây 105 (F5), N'], ['+V', 'Ra +24VDC', 'Màn TG765 chân 24V+ · F9 → dây 24L → 3 phao'], ['-V', 'Ra 0V', 'Màn TG765 chân 0V · chân A2 của KF1, KF2, KF3']] },
-  { t: 'Rơ le cách ly phao KF1, KF2, KF3', s: 'Omron G2RV-SR500-AP DC24 · rộng 6,2 mm · tiếp điểm mạ vàng (hợp dòng nhỏ ngõ vào PLC) · kẹp liền cuối dải TF · vị trí chân đọc trên thân rơ le', dev: () => fRly('KF1', () => false), rows: [
-    ['A1', 'Cuộn (+)', 'Dây LF1 / LF2 / LF3 từ TF:2 / TF:4 / TF:6 (phao nổi thì có 24V)'], ['A2', 'Cuộn (−)', '0V của PS1'],
-    ['11', 'Chung tiếp điểm', 'COM của PLC'], ['14', 'Thường mở, đóng khi phao nổi', 'X0 / X1 / X32 của PLC'], ['12', 'Thường đóng', 'Để trống']] },
+  { t: 'Nguồn 24V PS1', s: 'Mean Well HDR-30-24 · gắn ray · chỉ nuôi màn hình', dev: () => fPS(), rows: [
+    ['L, N', 'Vào 220VAC', 'Dây 105 (F5), N'], ['+V, -V', 'Ra 24VDC', 'Màn TG765 chân 24V+, 0V']] },
   { t: 'Màn hình Xinje TG765', s: 'TouchWin 7 inch · nguồn 24VDC · lập trình bằng phần mềm TouchWin', dev: () => fHMI(true), rows: [
     ['24V+, 0V', 'Nguồn', 'PS1 +V, -V'], ['FG', 'Tiếp đất', 'Dây vàng–xanh về thanh PE'], ['Cổng PLC', 'Truyền thông', 'Cổng COM1 của PLC (cáp Xinje), chỉ cắm khi đã tắt F5']] },
   { t: 'Rơ le bảo vệ pha KP', s: 'Schneider RM22TR33 · tự lấy nguồn từ 3 pha', dev: () => fKP(), rows: [
@@ -1305,9 +1281,9 @@ const CARDS = [
   { t: 'Đèn báo phi 22', s: 'Tất cả 220VAC · HG xanh · HR đỏ · HL1–HL3 báo pha', dev: () => fLamp('HG2', 'đèn chạy', 'g', () => false), rows: [
     ['1', 'Đầu vào', 'HG: dây n3 (cùng A1) · HR: dây n9 (sau OL 98) · HL: dây 101–103'], ['2', 'Đầu về', 'N']] },
   { t: 'Phao điện LS1, LS2, LS3', s: 'Phao cáp nghiêng có quả đối trọng, 3 dây (thường đen = chung, nâu = đóng khi phao nổi, xanh = đóng khi phao chìm; Ước đoán). Đo trước khi đấu: kẹp đồng hồ vào 2 dây, nâng phao lên, cặp nào thông là chung + đóng khi nổi. Dùng cặp này, dây còn lại bọc cách điện. Khoảng bật–tắt chỉnh bằng đoạn cáp từ đối trọng tới phao.', dev: () => fFloat('LS2', () => false), rows: [
-    ['COM', 'Dây chung', 'TF:1 (LS1), TF:3 (LS2), TF:5 (LS3) ← dây 24L (24V của PS1 qua F9)'], ['NO', 'Đóng khi phao nổi lên', 'TF:2 → KF1 (LS1), TF:4 → KF2 (LS2), TF:6 → KF3 (LS3); tiếp điểm KF về X0, X1, X32'], ['NC', 'Đóng khi phao chìm', 'Bọc cách điện, để trống']] },
+    ['COM', 'Dây chung', 'TF:1 (LS1), TF:3 (LS2), TF:5 (LS3) ← COM của PLC'], ['NO', 'Đóng khi phao nổi lên', 'TF:2 → X0 (LS1), TF:4 → X1 (LS2), TF:6 → X32 (LS3)'], ['NC', 'Đóng khi phao chìm', 'Bọc cách điện, để trống']] },
   { t: 'Cầu đấu TB, TN, TC, TM, TF', s: 'Cầu đấu gắn ray 2,5 mm² + thanh nối · đặt tên T… để khỏi lẫn với chân X của PLC', dev: () => fTB('TM', 'TM · ra motor', ['U', 'V', 'W', 'PE'], [20, 46, 72, 100]), rows: [
-    ['TB / TN / TC', 'Thanh cái và cầu đấu chung', 'L1 L2 L3, dây 3, N, PE, COM; cuối dải TC kẹp cầu chì F8, F9'], ['TM', 'Ra motor', 'U V W PE cho từng motor (U1…U11, …)'], ['TF', 'Ra phao', '1-2 phao LS1 · 3-4 phao LS2 · 5-6 phao LS3; trên: 24L và cuộn KF1–KF3 kẹp liền cuối dải'],
+    ['TB / TN / TC', 'Thanh cái và cầu đấu chung', 'L1 L2 L3, dây 3, N, PE, COM; cuối dải TC kẹp cầu chì F8'], ['TM', 'Ra motor', 'U V W PE cho từng motor (U1…U11, …)'], ['TF', 'Ra phao', '1-2 phao LS1 · 3-4 phao LS2 · 5-6 phao LS3'],
     ['TA (lắp sau)', 'Ra tủ đo AT-01', 'Đợt này chưa lắp, chừa chỗ cuối hàng H3 · 1 dây 106 · 2 N · 3 PE · 4–13 tín hiệu AT1±…AT5± · 14–15 dự phòng · SH lưới']] },
   { t: 'Thermostat TH1', s: 'KTS 011 (tiếp điểm thường hở, đóng khi nóng) · gắn ray · đặt 35 °C', dev: () => fTH(), rows: [
     ['1', 'Vào', 'Dây 107 sau F7'], ['2', 'Ra', 'Dây 105A → quạt chân L']] },

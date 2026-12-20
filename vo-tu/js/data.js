@@ -12,7 +12,6 @@
     PS: { t: 'Nguồn 24V HDR-30-24', w: 35, h: 90, d: 55, c: 'k', src: 'Mean Well HDR-30: 35×90×54,5' },
     E4AD: { t: 'Module analog Xinje XD-E4AD', w: 63, h: 108, d: 89.9, c: 'c', src: 'Sổ tay module mở rộng XD: 63×108×89,9; nguồn 24VDC' },
     TH: { t: 'Thermostat làm mát KTS 011 (thường hở, nóng thì đóng)', w: 33, h: 60, d: 43, c: 'k', src: 'Loại KTS 011 gắn ray: 60×33×43' },
-    RLY: { t: 'Rơ le cách ly mỏng 24VDC, tiếp điểm mạ vàng (Omron G2RV-SR500-AP DC24)', w: 6.2, h: 90, d: 80, c: 'k', src: 'Catalog Omron G2RV-SR: rộng 6,2 mm, cao 90, sâu 80; loại -AP mạ vàng cho tải nhỏ như ngõ vào PLC' },
     FT: { t: 'Cầu đấu cầu chì 5 × 20 (UK 5-HESI hoặc tương đương)', w: 8.2, h: 72, d: 60, c: 'k', src: 'Cầu đấu cầu chì 5 × 20: rộng 8,2 mm (Có khả năng cao)' },
     K: { t: 'Contactor MC-9b + rơ le nhiệt MT-32', w: 45, h: 135, d: 90, c: 'c', src: 'LS: MC-9b 45×73,5×87,4 · MT-32 45×75×90; ghép thẳng cao khoảng 135' },
     UA: { t: 'Tiếp điểm phụ UA-1 gắn hông', w: 9.5, h: 73, d: 70, c: 'u', src: 'Ước đoán' },
@@ -50,7 +49,7 @@
         { t: 'Bảo vệ, nguồn 24V, thermostat quạt', h: 130, g: [['QF0', 1, ['QF0']], ['F', 7, ['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7']], ['KP', 1, ['KP']], ['PS', 1, ['PS1']], ['TH', 1, ['TH1']]] },
         { t: 'PLC + chỗ chừa 3 module analog XD-E4AD (lắp sau)', h: 110, g: [['PLC', 1, ['PLC']], ['E4AD', 3, ['AD1', 'AD2', 'AD3']]] },
         { t: 'Contactor + rơ le nhiệt K1–K6, chỗ chừa cầu đấu trạm đo TA + cầu chì F10 (lắp sau)', h: 135, g: [['K', 6, KS.slice(0, 6)], ['TS', 15, 'TA · trạm đo AT-01', { pe: 1, tail: ['FT', ['F10']] }]] },
-        { t: 'K7–K11, cầu đấu phao TF + rơ le cách ly KF1–KF3, cầu đấu điều khiển TC + cầu chì F8 · F9', h: 135, g: [['K', 5, KS.slice(6)], ['TS', 6, 'TF · phao', { tail: ['RLY', ['KF1', 'KF2', 'KF3']] }], ['TS', 10, 'TC · dây 3, COM', { tail: ['FT', ['F8', 'F9']] }]] },
+        { t: 'K7–K11, cầu đấu phao TF, cầu đấu điều khiển TC + cầu chì F8', h: 135, g: [['K', 5, KS.slice(6)], ['TS', 6, 'TF · phao'], ['TS', 10, 'TC · dây 3, COM', { tail: ['FT', ['F8']] }]] },
         { t: 'Cầu đấu chung TB · TN và cầu đấu ra motor TM', h: 60, g: [['TS', 28, 'TB · TN', 1], ['TS', 33, 'TM · U V W', 11]] }
       ]
     }

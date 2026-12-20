@@ -61,12 +61,10 @@ const CIRC = {
     const P = { 1: ['LS1', 'hố gom', 'X0', '1', '2', s.ls1], 2: ['LS2', 'bể điều hòa', 'X1', '3', '4', s.ls2], 3: ['LS3', 'bể khử trùng', 'X32', '5', '6', s.ls3] }[k];
     return [
       ...feed(),
-      st('QF0 → TB (L1) → F5 2A → nguồn PS1 (+24V riêng, không phải nguồn trong PLC)', '+24V', () => SM.plcOn(), 'F5 đứt hoặc CB cắt'),
-      st('PS1 +V → cầu chì F9 F0,5A', '24L', () => true, ''),
-      st(`Cầu đấu TF:${P[3]} → cáp phao ra bể → dây chung phao ${P[0]}`, '24L', () => true, ''),
-      st(`Phao ${P[0]} (${P[1]}) nổi: dây chung → dây đóng khi nổi`, 'LF' + k, () => !!P[5], `phao ${P[0]} đang chìm: nước chưa lên, hở là đúng`),
-      st(`Cáp phao về TF:${P[4]} → cuộn rơ le KF${k} A1 → A2 → 0V của PS1`, '0V', () => true, ''),
-      st(`KF${k} hút: tiếp điểm khô 11-14 nối COM của PLC vào ${P[2]}`, P[2], () => SM.plcOn() && !!P[5], 'PLC mất nguồn'),
+      st('QF0 → TB (L1) → F5 2A → PLC lên nguồn (24V ngõ vào lấy trong PLC)', '105', () => SM.plcOn(), 'F5 đứt hoặc CB cắt'),
+      st(`Chân COM của PLC (0V) → cầu đấu TF:${P[3]} → cáp phao ra bể → dây chung phao ${P[0]}`, 'COM', () => true, ''),
+      st(`Phao ${P[0]} (${P[1]}) nổi: dây chung → dây đóng khi nổi`, P[2], () => !!P[5], `phao ${P[0]} đang chìm: nước chưa lên, hở là đúng`),
+      st(`Cáp phao về TF:${P[4]} → chân ${P[2]} của PLC`, P[2], () => SM.plcOn() && !!P[5], 'PLC mất nguồn'),
       st(`PLC thấy ${P[2]}, đèn ${P[2]} trên PLC sáng`, '', () => SM.plcOn() && !!s.X[P[2]], '')
     ];
   },
@@ -100,7 +98,7 @@ const LIST = [
   { k: 'dk', t: 'Mạch điều khiển 220V của 1 motor', motor: true },
   { k: 'dl', t: 'Mạch động lực của 1 motor', motor: true },
   { k: 'plc', t: 'Nguồn PLC, nguồn 24V, màn hình' },
-  { k: 'phao', t: 'Phao → rơ le cách ly KF → ngõ vào PLC', phao: true },
+  { k: 'phao', t: 'Phao → ngõ vào PLC', phao: true },
   { k: 'fan', t: 'Quạt tủ qua thermostat TH1' },
   { k: 'at', t: (window.TU && TU.LATER && TU.LATER.at01) ? 'Trạm đo AT-01 (lắp sau): nguồn và tín hiệu 4–20 mA' : 'Trạm đo AT-01: nguồn và tín hiệu 4–20 mA' },
   { k: 'pha', t: 'Đèn pha, rơ le bảo vệ pha' }

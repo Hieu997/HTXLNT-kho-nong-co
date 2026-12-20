@@ -42,11 +42,11 @@ MOT.forEach((m, i) => { m.n = i + 1; m.wp = m.wp || String(m.n); m.xa = m.xa || 
 const byId = id => MOT.find(m => m.id === id);
 /* ngõ vào dùng */
 const IN = [
-  { a: 'X0', dev: 'Phao LS1 (hố gom)', via: 'TF:1-2 → rơ le KF1', w: 'X0', f: () => S.ls1, txt: 'Nước hố gom cao' },
-  { a: 'X1', dev: 'Phao LS2 (bể điều hòa)', via: 'TF:3-4 → rơ le KF2', w: 'X1', f: () => S.ls2, txt: 'Nước bể điều hòa cao' },
+  { a: 'X0', dev: 'Phao LS1 (hố gom)', via: 'TF:1-2', w: 'X0', f: () => S.ls1, txt: 'Nước hố gom cao' },
+  { a: 'X1', dev: 'Phao LS2 (bể điều hòa)', via: 'TF:3-4', w: 'X1', f: () => S.ls2, txt: 'Nước bể điều hòa cao' },
   { a: 'X2', dev: 'Rơ le bảo vệ pha KP', via: '21-24', w: 'X2', f: () => phOK(), txt: 'Pha tốt' },
   { a: 'X3', dev: 'Nút dừng khẩn SB0', via: '13-14', w: 'X3', f: () => S.estop, txt: 'Đang nhấn dừng khẩn' },
-  { a: 'X32', dev: 'Phao LS3 (bể khử trùng)', via: 'TF:5-6 → rơ le KF3', w: 'X32', f: () => S.ls3, txt: 'Nước bể khử trùng cao' },
+  { a: 'X32', dev: 'Phao LS3 (bể khử trùng)', via: 'TF:5-6', w: 'X32', f: () => S.ls3, txt: 'Nước bể khử trùng cao' },
   ...MOT.map(m => ({ a: m.xa, dev: `Công tắc SA${m.n} · ${m.name}`, via: '13-14', w: m.xa, f: () => S.sel[m.id] === 'auto', txt: 'Ở vị trí Tự động', m, g: 'a' })),
   ...MOT.map(m => ({ a: m.xf, dev: `Contactor K${m.n} · ${m.name}`, via: '13-14', w: m.xf, f: () => S.K[m.id], txt: 'Contactor đã hút', m, g: 'k' }))
 ];
@@ -551,7 +551,6 @@ function vContact(p, x, y, nc, f) {
   TX(g, 816, 268, '+24V', { class: 'd-wn' });
   wire(g, [[850, 244], [850, 310], [790, 310], [790, 320]], () => true, '', 'pM');
   TX(g, 856, 268, '0V', { class: 'd-wn' });
-  TX(g, 858, 292, '+24V → F9 0,5A → 3 phao → cuộn KF1–KF3', { class: 'd-trm' });
   const hmib = R(g, 700, 320, 130, 60, { class: 'd-box' }); fillOn(hmib, () => plcOn(), 'd-box');
   TX(g, 765, 342, 'Màn Xinje TG765', { class: 'd-tag', 'text-anchor': 'middle' });
   TX(g, 765, 358, '7 inch · 24VDC', { class: 'd-trm', 'text-anchor': 'middle' });

@@ -4,8 +4,8 @@ Tủ điều khiển trạm xử lý nước thải 50 m3/ngày (11 motor, màn 
 ĐỢT LẮP NÀY (20/12/2026): TRẠM ĐO AT-01 LẮP SAU
 - Chưa lắp 3 module XD-E4AD và tủ đo: nạp thư mục 1-chuong-trinh-chinh.
 - Không nạp bản 2 khi chưa có module: PLC đọc dưới 4 mA và báo lỗi cảm biến liên tục.
-- Bản vẽ 20/12 thêm rơ le cách ly phao KF1-KF3, cầu chì F8, F9, F10, dây FG:
-  chương trình không phải sửa (phao vẫn vào X0, X1, X32 qua tiếp điểm KF).
+- Bản vẽ 20/12 thêm cầu chì F8 (chung ngõ ra), F10 (lắp sau), dây FG, sửa nhóm chân COM ngõ ra:
+  chương trình không phải sửa (phao vẫn nối thẳng X0, X1, X32).
 
 CHỌN THƯ MỤC NÀO
 1-chuong-trinh-chinh            : nạp ngay, chưa cần module cảm biến.
