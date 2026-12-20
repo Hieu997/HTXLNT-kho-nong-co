@@ -238,11 +238,15 @@
     s += tx(p.pw / 2, zy + 60, 'Vùng cáp vào từ đáy · mép dưới cầu đấu cao hơn đáy tủ ≥ ' + R.tbBase, 'zt', { 'font-size': fs, 'text-anchor': 'middle' });
     s += tx(p.pw / 2, zy + 82, 'còn trống ' + Math.round(p.lim - p.sh) + ' mm tới vạch này', 'zt', { 'font-size': fs * 0.9, 'text-anchor': 'middle' });
     const X = p.railX;
+    /* trạm đo AT-01 lắp sau: chỉ chừa chỗ, vẽ nét đứt */
+    const LATER = !!(G.TU.LATER && G.TU.LATER.at01) && p.rows.some(r => r.parts.some(pt => pt.key === 'E4AD')), LIDS = ['AD1', 'AD2', 'AD3', 'F10'];
     p.rows.forEach((r, ri) => {
       const ym = r.y + r.h / 2;
       s += rect(X - 5, ym - 17.5, p.L + 10, 35, 'rail');
       r.parts.forEach(pt => {
-        if (pt.key === 'TS') {
+        if (pt.key === 'TS' && LATER && /^TA/.test(pt.lab)) {
+          s += rect(X + pt.x, ym - pt.h / 2, pt.w, pt.h, 'later', { rx: 3 }) + tx(X + pt.x + pt.w / 2, ym + 3, 'TA · lắp sau', 'dvt', { 'font-size': fs * 0.85, 'text-anchor': 'middle' });
+        } else if (pt.key === 'TS') {
           const x0 = X + pt.x, y0 = ym - pt.h / 2, wt = pt.n * DEV.TB.w, wp = pt.pe * DEV.TB.w;
           s += rect(x0, y0 - 2, R.endTS / 2, pt.h + 4, 'endc');
           s += rect(x0 + R.endTS / 2, y0, wt, pt.h, 'tb', { fill: 'url(#tbp)' }) + rect(x0 + R.endTS / 2 + wt, y0, wp, pt.h, 'tb', { fill: 'url(#pep)' });
@@ -257,6 +261,11 @@
           s += rect(X + pt.x, ym - 8, 6, 16, 'endc') + rect(X + pt.x + pt.w - 6, ym - 8, 6, 16, 'endc');
           pt.items.forEach(it => {
             const x0 = X + it.x, y0 = ym - it.h / 2;
+            if (LATER && LIDS.includes(it.l)) {
+              s += rect(x0 + 0.5, y0, it.w - 1, it.h, 'later', { rx: 3 });
+              if (it.w >= 40) s += tx(x0 + it.w / 2, ym - 2, it.l, 'dvt', { 'font-size': fs * 0.95, 'text-anchor': 'middle' }) + tx(x0 + it.w / 2, ym + 14, 'lắp sau', 'dvt2', { 'font-size': fs * 0.75, 'text-anchor': 'middle' });
+              return;
+            }
             if (pt.key === 'K' && !it.ua) {
               s += rect(x0 + 0.5, y0, it.w - 1, 73.5, 'dk', { rx: 3 }) + rect(x0 + 0.5, y0 + 73.5, it.w - 1, it.h - 73.5, 'dol', { rx: 3 });
               s += tx(x0 + it.w / 2, y0 + 30, it.l, 'dvt', { 'font-size': fs, 'text-anchor': 'middle' }) + tx(x0 + it.w / 2, y0 + 106, 'OL', 'dvt2', { 'font-size': fs * 0.8, 'text-anchor': 'middle' });

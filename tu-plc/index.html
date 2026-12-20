@@ -67,7 +67,7 @@
     <label class="sw warn"><input type="checkbox" id="swL3"> Mất pha L3</label>
     <label class="sw warn"><input type="checkbox" id="swSeq"> Sai thứ tự pha</label>
     <label class="sw warn"><input type="checkbox" id="swF5"> Cầu chì F5 đứt (PLC, màn mất nguồn)</label>
-    <label class="sw warn"><input type="checkbox" id="swF6"> Cầu chì F6 đứt (tủ đo AT-01 mất nguồn)</label>
+    <label class="sw warn"><input type="checkbox" id="swF6"> Cầu chì F6 đứt (tủ đo AT-01 mất nguồn · trạm đo lắp sau)</label>
     <label class="fld col">Nhiệt độ trong tủ <b id="tTuTx">32 °C</b>
       <input type="range" id="tTu" min="20" max="60" step="1" value="32">
     </label>
@@ -103,7 +103,7 @@
     <tr><td>Cáp phao ra bể bị dập, ngâm nước, chạm cáp bơm 380V hoặc bị sét cảm ứng (cáp dài, đi chung mương với cáp bơm)</td><td>Phao <b>không nối vào PLC</b>. Phao chỉ đóng cuộn rơ le cách ly KF1–KF3 bằng 24V của nguồn riêng PS1 qua F9 0,5A. PLC chỉ nhận tiếp điểm khô 11-14 của KF. Sự cố cáp phao làm đứt F9, cùng lắm hỏng KF (thay 1 cái), PLC không bị gì.</td><td>Đo cách điện từng lõi cáp phao với PE khi chưa nối vào TF. Nhấc từng phao: KF sáng đèn, đèn X0 / X1 / X32 trên PLC sáng.</td></tr>
     <tr><td>Đấu nhầm 220V vào ngõ vào X: các thiết bị có cả tiếp điểm 24V và 220V nằm sát nhau (SA, K, KP, SB0)</td><td>Quy ước dây: 220V dùng dây đỏ 1,0 mm² số 3, 3Y, ..0, ..1; 24V dùng dây xanh dương 0,5 mm² số X.., dây trắng COM. Bảng chân bên dưới ghi rõ khối nào là 24V.</td><td>Trước khi cắm F5: đo từng chân X bằng thang Ω, X chỉ được thông về COM khi tiếp điểm đóng, không được thông với dây 3, 3Y, N, L.</td></tr>
     <tr><td>Chập phía sau ngõ ra Y (dây ..0 tới SA, cuộn contactor chập, chạm vỏ)</td><td>Chung ngõ ra COM0–COM6 lấy dây 3Y sau cầu chì riêng <b>F8 T2A</b> (nhỏ hơn 3 A của tiếp điểm PLC). Chập thì F8 đứt trước. Mỗi cuộn contactor có RC 200 Ω + 0,022 µF dập xung khi nhả, tiếp điểm PLC bền hơn.</td><td>Gạt SA sang Tự động, đo từng chân Y với N bằng thang Ω: phải thấy điện trở cuộn contactor (vài trăm Ω), không được gần 0 Ω.</td></tr>
-    <tr><td>Quá tải hoặc chập nguồn 24V trong PLC (chân 24V, 0V hàng ngõ ra, tối đa 400 mA)</td><td>Chỉ 3 module XD-E4AD lấy nguồn này, qua cầu chì <b>F10 0,5A</b>. Màn và phao dùng nguồn riêng PS1, không dùng 24V của PLC.</td><td>Đo 24V với 0V của PLC phải hở (không 0 Ω). Đảo cực 24V module là hỏng module: 24V+ chỉ vào chân 24V+.</td></tr>
+    <tr><td>Quá tải hoặc chập nguồn 24V trong PLC (chân 24V, 0V hàng ngõ ra, tối đa 400 mA)</td><td>Đợt này để trống (trạm đo lắp sau). Khi lắp: chỉ 3 module XD-E4AD lấy nguồn này, qua cầu chì <b>F10 0,5A</b>. Màn và phao dùng nguồn riêng PS1, không dùng 24V của PLC.</td><td>Đo 24V với 0V của PLC phải hở (không 0 Ω). Đảo cực 24V module là hỏng module: 24V+ chỉ vào chân 24V+.</td></tr>
     <tr><td>Sai nguồn PLC: đưa 380V (2 pha) vào L–N, đảo L với PE</td><td>PLC lấy dây 105 sau F5 (pha L1) và N. FG của PLC và màn có dây vàng–xanh riêng về thanh PE.</td><td>Đóng QF0 khi chưa cắm F5: đo đầu ra F5 với N phải 220–230V. Sau đó mới cắm F5.</td></tr>
     <tr><td>Cắm, rút cáp khi có điện: cáp màn (RS232), cáp dẹt module mở rộng</td><td>Không có thiết bị chặn: phải làm đúng thao tác.</td><td>Luôn rút F5 trước khi cắm, rút cáp màn và cáp module. Cáp laptop nạp chương trình cắm được khi có điện nhưng laptop nên chạy pin.</td></tr>
     <tr><td>Đo cách điện bằng máy megger (500–1000V) khi dây còn nối vào PLC, màn, nguồn, module</td><td>Không có thiết bị chặn.</td><td>Chỉ megger cáp motor ở cầu đấu TM (contactor nhả) và cáp nguồn vào trước QF0. Không megger dây điều khiển khi PLC còn đấu.</td></tr>
@@ -115,7 +115,7 @@
     <tr><td>COM (2 chân hàng trên, 0V nội của PLC)</td><td>Dây trắng 0,5 mm² ra: KF1–KF3 chân 11, KP 21, SB0 13, SA 13, K 13</td><td>0V của PS1, PE, N, bất kỳ nguồn ngoài</td></tr>
     <tr><td>X0, X1, X32</td><td>Chân 14 của KF1, KF2, KF3</td><td>Dây phao trực tiếp</td></tr>
     <tr><td>X2, X3, X4–X14, X26, X27, X15–X25, X30, X31</td><td>Chân 14 / 24 của tiếp điểm KP, SB0, SA (khối 13-14), K (khối 13-14)</td><td>Khối 23-24, 33-34 của SA; khối 95-96, 97-98 của rơ le nhiệt (đó là 220V)</td></tr>
-    <tr><td>24V, 0V (hàng dưới, trái)</td><td>24V → F10 → 24V+ module; 0V → 24V− module</td><td>Màn, phao, cảm biến ngoài tủ; cấp 24V ngoài vào</td></tr>
+    <tr><td>24V, 0V (hàng dưới, trái)</td><td>Đợt này để trống. Khi lắp trạm đo: 24V → F10 → 24V+ module; 0V → 24V− module</td><td>Màn, phao, cảm biến ngoài tủ; cấp 24V ngoài vào</td></tr>
     <tr><td>COM0–COM6 (hàng dưới)</td><td>Dây 3Y sau F8, nối tiếp từ chân này sang chân kia (cos đôi)</td><td>Dây 3 lấy thẳng không qua F8; pha khác; 24V</td></tr>
     <tr><td>Y0–Y12</td><td>Mỗi Y một dây ..0 tới SA khối 33 của đúng motor đó</td><td>Nối thẳng motor; 2 Y chung 1 dây</td></tr>
     <tr><td>Y13–Y23, COM7, COM8, X33</td><td>Để trống, đầu ốc vặn chặt</td><td>Đấu thử, dùng làm cầu nối</td></tr>
@@ -130,10 +130,10 @@
   </ul>
   <h3>Thứ tự cấp điện lần đầu (rút hết ống chì trước)</h3>
   <ol class="steps">
-    <li>Đi dây xong, rút ống chì F4–F10. Đo bằng đồng hồ thang Ω theo 2 bảng trên. Siết lại toàn bộ ốc PLC (đầu cos pin rỗng, không để sợi đồng thò ra).</li>
+    <li>Đi dây xong, rút ống chì F4–F9 (F6 cấp trạm đo, đợt này để trống; F10 lắp sau). Đo bằng đồng hồ thang Ω theo 2 bảng trên. Siết lại toàn bộ ốc PLC (đầu cos pin rỗng, không để sợi đồng thò ra).</li>
     <li>Đóng QF0. Đo 380V giữa 3 pha, 220–230V ở đầu vào F1–F7. Đèn pha HL1–HL3 sáng, KP sáng đèn.</li>
     <li>Cắm F5: PLC và nguồn PS1 lên điện. Đo PS1 ra 24V. Đo chân 24V–0V của PLC khoảng 24V. Màn sáng (chưa nạp thì báo mất kết nối).</li>
-    <li>Cắm F10: đèn nguồn 3 module sáng. Cắm F9: nhấc từng phao, đèn KF và đèn X tương ứng trên PLC sáng.</li>
+    <li>Cắm F9: nhấc từng phao, đèn KF và đèn X tương ứng trên PLC sáng. (Khi lắp trạm đo: tắt nguồn, cắm 3 module, lắp F10, bật lại: đèn nguồn 3 module sáng.)</li>
     <li>Gạt từng công tắc SA sang Tự động: đèn X tự động của motor đó sáng trên PLC. Nhấn, nhả dừng khẩn: đèn X3 đổi.</li>
     <li>Nạp chương trình PLC, chương trình màn (laptop chạy pin). Để PLC ở STOP.</li>
     <li>Cắm F4 rồi F8. Chuyển PLC sang RUN, thử từng motor: gạt Tay trước (không qua PLC), rồi Tự động. Contactor nào không hút trong 3 giây thì PLC báo lỗi, kiểm tra trước khi thử tiếp.</li>
@@ -171,6 +171,7 @@
     <tr><td>6</td><td>Tìm bằng PLC ảo (14/12): lúc đổi phiên, máy cũ nhả trước rồi máy mới mới hút (khóa chéo theo phản hồi) nên có một lúc cả 2 contactor đều nhả. Dòng "AND SM014" làm bộ đếm C0, C1 đếm thêm 1 phút ngay khi máy mới hút. Kết quả: đổi phiên sớm 1 phút (cài 20 phút thì 19 phút đã đổi), và cài HD0 = 1 thì 2 bơm điều hòa đổi qua lại mỗi 2 giây, contactor đóng cắt liên tục.</td><td><span class="sv e">Lỗi thật</span></td><td>Đổi 4 dòng "AND SM014" đứng trước CNT thành "ANDP SM014" (dòng lệnh 624, 671, 711, 718 trong XDPPro): chỉ đếm đúng mốc phút. Chạy lại PLC ảo: HD0 = 1, 2, 20 đổi phiên đúng 1, 2, 20 phút</td><td>E2, E4, F</td></tr>
   </tbody></table></div>
   <p class="small"><b>Đã kiểm, không có lỗi:</b> không có cuộn OUT, timer, bộ đếm nào bị dùng hai lần; kết quả 32 bit của MUL không đè lên thanh ghi đang dùng; DIV có chặn chia cho 0; các khối ANB, ORB đúng cặp; đổi phiên dùng sườn LDP nên mỗi lần chỉ đảo một lần. <b>Để nguyên, biết trước:</b> lịch bơm bùn không vắt qua 0 giờ; bit lỗi M1–M11 mất khi PLC mất điện (có điện lại mà lỗi còn thì 3 giây sau báo lại); chương trình chưa dịch thử trong XDPPro.</p>
+  <p class="small"><b>Đợt này nạp file nào:</b> tủ chưa lắp trạm đo AT-01 nên nạp đúng file của mục này (bản 1, không có phần đọc cảm biến). Khi lắp 3 module XD-E4AD và tủ đo mới nạp bản 2 (thư mục <code>chuong-trinh-plc/2-ban-gop-chinh-va-cam-bien</code> trên GitHub). Nạp bản 2 khi chưa có module thì PLC báo lỗi cảm biến liên tục.</p>
   <p class="small"><b>Chạy thử khi chưa có PLC:</b> bảng mô phỏng đầu trang mặc định chạy <b>PLC ảo</b>, tức là dịch và chạy đúng 813 dòng của file .txt này với bộ nhớ X, Y, M, HM, T, C, D, HD, SD như PLC (D, M, T, C mất khi mất điện; HD, HM giữ). Đã cho PLC ảo và mô hình JS chạy cùng 30 giờ mô phỏng với 16 tình huống, 33 sự kiện (quá tải, cuộn đứt, contactor dính, dừng khẩn, mất pha, mất nguồn PLC, phao kẹt, chạy Tay, sửa cài đặt, chỉnh giờ): lệnh chạy ra Y giống nhau. Chỗ lệch duy nhất là PLC đếm theo mốc phút (SM014) còn mô hình JS đếm theo giây, nên mốc đổi phiên và cảnh báo chạy liền lệch nhau dưới 1 phút. Lần so đầu tiên còn bắt được lỗi đổi phiên sớm 1 phút (dòng 6 bảng trên), đã sửa. Mất nguồn PLC thì M20, M21 và bộ đếm C0, C1 về 0, nên có điện lại luôn chạy bơm điều hòa A, máy thổi 1 và đếm lại từ đầu.</p>
   <ol class="steps">
     <li>Mở XDPPro, tạo dự án mới, chọn PLC <b>XD3-48R-E</b>.</li>
@@ -384,7 +385,7 @@
 
 <section class="band route" id="di-day">
   <h2>Đi dây trong tủ</h2>
-  <p class="lead">Từng sợi dây vẽ đúng chỗ trên tấm gắn và mặt sau cánh trong, theo tỉ lệ mm của vỏ đã mua 1200 × 600 × 350 (5 hàng ray H1–H5): ra khỏi chân thiết bị, chui vào máng nào, đi tới chân nào. Nhãn ở mỗi chân ghi số dây, cỡ dây (mm²) và đầu bên kia. Dây phân phối về các nhóm cầu đấu có cầu nối răng lược: TB (L1 L2 L3 sau QF0), TN (N) ở hàng H5; TC (dây 3, COM) và TF (phao) ở hàng H4; TA (trạm đo AT-01) ở hàng H3. Thiết bị trên cánh trong nối tiếp nhau ngay trên cửa, nên mỗi số dây chỉ có 1 sợi qua bó dây bản lề. Bấm vào dây hoặc nhãn để xem dây đó đi đâu.</p>
+  <p class="lead">Từng sợi dây vẽ đúng chỗ trên tấm gắn và mặt sau cánh trong, theo tỉ lệ mm của vỏ đã mua 1200 × 600 × 350 (5 hàng ray H1–H5): ra khỏi chân thiết bị, chui vào máng nào, đi tới chân nào. Nhãn ở mỗi chân ghi số dây, cỡ dây (mm²) và đầu bên kia. Dây phân phối về các nhóm cầu đấu có cầu nối răng lược: TB (L1 L2 L3 sau QF0), TN (N) ở hàng H5; TC (dây 3, COM) và TF (phao) ở hàng H4; TA (trạm đo AT-01) ở hàng H3 chỉ chừa chỗ, vẽ nét đứt: trạm đo lắp sau, đợt này chưa đi dây. Thiết bị trên cánh trong nối tiếp nhau ngay trên cửa, nên mỗi số dây chỉ có 1 sợi qua bó dây bản lề. Bấm vào dây hoặc nhãn để xem dây đó đi đâu.</p>
   <div class="wl-bar" id="rtZoom" role="group" aria-label="Thu phóng bản vẽ đi dây">
     <button type="button" class="zb" data-z="fit" aria-pressed="false">Vừa khung</button>
     <button type="button" class="zb" data-z="2" aria-pressed="true">2×</button>
@@ -406,8 +407,8 @@
     <li><b>Bó dây sang cánh trong.</b> Các dây ra cửa đi lên máng đứng trái tới điểm ra cửa, luồn ống ruột gà, chừa vòng đủ mở cánh hết cỡ, kẹp chặt 2 đầu ống. Trên cánh, dây 3, N, COM nối tiếp từ công tắc, đèn này sang cái kế như hình, chỉ 1 sợi mỗi số đi qua bản lề.</li>
     <li><b>Dừng khẩn trên cánh ngoài.</b> Dây SB0 đi ống mềm riêng qua bản lề cánh ngoài.</li>
     <li><b>Nối tắt đầu vào cầu chì.</b> F4, F5, F6, F7 cùng pha L1, đặt sát nhau: nối tắt đầu vào bằng dây 2,5 mm² đỏ (mỗi đầu tối đa 2 dây), chỉ F4 về nhóm TB. Lõi N 6 mm² của cáp nguồn vào cầu đấu 6 mm² riêng TN:0, nối sang TN:1 bằng 1 dây 2,5 mm² đen (thanh nối răng lược không nối được 2 cỡ cầu đấu khác nhau).</li>
-    <li><b>Cáp hiện trường.</b> Cáp motor CVV 4×2,5 vào đầu dưới cầu đấu TM, lõi PE vào cầu đấu PE kế bên. Cáp phao lên máng đứng trái, vào đầu dưới cầu đấu TF; đầu trên TF sang cuộn rơ le KF1–KF3 kẹp liền cuối dải, không đi thẳng vào PLC. Hai cáp tủ đo AT-01 (W1 nguồn, W2 tín hiệu có lưới) vào ốc siết đáy bên phải, đi riêng máng đứng phải lên đầu dưới cầu đấu TA; lưới W2 vào TA:SH, đầu phía tủ đo cắt bỏ.</li>
-    <li><b>Dây tín hiệu analog.</b> TA:4–13 lên AD1, AD2 bằng dây xoắn đôi 0,5 mm² (+ xanh dương, − xám), đi đoạn ngắn trong máng MN2 ở mép phải, buộc thành bó riêng, không bó chung dây 220V. 24V cho 3 module lấy từ chân 24V, 0V của PLC, nối tiếp AD1 → AD2 → AD3.</li>
+    <li><b>Cáp hiện trường.</b> Cáp motor CVV 4×2,5 vào đầu dưới cầu đấu TM, lõi PE vào cầu đấu PE kế bên. Cáp phao lên máng đứng trái, vào đầu dưới cầu đấu TF; đầu trên TF sang cuộn rơ le KF1–KF3 kẹp liền cuối dải, không đi thẳng vào PLC. Khi lắp trạm đo (đợt sau): hai cáp tủ đo AT-01 (W1 nguồn, W2 tín hiệu có lưới) vào ốc siết đáy bên phải (đợt này bịt nút), đi riêng máng đứng phải lên đầu dưới cầu đấu TA; lưới W2 vào TA:SH, đầu phía tủ đo cắt bỏ.</li>
+    <li><b>Dây tín hiệu analog (lắp sau cùng trạm đo).</b> TA:4–13 lên AD1, AD2 bằng dây xoắn đôi 0,5 mm² (+ xanh dương, − xám), đi đoạn ngắn trong máng MN2 ở mép phải, buộc thành bó riêng, không bó chung dây 220V. 24V cho 3 module lấy từ chân 24V của PLC qua F10, 0V từ chân 0V, nối tiếp AD1 → AD2 → AD3.</li>
     <li><b>Quạt và thermostat.</b> Dây 107 từ F7 vào TH1:1, TH1:2 (dây 105A) sang quạt hông phải; N từ nhóm TN, PE quạt về thanh PE. Vặn núm TH1 về 35 °C.</li>
     <li><b>Chống xung, rơ le nhiệt.</b> Gắn bộ RC 220VAC song song cuộn A1–A2 của cả 11 contactor. Gạt nút reset của 11 rơ le nhiệt MT-32 sang chế độ tay (H), chỉnh núm dòng theo nhãn motor.</li>
     <li><b>Ốc siết cáp.</b> Đo đường kính cáp thật, chọn ốc siết có dải kẹp chứa đường kính đó: cáp motor CVV 4×2,5 (khoảng 12–14 mm) dùng M20 loại kẹp 10–14 mm, không dùng loại 6–12 mm; cáp nguồn 4×6 dùng M25 kẹp 13–18 mm.</li>
@@ -432,7 +433,7 @@
     <h2>Cách tủ chạy</h2>
     <ul class="logic">
       <li><b>Mạch 220V (dây 3)</b> đi qua F4 → rơ le bảo vệ pha KP 11-14 → dừng khẩn SB0 11-12, rồi qua cầu chì F8 T2A thành dây 3Y vào các chân chung COM0–COM6 ở hàng ngõ ra của PLC (Y0, Y1, Y2, Y3 mỗi cái 1 COM riêng, Y4–Y5 chung COM4, Y6–Y7 chung COM5, Y10–Y12 chung COM6), còn chân 23 của công tắc Tay và chân 97 của rơ le nhiệt lấy dây 3 trực tiếp. Mất pha, sai thứ tự pha hoặc nhấn dừng khẩn thì mọi contactor nhả, kể cả motor đang chạy Tay, không phụ thuộc PLC. Nhả dừng khẩn: motor để Tay chạy lại ngay (đấu cứng), motor Tự động chờ bấm Reset trên màn.</li>
-      <li><b>PLC và màn hình</b> lấy nguồn sau F5, trước dừng khẩn: nhấn dừng khẩn thì PLC vẫn chạy, màn hình báo lỗi. Màn TG765 dùng 24VDC từ bộ nguồn PS1, nối PLC bằng cáp truyền thông. <b>Quạt</b> có cầu chì riêng F7, chạy qua thermostat TH1 (đóng khi tủ ≥ 35 °C). <b>Tủ đo AT-01</b> có cầu chì riêng F6. Quạt hay tủ đo chập chỉ đứt cầu chì của nó, PLC vẫn chạy.</li>
+      <li><b>PLC và màn hình</b> lấy nguồn sau F5, trước dừng khẩn: nhấn dừng khẩn thì PLC vẫn chạy, màn hình báo lỗi. Màn TG765 dùng 24VDC từ bộ nguồn PS1, nối PLC bằng cáp truyền thông. <b>Quạt</b> có cầu chì riêng F7, chạy qua thermostat TH1 (đóng khi tủ ≥ 35 °C). <b>Tủ đo AT-01</b> (lắp sau) có cầu chì riêng F6, đợt này để trống. Quạt hay tủ đo chập chỉ đứt cầu chì của nó, PLC vẫn chạy.</li>
       <li><b>Mỗi motor:</b> ngõ ra Y của PLC → công tắc SA khối 33-34 (đóng ở Tự động) song song khối 23-24 (Tay) → khóa chéo nếu có → OL 95-96 → cuộn contactor. Gạt về 0 là cắt cứng, PLC có lệnh cũng không chạy. Đèn xanh HG mắc song song cuộn contactor.</li>
       <li><b>Tín hiệu về PLC (24V):</b> phao LS1, LS2, LS3 đóng rơ le cách ly KF1, KF2, KF3 (24V riêng của PS1 qua F9), tiếp điểm khô KF → X0, X1, X32; KP 21-24 → X2, SB0 13-14 → X3, khối 13-14 của từng công tắc (vị trí Tự động) → X4–X14 và X26, X27 (SA10, SA11), tiếp điểm phụ 13-14 của từng contactor → X15–X25 và X30, X31 (K10, K11).</li>
       <li><b>Bơm hố gom:</b> phao LS1 bật thì chạy.</li>
@@ -447,14 +448,14 @@
   </div>
 </section>
 
+<script src="js/tu-data.js"></script>
+<script src="js/tu-calc.js"></script>
 <script src="js/vplc.js"></script>
 <script src="js/app.js"></script>
 <script src="js/hmi.js"></script>
 <script src="js/program.js"></script>
 <script src="js/vplc-ui.js"></script>
 <script src="js/wiring.js"></script>
-<script src="js/tu-data.js"></script>
-<script src="js/tu-calc.js"></script>
 <script src="js/routing.js"></script>
 <script src="js/duong-dien.js"></script>
 </body>

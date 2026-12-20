@@ -28,6 +28,9 @@ const wtype = PLC
 const TYPE = { ac: ['1,0', 'đỏ'], n: ['1,0', 'đen'], pe: ['2,5', 'vàng–xanh lá'], p1: ['2,5', 'đỏ'], p2: ['2,5', 'vàng'], p3: ['2,5', 'xanh dương'],
   dc: PLC ? ['0,5', 'xanh dương'] : ['0,75', 'trắng'], m: PLC ? ['0,5', 'trắng'] : ['0,75', 'xám'], com: ['cáp', 'Xinje làm sẵn'], ai: ['0,5', 'xoắn đôi xanh dương / xám'] };
 const STROKE = { ac: '#e03131', n: '#343a40', pe: '#2f9e44', p1: '#c92a2a', p2: '#e8a400', p3: '#1864ab', dc: '#1c7ed6', m: '#0b7285', com: '#7048e8', ai: '#ae3ec9', core: '#868e96' };
+/* trạm đo AT-01 lắp sau: AD1–AD3, F10, cầu đấu TA chỉ chừa chỗ (vẽ nét đứt), không đi dây */
+const LATER = PLC && !!(TU.LATER && TU.LATER.at01) && !(typeof location !== 'undefined' && /[?&]at01=1\b/.test(location.search));
+const LATER_IDS = LATER ? new Set(['AD1', 'AD2', 'AD3', 'F10']) : new Set();
 const typeOf = n => /^10[123]$/.test(n) ? ['p1', 'p2', 'p3'][+n[2] - 1] : wtype(n);
 const sizeOf = n => /^10[123]$/.test(n) ? ['1,0', ['đỏ', 'vàng', 'xanh dương'][+n[2] - 1]] : TYPE[wtype(n)];
 const AREA = { '0,5': 3.8, '0,75': 4.5, '1,0': 5.3, '2,5': 9.6, '6': 20, 'cáp': 28 };   // tiết diện ngoài cả vỏ (mm²), ước đoán theo VCm
@@ -301,7 +304,7 @@ const fstrip = PLC ? 'TF' : 'X2';
 });
 for (let j = 0; j < (PLC ? (TU.VER.plc.rows.flatMap(r => r.g).find(g => g[0] === 'TS' && /^TB/.test(g[2])) || [])[3] || 0 : 2); j++) add3('PE', 'PE', 'PE', { pe: true, no: j + 1, id: 'PE3:' + (j + 1) });
 /* bản PLC: cầu đấu trạm đo TA giữ số như bản vẽ AT-01 (1 = dây 106, 2 = N, 3 = PE bắt ray, 4–13 tín hiệu, 14–15 dự phòng, SH = lưới chống nhiễu) */
-if (PLC) ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', 'SH'].forEach(n => {
+if (PLC && !LATER) ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', 'SH'].forEach(n => {
   const t = add3('TA', '', n, { no: n, pe: n === '3' });
   t.id = 'TA:' + n;
   addPin(t.id, { dev: 'TA', term: n, x: t.x, y: t.yt, side: 't', zone: 'plate', ri: t.ri, strip: t });
@@ -337,7 +340,7 @@ let pk = 2;
 [...new Set(STRIP.filter(t => t.pe).map(t => t.ri))].sort((a, b) => b - a).forEach(ri => { const id = 'RAIL:' + (ri + 1); railEnd(ri, id); addW('PE', 'PEB:' + (pk++), id, { t: 'pe' }); });
 /* bản PLC: PE quạt, lưới chống nhiễu cáp AT-01 (nối đất 1 đầu, phía tủ) */
 if (PLC) {
-  addW('PE', 'PEB:' + (pk++), 'FAN:PE', { t: 'pe' }); addW('SH', 'PEB:' + (pk++), 'TA:SH', { t: 'pe', size: '1,0' });
+  addW('PE', 'PEB:' + (pk++), 'FAN:PE', { t: 'pe' }); if (!LATER) addW('SH', 'PEB:' + (pk++), 'TA:SH', { t: 'pe', size: '1,0' });
   /* chân FG (tiếp đất chức năng) của PLC và màn: dây riêng, ngắn, về thanh PE, không nối qua 0V */
   addW('PE', 'PEB:' + (pk++), 'PLC:FG', { t: 'pe' }); addW('PE', 'PEB:' + (pk++), 'HMI:FG', { t: 'pe' });
 }
@@ -594,12 +597,25 @@ function drawPlate() {
   });
   /* thiết bị */
   Object.values(DEV).forEach(d => {
+    if (LATER_IDS.has(d.id)) {
+      RC(gDev, d.x, d.y, d.w, d.h, { class: 'rt-dev later', rx: 2 });
+      TX(gDev, d.x + d.w / 2, d.y + d.h / 2 - 4, d.id, { class: 'rt-tag later', 'text-anchor': 'middle' });
+      if (d.w > 20) TX(gDev, d.x + d.w / 2, d.y + d.h / 2 + 12, 'lắp sau', { class: 'rt-tag2 later', 'text-anchor': 'middle' });
+      return;
+    }
     RC(gDev, d.x, d.y, d.w, d.h, { class: 'rt-dev ' + d.key, rx: 2 });
     if (d.key === 'K') RC(gDev, d.x, d.y + 73.5, d.w, d.h - 73.5, { class: 'rt-ol', rx: 2 });
     const lab = d.key === 'UA' ? 'UA' : d.id;
     TX(gDev, d.x + d.w / 2, d.y + d.h / 2 + (d.key === 'K' ? -18 : 2), lab, { class: 'rt-tag', 'text-anchor': 'middle' });
     if (d.key === 'K') TX(gDev, d.x + d.w / 2, d.y + d.h / 2 + 22, 'OL' + d.id.slice(1), { class: 'rt-tag2', 'text-anchor': 'middle' });
   });
+  /* chỗ chừa cầu đấu TA (trạm đo lắp sau) */
+  if (LATER && GOF.TA) {
+    const g = GOF.TA, w = g.n * 5.2;
+    RC(gDev, g.x0, g.top, w, 50, { class: 'rt-dev later', rx: 2 });
+    TX(gDev, g.x0 + w / 2, g.top + 22, 'TA · chừa chỗ', { class: 'rt-tag later', 'text-anchor': 'middle' });
+    TX(gDev, g.x0 + w / 2, g.top + 36, 'trạm đo lắp sau', { class: 'rt-tag2 later', 'text-anchor': 'middle' });
+  }
   /* dải cầu đấu */
   const byStrip = {};
   STRIP.forEach(t => {

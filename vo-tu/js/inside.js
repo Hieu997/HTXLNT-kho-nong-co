@@ -184,6 +184,9 @@ const COL = { L1: '#d9480f', L2: '#f2b705', L3: '#1864ab', N: '#212529', C: '#e0
 
     /* ray, thiết bị, dây */
     let rails = '', devs = '', wires = '', fieldTop = [], atTop = [];
+    /* trạm đo AT-01 lắp sau: AD1–AD3, F10, cầu đấu TA chỉ chừa chỗ (nét đứt), không dây */
+    const LATER = ver === 'plc' && !!(G.TU.LATER && G.TU.LATER.at01), LIDS = ['AD1', 'AD2', 'AD3', 'F10'];
+    const later = (x, y, w, h, l1, l2) => rect(x, y, w, h, { class: 'later', rx: 2 }) + (w > 20 ? tx(x + w / 2, y + h / 2 - 2, l1, { class: 't-m' }) + tx(x + w / 2, y + h / 2 + 12, l2, { class: 't-s' }) : '');
     const IN = G.TU.MOT;
     p.rows.forEach((r, ri) => {
       const ym = Y(r.y + r.h / 2), up = Y(p.ducts[ri].y + p.ducts[ri].h), dn = p.ducts[ri + 1] ? Y(p.ducts[ri + 1].y) : null;
@@ -193,7 +196,10 @@ const COL = { L1: '#d9480f', L2: '#f2b705', L3: '#1864ab', N: '#212529', C: '#e0
       devs += `<g filter="url(#sh)">`;
       r.parts.forEach(pt => {
         const x0 = X(p.railX + pt.x);
-        if (pt.key === 'TS') {
+        if (pt.key === 'TS' && LATER && /^TA/.test(pt.lab)) {
+          devs += `<g class="dv" data-k="TSa">${later(x0, ym - 29, pt.w, 58, 'TA · chừa chỗ', 'lắp sau')}${rect(x0, ym - 29, pt.w, 58, { class: 'hit' })}</g>`;
+          items.push({ k: 'TSa', box: [x0, ym - 29, pt.w, 58] });
+        } else if (pt.key === 'TS') {
           const cols = tsColors(ver, ri, pt), y0 = ym - 25, x1 = x0 + R.endTS / 2;
           let g = rect(x0, y0 - 4, 8, 58, { class: 'endst', rx: 1.5 }) + rect(x0 + 8, y0, 2.5, 50, { class: 'endpl' });
           cols.forEach((c, k) => {
@@ -213,6 +219,11 @@ const COL = { L1: '#d9480f', L2: '#f2b705', L3: '#1864ab', N: '#212529', C: '#e0
           devs += rect(x0 + 1, ym - 12, 8, 24, { class: 'endst', rx: 1.5 }) + rect(x0 + pt.w - 9, ym - 12, 8, 24, { class: 'endst', rx: 1.5 });
           pt.items.forEach((it, ii) => {
             const fx = X(p.railX + it.x), fy = ym - it.h / 2, key = it.ua ? 'UA' : pt.key;
+            if (LATER && LIDS.includes(it.l)) {
+              devs += `<g class="dv" data-k="${it.l}">${later(fx, fy, it.w, it.h, it.l, 'lắp sau')}${rect(fx, fy, it.w, it.h, { class: 'hit' })}</g>`;
+              items.push({ k: it.l, box: [fx, fy, it.w, it.h] });
+              return;
+            }
             const o = DR[key](fx, fy, it.w, it.h, it.l, ii, ver);
             const kk = it.ua ? 'UA' : it.l;
             devs += `<g class="dv" data-k="${kk}">${o.s}${rect(fx, fy, it.w, it.h, { class: 'hit' })}</g>`;
@@ -370,9 +381,9 @@ const COL = { L1: '#d9480f', L2: '#f2b705', L3: '#1864ab', N: '#212529', C: '#e0
       F5: ['F5 · cầu chì 2A', 'Đế 10 × 38, loại gG', plc ? 'Cấp PLC và nguồn 24V của màn. Lấy trước dừng khẩn nên nhấn dừng khẩn PLC và màn vẫn chạy, vẫn báo lỗi.' : 'Cấp 2 timer tuần và quạt. Lấy trước dừng khẩn nên đồng hồ timer không mất giờ.'],
       F6: ['F6 · cầu chì 2A', 'Đế 10 × 38', 'Dây 106: nguồn 220V sang tủ đo AT-01 qua cầu đấu TA:1. Lấy trước dừng khẩn nên nhấn dừng khẩn đầu dò vẫn đo.'],
       TH1: ['TH1 · thermostat làm mát', 'KTS 011 · 33 × 60 × 43 mm, tiếp điểm thường hở', 'Dây 107 từ F7 vào; nối tiếp dây L của quạt: tủ nóng tới 35 °C thì đóng cho quạt chạy, nguội khoảng 28 °C thì mở. Vặn núm đặt 35 °C.'],
-      AD1: ['AD1 · module analog XD-E4AD', '63 × 108 × 89,9 mm · 4 kênh', 'Kênh 0–3: pH, nhiệt độ, clo dư, độ màu từ tủ đo AT-01 (TA:4–11). Nguồn 24V lấy từ chân 24V của PLC; cáp mở rộng cắm từ PLC sang.'],
-      AD2: ['AD2 · module analog XD-E4AD', '63 × 108 × 89,9 mm', 'Kênh 0: TSS (TA:12–13). Kênh 1–3 dự phòng. Nguồn 24V nối tiếp từ AD1.'],
-      AD3: ['AD3 · module analog XD-E4AD', '63 × 108 × 89,9 mm', '4 kênh dự phòng (ORP, mức điều hòa, COD, amoni theo bản vẽ AT-01). Nguồn 24V nối tiếp từ AD2.'],
+      AD1: ['AD1 · module analog XD-E4AD · LẮP SAU (đợt này chừa chỗ)', '63 × 108 × 89,9 mm · 4 kênh', 'Kênh 0–3: pH, nhiệt độ, clo dư, độ màu từ tủ đo AT-01 (TA:4–11). Nguồn 24V lấy từ chân 24V của PLC; cáp mở rộng cắm từ PLC sang.'],
+      AD2: ['AD2 · module analog XD-E4AD · LẮP SAU', '63 × 108 × 89,9 mm', 'Kênh 0: TSS (TA:12–13). Kênh 1–3 dự phòng. Nguồn 24V nối tiếp từ AD1.'],
+      AD3: ['AD3 · module analog XD-E4AD · LẮP SAU', '63 × 108 × 89,9 mm', '4 kênh dự phòng (ORP, mức điều hòa, COD, amoni theo bản vẽ AT-01). Nguồn 24V nối tiếp từ AD2.'],
       KP: ['KP · rơ le bảo vệ pha', 'RM22TR33 · rộng 22,5 mm', 'Mất pha hoặc sai thứ tự pha: tiếp điểm 11-14 mở, cắt toàn bộ mạch điều khiển 220V.' + (plc ? ' Tiếp điểm 21-24 báo pha tốt về PLC.' : '')],
       KF1: ['KF1 · rơ le phao hố gom', 'MY2N 220VAC + đế PYF08A', 'Phao LS1 đóng thì KF1 hút, cho bơm hố gom chạy khi công tắc ở Tự động.'],
       KF2: ['KF2 · rơ le phao bể điều hòa', 'MY2N 220VAC + đế PYF08A', 'Phao LS2 đóng thì KF2 hút, cấp điện cho timer đôi TT1 luân phiên 2 bơm điều hòa.'],
@@ -380,7 +391,7 @@ const COL = { L1: '#d9480f', L2: '#f2b705', L3: '#1864ab', N: '#212529', C: '#e0
       ...(plc ? {
         F8: ['F8 · cầu chì T2A (chậm)', 'Cầu đấu cầu chì 5 × 20, kẹp cuối dải TC', 'Dây 3 → dây 3Y chỉ cấp cho 7 chân chung ngõ ra COM0–COM6 của PLC. Tiếp điểm rơ le trong PLC chịu 3 A: dây phía sau ngõ ra chập thì F8 đứt trước, PLC không cháy tiếp điểm. Tay (SA 23-24) và đèn vẫn lấy dây 3 qua F4.'],
         F9: ['F9 · cầu chì F0,5A (nhanh)', 'Cầu đấu cầu chì 5 × 20, kẹp cuối dải TC', 'Dây 24L: 24V của nguồn PS1 ra 3 phao. Cáp phao bị dập, chạm nước hoặc chạm cáp bơm thì F9 đứt, PLC không bị ảnh hưởng vì phao không nối vào PLC.'],
-        F10: ['F10 · cầu chì F0,5A (nhanh)', 'Cầu đấu cầu chì 5 × 20, kẹp cuối dải TA', 'Dây 24P (chân 24V của PLC) → F10 → dây 24A cấp nguồn 3 module XD-E4AD. Chập dây 24V module thì F10 đứt, nguồn 24V trong PLC không phải gánh.'],
+        F10: ['F10 · cầu chì F0,5A (nhanh) · LẮP SAU cùng trạm đo', 'Cầu đấu cầu chì 5 × 20, kẹp cuối dải TA', 'Dây 24P (chân 24V của PLC) → F10 → dây 24A cấp nguồn 3 module XD-E4AD. Chập dây 24V module thì F10 đứt, nguồn 24V trong PLC không phải gánh.'],
         KF1: ['KF1 · rơ le cách ly phao LS1', 'Omron G2RV-SR500-AP DC24 · rộng 6,2 mm, tiếp điểm mạ vàng', 'Cuộn A1-A2: phao LS1 (24V của PS1 qua F9). Tiếp điểm khô 11-14: COM của PLC → X0. Cáp phao ra bể không chạm PLC.'],
         KF2: ['KF2 · rơ le cách ly phao LS2', 'Omron G2RV-SR500-AP DC24 · rộng 6,2 mm, tiếp điểm mạ vàng', 'Cuộn: phao LS2. Tiếp điểm 11-14 → X1 (bơm điều hòa A/B).'],
         KF3: ['KF3 · rơ le cách ly phao LS3', 'Omron G2RV-SR500-AP DC24 · rộng 6,2 mm, tiếp điểm mạ vàng', 'Cuộn: phao LS3. Tiếp điểm 11-14 → X32 (2 bơm cột lọc).']
@@ -391,8 +402,8 @@ const COL = { L1: '#d9480f', L2: '#f2b705', L3: '#1864ab', N: '#212529', C: '#e0
       DTS2: ['DTS2 · timer tuần', 'DTS-100 (kích thước ước đoán)', 'Lịch chạy motor khuấy hóa chất.'],
       PLC: ['PLC Xinje XD3-48R-E', 'Dài 177,2 mm · 28 vào, 20 ra rơ le', 'Hàng ốc trên: L, N, FG (dây vàng–xanh về thanh PE), ngõ vào X và 2 chân COM (dây trắng, 0V nội của PLC). Ngõ vào chỉ nhận tiếp điểm khô nối về COM, không bao giờ đưa 220V hay 24V ngoài vào. Hàng dưới: 24V, 0V nguồn cảm biến (qua F10 ra 3 module), các chân COM0–COM6 (cùng nhận dây 3Y sau F8) và ngõ ra Y (dây đỏ 220V) tới công tắc từng motor. Cổng RS232 (COM1) nối màn TG765, chỉ cắm khi đã tắt nguồn.'],
       PS1: ['PS1 · nguồn 24VDC', 'HDR-30-24 · 35 × 90 mm', plc ? 'Nguồn 24V riêng: màn TG765 và mạch phao (qua F9 → 3 phao → cuộn KF1–KF3). Tách khỏi nguồn 24V trong PLC nên sự cố cáp phao không lan vào PLC.' : 'Nguồn riêng cho màn TG765.'],
-      TSa: ['Cầu đấu trạm đo TA', '16 cái 2,5 mm² (cái số 3 là PE kẹp ray)', '1 = dây 106, 2 = N, 3 = PE, 4–13 = 5 tín hiệu 4–20 mA, 14–15 dự phòng, SH = lưới chống nhiễu nối thanh PE. Hai cáp AT-01 vào từ đáy bên phải, đi máng đứng phải.'],
-      cblA: ['2 cáp tủ đo AT-01', 'W1 CVV 3 × 1,5 mm² · W2 6 cặp xoắn 0,5 mm² có lưới · ốc siết M20', 'Đi riêng máng đứng phải, không bó chung dây động lực. Lưới chống nhiễu chỉ nối đất ở đầu tủ PLC.'],
+      TSa: ['Cầu đấu trạm đo TA · LẮP SAU (đợt này chừa chỗ)', '16 cái 2,5 mm² (cái số 3 là PE kẹp ray)', '1 = dây 106, 2 = N, 3 = PE, 4–13 = 5 tín hiệu 4–20 mA, 14–15 dự phòng, SH = lưới chống nhiễu nối thanh PE. Hai cáp AT-01 vào từ đáy bên phải, đi máng đứng phải.'],
+      cblA: ['2 cáp tủ đo AT-01 (lắp sau)', 'W1 CVV 3 × 1,5 mm² · W2 6 cặp xoắn 0,5 mm² có lưới · ốc siết M20', 'Đi riêng máng đứng phải, không bó chung dây động lực. Lưới chống nhiễu chỉ nối đất ở đầu tủ PLC.'],
       UA: ['UA-1 · tiếp điểm phụ gắn hông K2, K3', 'Rộng khoảng 9,5 mm', 'Bơm điều hòa A hoặc B chạy thì 53-54 đóng, cấp điện cho 2 bơm định lượng chạy theo.'],
       TSc: [plc ? 'Cầu đấu TB · TN, TC, TF' : 'Cầu đấu X0 · XB · X2', '2,5 mm², bước 5,2 mm', plc ? 'TB · TN (hàng dưới cùng): L1 L2 L3 sau QF0 và N, nối bằng thanh nối răng lược; 1 cầu đấu 6 mm² nhận lõi N cáp nguồn, 1 cầu đấu PE, 1 dự phòng. TC (hàng 4): dây 3 (5 cái) và COM (5 cái). TF (hàng 4): 6 cầu đấu phao.' : 'Cầu đấu chung L1 L2 L3, dây 3, N (nối bằng thanh nối), 6 cầu đấu phao X2 ở cuối dải và 2 cầu đấu PE.'],
       TSm: [plc ? 'Cầu đấu ra motor TM' : 'Cầu đấu ra motor X1', '11 nhóm U V W PE, bước 5,2 mm', 'Dây trên từ rơ le nhiệt xuống; cáp motor từ đáy đi thẳng lên, tuốt vỏ cách cầu đấu khoảng 5 cm.'],

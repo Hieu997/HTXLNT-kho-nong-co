@@ -1,3 +1,5 @@
+/* trạm đo AT-01 lắp sau (TU.LATER.at01, tu-data.js) */
+const LATER_AT = !!(window.TU && TU.LATER && TU.LATER.at01);
 {
 const NS = 'http://www.w3.org/2000/svg';
 const $ = id => document.getElementById(id);
@@ -540,7 +542,8 @@ function vContact(p, x, y, nc, f) {
   TX(g, 1136, 168, '106', { class: 'd-wn' });
   dot(g, 1160, 88); wire(g, [[1160, 88], [1160, 330]], () => true, '', 'pN');
   const atb = R(g, 1095, 330, 90, 64, { class: 'd-box' }); fillOn(atb, () => f6On(), 'd-box');
-  TX(g, 1140, 350, 'Tủ đo AT-01', { class: 'd-tag', 'text-anchor': 'middle' });
+  TX(g, 1140, 350, LATER_AT ? 'Tủ đo AT-01 · lắp sau' : 'Tủ đo AT-01', { class: 'd-tag', 'text-anchor': 'middle' });
+  if (LATER_AT) atb.setAttribute('stroke-dasharray', '5 3');
   TX(g, 1140, 366, 'qua TA:1, TA:2', { class: 'd-trm', 'text-anchor': 'middle' });
   TX(g, 1140, 382, '5 đầu dò 4–20 mA', { class: 'd-trm', 'text-anchor': 'middle' });
   /* 24V cho màn hình */
@@ -563,7 +566,8 @@ function vContact(p, x, y, nc, f) {
     const x = 620 + k * 124;
     if (k < 2) { dot(g, x + 60, 405); dot(g, x + 80, 395); wire(g, [[x + 60, 405], [x + 60, 425]], () => plcOn(), 'v24'); wire(g, [[x + 80, 395], [x + 80, 425]], () => true, '', 'pM'); }
     const b = R(g, x, 425, 112, 50, { class: 'd-box' }); fillOn(b, () => plcOn(), 'd-box');
-    TX(g, x + 56, 444, 'AD' + (k + 1) + ' · XD-E4AD', { class: 'd-tag', 'text-anchor': 'middle' });
+    TX(g, x + 56, 444, 'AD' + (k + 1) + ' · XD-E4AD' + (LATER_AT ? ' · lắp sau' : ''), { class: 'd-tag', 'text-anchor': 'middle' });
+    if (LATER_AT) b.setAttribute('stroke-dasharray', '5 3');
     TX(g, x + 56, 462, ['pH · nhiệt · clo · màu', 'TSS + 3 dự phòng', '4 kênh dự phòng'][k], { class: 'd-trm', 'text-anchor': 'middle' });
     if (k) mk('path', { d: `M${x - 12} 450 L${x} 450`, class: 'w0 com' }, g);
   });
@@ -574,6 +578,7 @@ function vContact(p, x, y, nc, f) {
   dot(g, 800, 492);
   TX(g, 1114, 440, '4–20 mA × 5', { class: 'd-wn', 'text-anchor': 'end' });
   TX(g, 1114, 456, 'cáp chống nhiễu', { class: 'd-trm', 'text-anchor': 'end' }); TX(g, 1114, 472, 'qua TA:4–13', { class: 'd-trm', 'text-anchor': 'end' });
+  TX(g, 60, 404, LATER_AT ? 'Nét đứt: trạm đo AT-01 lắp sau, đợt này chưa đấu (F6, F10 để trống).' : '', { class: 'd-out' });
   TX(g, 60, 420, 'PLC, màn lấy nguồn sau F5; tủ đo sau F6; quạt sau F7.', { class: 'd-trm' });
   TX(g, 60, 436, 'Cả ba đều trước dừng khẩn: nhấn dừng khẩn', { class: 'd-trm' });
   TX(g, 60, 452, 'màn vẫn báo lỗi, đầu dò vẫn đo.', { class: 'd-trm' });

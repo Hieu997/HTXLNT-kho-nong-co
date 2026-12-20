@@ -12,7 +12,7 @@ Mở `index.html` (trang chính) để vào mọi phần: trang tủ PLC, tủ r
 |---|---|
 | `tu-plc/` | Trang tủ PLC Xinje XD3-48R-E + màn TG765, có PLC ảo |
 | `tu-ro-le/` | Trang tủ rơ le đấu cứng |
-| `scada/` | Trang SCADA chỉ tiêu nước thải đầu ra, bản vẽ trạm đo AT-01, file Node-RED/Firebase |
+| `scada/` | Trang SCADA chỉ tiêu nước thải đầu ra, bản vẽ trạm đo AT-01 (lắp sau, đợt 20/12/2026 chưa lắp), file Node-RED/Firebase |
 | `vo-tu/` | Trang kích thước vỏ tủ ngoài trời 2 lớp |
 | `man-hmi/` | Dựng màn HMI TG765-MT trong TouchWin: ảnh nền 800×480, bản vẽ đánh số, cài từng loại đối tượng, báo lỗi |
 | `phan-mem/` | Cài driver, XDPPro, TouchWin và cách dùng TouchWin; hình minh họa và video |

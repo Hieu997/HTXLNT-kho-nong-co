@@ -102,7 +102,7 @@ const LIST = [
   { k: 'plc', t: 'Nguồn PLC, nguồn 24V, màn hình' },
   { k: 'phao', t: 'Phao → rơ le cách ly KF → ngõ vào PLC', phao: true },
   { k: 'fan', t: 'Quạt tủ qua thermostat TH1' },
-  { k: 'at', t: 'Trạm đo AT-01: nguồn và tín hiệu 4–20 mA' },
+  { k: 'at', t: (window.TU && TU.LATER && TU.LATER.at01) ? 'Trạm đo AT-01 (lắp sau): nguồn và tín hiệu 4–20 mA' : 'Trạm đo AT-01: nguồn và tín hiệu 4–20 mA' },
   { k: 'pha', t: 'Đèn pha, rơ le bảo vệ pha' }
 ];
 box.innerHTML = `<div class="dd-bar"><label>Mạch <select id="ddC">${LIST.map(c => `<option value="${c.k}">${esc(c.t)}</option>`).join('')}</select></label>

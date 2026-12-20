@@ -48,8 +48,8 @@
       fixed: [1200, 600, 350], gap: 10, fillMax: 0.96,
       rows: [
         { t: 'Bảo vệ, nguồn 24V, thermostat quạt', h: 130, g: [['QF0', 1, ['QF0']], ['F', 7, ['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7']], ['KP', 1, ['KP']], ['PS', 1, ['PS1']], ['TH', 1, ['TH1']]] },
-        { t: 'PLC + 3 module analog XD-E4AD', h: 110, g: [['PLC', 1, ['PLC']], ['E4AD', 3, ['AD1', 'AD2', 'AD3']]] },
-        { t: 'Contactor + rơ le nhiệt K1–K6, cầu đấu trạm đo TA + cầu chì F10', h: 135, g: [['K', 6, KS.slice(0, 6)], ['TS', 15, 'TA · trạm đo AT-01', { pe: 1, tail: ['FT', ['F10']] }]] },
+        { t: 'PLC + chỗ chừa 3 module analog XD-E4AD (lắp sau)', h: 110, g: [['PLC', 1, ['PLC']], ['E4AD', 3, ['AD1', 'AD2', 'AD3']]] },
+        { t: 'Contactor + rơ le nhiệt K1–K6, chỗ chừa cầu đấu trạm đo TA + cầu chì F10 (lắp sau)', h: 135, g: [['K', 6, KS.slice(0, 6)], ['TS', 15, 'TA · trạm đo AT-01', { pe: 1, tail: ['FT', ['F10']] }]] },
         { t: 'K7–K11, cầu đấu phao TF + rơ le cách ly KF1–KF3, cầu đấu điều khiển TC + cầu chì F8 · F9', h: 135, g: [['K', 5, KS.slice(6)], ['TS', 6, 'TF · phao', { tail: ['RLY', ['KF1', 'KF2', 'KF3']] }], ['TS', 10, 'TC · dây 3, COM', { tail: ['FT', ['F8', 'F9']] }]] },
         { t: 'Cầu đấu chung TB · TN và cầu đấu ra motor TM', h: 60, g: [['TS', 28, 'TB · TN', 1], ['TS', 33, 'TM · U V W', 11]] }
       ]
@@ -98,5 +98,8 @@
   /* dải kẹp ghi theo đường kính cáp thường gặp (Có khả năng cao): đo cáp thật trước khi mua ốc, đường kính cáp phải nằm trong dải kẹp */
   const DUCT = { glands: [['M25', 1, 'Cáp nguồn vào 4×6 mm² · kẹp 13–18 mm'], ['M20', 11, 'Cáp 11 motor CVV 4×2,5 mm² · loại kẹp 10–14 mm'], ['M16', 3, 'Cáp 3 phao · kẹp 5–10 mm'], ['M16', 1, 'Dây tiếp địa · kẹp 4–8 mm'], ['M20', 1, 'Cáp nguồn tủ đo AT-01 CVV 3×1,5 mm² · kẹp 6–12 mm'], ['M20', 1, 'Cáp tín hiệu AT-01 6 cặp chống nhiễu · kẹp 6–12 mm'], ['M20', 1, 'Dự phòng (nút bịt)']] };
 
-  G.TU = { DEV, MOT, VER, RULE, CANDS, HEAT, TEMP, DUCT };
+  /* phần lắp sau: trạm đo AT-01 (3 module XD-E4AD, cầu đấu TA, F10, cáp tủ đo) chưa lắp đợt này, chỉ chừa chỗ trên ray */
+  const LATER = { at01: true };
+
+  G.TU = { DEV, MOT, VER, RULE, CANDS, HEAT, TEMP, DUCT, LATER };
 })(typeof window !== 'undefined' ? window : globalThis);
