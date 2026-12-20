@@ -79,19 +79,24 @@ const PMAP = {
   E4AD: d => ({ t: [['24V+', 12], ['24V-', 22]], b: even(['AI0', 'C0', 'AI1', 'C1', 'AI2', 'C2', 'AI3', 'C3'], d.w, 7), ty: 12, by: 12 }),
   /* thermostat KTS 011: 2 vít ở đáy */
   TH: d => ({ t: [], b: [['1', 10], ['2', d.w - 10]], ty: 9, by: 9 }),
+  /* rơ le mỏng 6,2 mm: cuộn A1 A2 phía trên, tiếp điểm 11 14 phía dưới (Ước đoán theo dòng G2RV-SR) */
+  RLY: d => ({ t: [['A1', 1.6], ['A2', 4.6]], b: [['11', 1.6], ['14', 4.6]], ty: 7, by: 7 }),
+  FT: d => ({ t: [['vào', d.w / 2]], b: [['ra', d.w / 2]], ty: 7, by: 7 }),
   PLC: d => {
     const used = new Set();
     WG.LALL.W.forEach(q => [q.a, q.b].forEach(r => { if (r.startsWith('PLC:')) used.add(r.slice(4).replace(/@[tb]$/, '')); }));
     const xs = [...used].filter(t => /^X\d+$/.test(t)).sort((a, b) => +a.slice(1) - +b.slice(1));
     const ys = [...used].filter(t => /^Y\d+$/.test(t)).sort((a, b) => +a.slice(1) - +b.slice(1));
     const cs = [...used].filter(t => /^C\d$/.test(t)).sort();
-    const bot = [];
-    cs.forEach((c, i) => { bot.push(c); ys.filter(y => Math.floor(+y.slice(1) / 4) === i || (i === cs.length - 1 && Math.floor(+y.slice(1) / 4) >= i)).forEach(y => { if (!bot.includes(y)) bot.push(y); }); });
+    /* hàng ngõ ra XD3-48: 24V 0V … COM0 Y0 COM1 Y1 COM2 Y2 COM3 Y3 COM4 Y4 Y5 COM5 Y6 Y7 COM6 Y10…Y13 (theo sổ tay Xinje) */
+    const YC = y => { const v = parseInt(y.slice(1), 8); return 'C' + (v <= 3 ? v : v <= 5 ? 4 : v <= 7 ? 5 : v <= 11 ? 6 : v <= 15 ? 7 : 8); };
+    const bot = [...['24V', '0V'].filter(t => used.has(t))];
+    cs.forEach(c => { bot.push(c); ys.filter(y => YC(y) === c).forEach(y => bot.push(y)); });
     ys.forEach(y => { if (!bot.includes(y)) bot.push(y); });
-    return { t: even(['L', 'N', ...['24V', '0V'].filter(t => used.has(t)), 'COM', ...xs], d.w, 7), b: even(bot, d.w, 9), ty: 13, by: 13, port: { COM1: [23, 43] } };
+    return { t: even(['L', 'N', 'FG', 'COM', ...xs], d.w, 7), b: even(bot, d.w, 6), ty: 13, by: 13, port: { COM1: [23, 43] } };
   }
 };
-const KEYMAP = { QF0: 'QF0', F: 'F', KP: 'KP', KF: 'KF', TT: 'TT', DTS: 'DTS', K: 'K', UA: 'UA', PS: 'PS', PLC: 'PLC', E4AD: 'E4AD', TH: 'TH' };
+const KEYMAP = { QF0: 'QF0', F: 'F', KP: 'KP', KF: 'KF', TT: 'TT', DTS: 'DTS', K: 'K', UA: 'UA', PS: 'PS', PLC: 'PLC', E4AD: 'E4AD', TH: 'TH', RLY: 'RLY', FT: 'FT' };
 const PIN = {};          // 'DEV:chân' → { id, x, y, side, zone, dev, att }
 function addPin(id, o) { PIN[id] = Object.assign({ id }, o); return PIN[id]; }
 Object.values(DEV).forEach(d => {
@@ -128,6 +133,7 @@ if (DR.hmi) {
   DOOR.HMI = { x: hx, y: hy, w: hw, h: hh, kind: 'hmi', t: 'HMI' };
   dpin('HMI:24V+', hx + 24, hy + hh - 24, 'HMI', '24V+', brow[0]); dpin('HMI:0V', hx + 32, hy + hh - 24, 'HMI', '0V', brow[0]);
   dpin('HMI:PLC', hx + hw - 42, hy + hh - 22, 'HMI', 'PLC', brow[0]);
+  dpin('HMI:FG', hx + 40, hy + hh - 24, 'HMI', 'FG', brow[0]);
 }
 DR.blocks.forEach(b => {
   const n = b.m.n, X0 = mx(b.x), yL = my(b.y + 46), yS = my(b.y + 120), row = brow.find(r => r.y === my(b.y + 84));
@@ -249,13 +255,24 @@ HUBORDER.forEach(net => {
   if (!c) return;
   const st = HUBSTRIP[net];
   /* đầu dây về nhóm: thiết bị trên tấm, quạt, 1 dây cấp sang cánh trong, dây sang cánh ngoài, lõi cáp nguồn */
-  const ends = [...c.plate, ...c.side];
+  let ends = [...c.plate, ...c.side];
+  /* bản PLC: đầu vào F4–F7 (cùng pha L1, đặt sát nhau) nối tắt bằng dây ngắn, chỉ F4 về nhóm TB, đỡ 3 cầu đấu */
+  const fch = PLC && net === 'L1' ? ['F4:vào', 'F5:vào', 'F6:vào', 'F7:vào'].filter(x => c.plate.includes(x)) : [];
+  if (fch.length > 1) ends = ends.filter(e => !fch.slice(1).includes(e));
   const dch = doorChain(c.door);
   if (dch.length) ends.push(dch[0]);
   c.od.forEach(o => ends.push(o));
   const cap = twin(net) ? 2 : 1;
-  const core = c.inn.length ? 1 : 0;
-  const nT = Math.max(2, Math.ceil((ends.length + core * cap) / (2 * cap)));
+  let core = c.inn.length ? 1 : 0;
+  /* bản PLC: lõi N 6 mm² của cáp nguồn không vừa cầu đấu 2,5 mm² → 1 cầu đấu 6 mm² riêng TN:0 đầu nhóm, 1 dây 2,5 mm² sang TN:1 */
+  let big = null;
+  if (PLC && net === 'N' && core) {
+    big = add3(st, net, '0', { net, no: 0, big: 1 });
+    addPin(big.id + '@t', { dev: st, term: '0', x: big.x, y: big.yt, side: 't', zone: 'plate', ri: big.ri, strip: big });
+    addPin(big.id + '@b', { dev: st, term: '0', x: big.x, y: big.yb, side: 'b', zone: 'plate', ri: big.ri, strip: big });
+    core = 0;
+  }
+  const nT = Math.max(2, Math.ceil((ends.length + (core || big ? 1 : 0) * cap) / (2 * cap)));
   const terms = [];
   for (let j = 0; j < nT; j++) { const no = nextNo(st); terms.push(add3(st, net, String(no), { net, no })); }
   terms.forEach((t, j) => { t.bridge = j < terms.length - 1; addPin(t.id + '@t', { dev: st, term: t.lab, x: t.x, y: t.yt, side: 't', zone: 'plate', ri: t.ri, strip: t }); addPin(t.id + '@b', { dev: st, term: t.lab, x: t.x, y: t.yb, side: 'b', zone: 'plate', ri: t.ri, strip: t }); });
@@ -264,10 +281,12 @@ HUBORDER.forEach(net => {
   const slots = [];
   terms.forEach(t => { for (let q = 0; q < cap; q++) slots.push(t.id + '@t'); });
   terms.forEach(t => { for (let q = 0; q < cap; q++) slots.push(t.id + '@b'); });
-  if (core) slots.splice(slots.indexOf(terms[0].id + '@b'), cap);
+  if (core || big) slots.splice(slots.indexOf(terms[0].id + '@b'), cap);
   ends.forEach((e, j) => { const s = slots[Math.min(j, slots.length - 1)]; addW(net, e, s); });
   if (core) WIRES.push({ i: WIRES.length, net, a: c.inn[0], b: terms[0].id + '@b', t: typeOf(net), size: '6', col: sizeOf(net)[1], kind: 'core' });
+  if (big) { WIRES.push({ i: WIRES.length, net, a: c.inn[0], b: big.id + '@b', t: typeOf(net), size: '6', col: sizeOf(net)[1], kind: 'core' }); addW(net, big.id + '@t', terms[0].id + '@b', { size: '2,5', col: 'đen' }); }
   for (let j = 1; j < dch.length; j++) addW(net, dch[j - 1], dch[j]);
+  for (let j = 1; j < fch.length; j++) addW(net, fch[j - 1], fch[j]);
   hubPlan[net] = { strip: st, terms };
   HUBS.push({ net, strip: st, terms, n: ends.length });
 });
@@ -317,7 +336,11 @@ WIRES.push({ i: WIRES.length, net: 'PE', a: 'IN:PE', b: 'PEB:1', t: 'pe', size: 
 let pk = 2;
 [...new Set(STRIP.filter(t => t.pe).map(t => t.ri))].sort((a, b) => b - a).forEach(ri => { const id = 'RAIL:' + (ri + 1); railEnd(ri, id); addW('PE', 'PEB:' + (pk++), id, { t: 'pe' }); });
 /* bản PLC: PE quạt, lưới chống nhiễu cáp AT-01 (nối đất 1 đầu, phía tủ) */
-if (PLC) { addW('PE', 'PEB:' + (pk++), 'FAN:PE', { t: 'pe' }); addW('SH', 'PEB:' + (pk++), 'TA:SH', { t: 'pe', size: '1,0' }); }
+if (PLC) {
+  addW('PE', 'PEB:' + (pk++), 'FAN:PE', { t: 'pe' }); addW('SH', 'PEB:' + (pk++), 'TA:SH', { t: 'pe', size: '1,0' });
+  /* chân FG (tiếp đất chức năng) của PLC và màn: dây riêng, ngắn, về thanh PE, không nối qua 0V */
+  addW('PE', 'PEB:' + (pk++), 'PLC:FG', { t: 'pe' }); addW('PE', 'PEB:' + (pk++), 'HMI:FG', { t: 'pe' });
+}
 /* cáp hiện trường: phao lên cầu đấu phao, motor ra từ cầu đấu hàng 4 */
 CABLE.forEach(c => {
   const fA = /^(LS\d|M\d+|AT01):/.test(c.a) ? c.a : /^(LS\d|M\d+|AT01):/.test(c.b) ? c.b : null;
@@ -580,7 +603,7 @@ function drawPlate() {
   /* dải cầu đấu */
   const byStrip = {};
   STRIP.forEach(t => {
-    RC(gDev, t.x - 2.6, t.ytop, 5.2, 50, { class: 'rt-ts' + (t.pe ? ' pe' : '') });
+    RC(gDev, t.x - 2.6, t.ytop, 5.2, 50, { class: 'rt-ts' + (t.pe ? ' pe' : '') + (t.big ? ' big' : '') });
     TX(gDev, t.x, t.ytop + 25, t.strip === 'PE' ? 'PE' : t.row === 4 ? t.lab : t.strip + ':' + t.lab, { class: 'rt-tn', transform: `rotate(-90 ${t.x} ${t.ytop + 25})`, 'text-anchor': 'middle', 'dominant-baseline': 'middle' });
     if (t.bridge) RC(gDev, t.x, t.ytop + 18, 5.2, 2.4, { class: 'rt-br' });
     (byStrip[t.strip] = byStrip[t.strip] || []).push(t);

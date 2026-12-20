@@ -16,7 +16,7 @@ const short = id => byId[id].name.replace(' đầu ra', '').replace(' bể khử
 /* giá trị 1 chỉ tiêu tại 1 điểm, trống khi là chỉ tiêu đầu ra mà không xả */
 const valP = (id, p) => (byId[id].out && !STORE.xaOf(p) ? null : p.v[id]);
 const OUT = S.filter(s => s.out).map(s => s.id);
-const OPS = ['do', 'orp', 'ph_eq', 'lv_eq', 'q_out'];
+const OPS = ['do', 'orp', 'ph_eq', 'lv_eq', 'q_out'].filter(id => byId[id].en !== false);   /* kênh dự phòng (chưa lắp) không hiện */
 
 /* ---------------- điều hướng ---------------- */
 const VIEWS = ['tong-quan', 'xu-huong', 'canh-bao', 'bao-cao', 'cau-hinh', 'ket-noi'];
@@ -108,8 +108,8 @@ function mimic() {
     s += `<text class="tn" x="${b.x + b.w / 2}" y="${b.y + b.h + 22}" text-anchor="middle">${esc(b.n)}</text>`;
     if (k === 'ano' || k === 'kt') s += `<text class="ts" x="${b.x + b.w / 2}" y="${b.y + 22}" text-anchor="middle">+ hóa chất ${k === 'ano' ? 1 : 2}</text>`;
   }
-  /* ô số đo */
-  for (const g of TAGS) {
+  /* ô số đo (bỏ kênh dự phòng) */
+  for (const g of TAGS.filter(g => byId[g.id].en !== false)) {
     const x = v[g.id], j = STORE.judge(g.id, x), b = T[g.at];
     const cx = g.x + g.w / 2, top = b ? b.y : 190;
     s += `<line class="pp ch" x1="${cx}" y1="${g.y + 44}" x2="${cx}" y2="${top}"/>`;
@@ -125,7 +125,7 @@ function overview() {
   mimic();
   const st = STORE.st, v = st.now ? st.now.v : {}, H = st.hist, t6 = Date.now() - 6 * 36e5;
   /* chỉ tiêu vận hành */
-  $('ops').innerHTML = OPS.map(id => {
+  $('ops').innerHTML = !OPS.length ? '<p class="hint">Chưa lắp đầu dò vận hành (DO, ORP, pH và mức bể điều hòa, lưu lượng ra): các kênh AI-06…AI-10 đang để dự phòng.</p>' : OPS.map(id => {
     const s = byId[id], j = STORE.judge(id, v[id]), P = PROC[id];
     const hint = P ? 'ngưỡng ' + procTxt(id) : 'theo dõi';
     return `<div class="op ${j}"><small>${esc(s.name)}</small><b>${esc(fmt(id, v[id]))}</b><i>${esc(s.unit)}</i><small>${esc(hint)}</small></div>`;
@@ -153,10 +153,11 @@ function overview() {
   const days = STORE.daily().filter(d => d.full).slice(0, 7);
   const avg7 = days.length ? days.reduce((a, d) => a + d.vol, 0) / days.length : null;
   const open = evCache.filter(e => e.end == null);
+  const qOn = byId.q_out.en !== false;     /* chưa lắp đồng hồ lưu lượng (AI-06 dự phòng) thì không có số lưu lượng */
   $('kpis').innerHTML = [
-    ['Lưu lượng hôm nay', num(st.qToday, 1), 'm³', ''],
-    ['Hôm qua', num(st.qYest, 1), 'm³', ''],
-    ['Trung bình 7 ngày', num(avg7, 1), 'm³/ngày', ''],
+    ['Lưu lượng hôm nay', qOn ? num(st.qToday, 1) : '—', qOn ? 'm³' : 'chưa lắp đồng hồ lưu lượng', ''],
+    ['Hôm qua', qOn ? num(st.qYest, 1) : '—', qOn ? 'm³' : 'AI-06 dự phòng', ''],
+    ['Trung bình 7 ngày', qOn ? num(avg7, 1) : '—', qOn ? 'm³/ngày' : '', ''],
     ['Cảnh báo đang mở', String(open.length), open.filter(e => e.kind === 'bad').length ? 'có vượt QCVN' : 'không vượt QCVN', open.some(e => e.kind === 'bad') ? 'bad' : '']
   ].map(k => `<div class="kpi ${k[3]}"><small>${esc(k[0])}</small><b>${esc(k[1])}</b><i>${esc(k[2])}</i></div>`).join('');
 }

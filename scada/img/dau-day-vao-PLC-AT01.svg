@@ -370,14 +370,14 @@
 <path d="M1013 748 L1013 762" fill="none" stroke="#7048e8" stroke-width="2.6" stroke-dasharray="5 3" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="1056" y="740" class="s" text-anchor="end">cáp mở rộng</text>
 <text x="558" y="894" class="s" text-anchor="start">Mỗi module nguồn ngoài khoảng 0,4 W: 3 module ≈ 50 mA ở 24 V.</text>
-<text x="558" y="912" class="s" text-anchor="start">Lấy 24 V từ chân 24V ra của PLC (tài liệu Xinje khuyên vậy để đỡ nhiễu);</text>
-<text x="558" y="930" class="s" text-anchor="start">tên chân 24V, 0V đọc trên nhãn PLC trước khi đấu.</text>
+<text x="558" y="912" class="s" text-anchor="start">Lấy 24 V từ chân 24V ra của PLC qua cầu chì F10 0,5 A (Xinje khuyên lấy nguồn PLC);</text>
+<text x="558" y="930" class="s" text-anchor="start">24V, 0V ở hàng ngõ ra của PLC (cạnh A, B), đọc nhãn trước khi đấu.</text>
 <text x="558" y="948" class="s" text-anchor="start">Thứ tự module trên ray: PLC → số 1 → số 2 → số 3 (ID100xx, 101xx, 102xx).</text>
 <rect x="1078" y="718" width="508" height="268" rx="6" fill="#fff" stroke="#5c636a" stroke-width="1"/>
 <text x="1090" y="740" class="ch" text-anchor="start">CÀI ĐẶT VÀ KIỂM TRA</text>
 <text x="1090" y="764" class="s" text-anchor="start">1. XDPPro → cấu hình module mở rộng: 12 kênh chọn 0–20 mA,</text>
 <text x="1090" y="785" class="s" text-anchor="start">    ghi xuống PLC, tắt mở lại nguồn.</text>
-<text x="1090" y="806" class="s" text-anchor="start">2. Dán plc/chuong-trinh-bo-sung-cam-bien.txt trước END, nạp.</text>
+<text x="1090" y="806" class="s" text-anchor="start">2. Dán đoạn bổ sung trước END, nạp (chỉ bật AI-01…AI-05).</text>
 <text x="1090" y="827" class="s" text-anchor="start">3. Trên từng bộ đo cài thang ngõ ra: pH 0–14, nhiệt độ 0–50 °C,</text>
 <text x="1090" y="848" class="s" text-anchor="start">    clo 0–5 mg/L, màu 0–500 PCU, TSS 0–500 mg/L.</text>
 <text x="1090" y="869" class="s" text-anchor="start">4. Phát thử 4 / 12 / 20 mA từ bộ đo: D400–D404 phải ra</text>

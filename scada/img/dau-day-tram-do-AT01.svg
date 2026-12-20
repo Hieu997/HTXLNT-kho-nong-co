@@ -288,15 +288,15 @@
 <text x="1286" y="504" class="wn" text-anchor="end">AT5+</text>
 <path d="M1075 492 L1200 492 L1200 532 L1294 532" fill="none" stroke="#868e96" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="1286" y="528" class="wn" text-anchor="end">AT5−</text>
-<text x="1290" y="676" class="s" text-anchor="end">E4AD số 2 · CH1 lưu lượng ra, CH2 DO,</text>
-<text x="1290" y="690" class="s" text-anchor="end">CH3 pH điều hòa: mỗi đầu dò 1 cáp riêng</text>
+<text x="1290" y="676" class="s" text-anchor="end">E4AD số 2 · CH1–CH3 dự phòng (lưu lượng,</text>
+<text x="1290" y="690" class="s" text-anchor="end">DO, pH điều hòa khi lắp thêm đầu dò)</text>
 <rect x="1300" y="720" width="120" height="74" rx="4" fill="#fff" stroke="#0e1012" stroke-width="1.8"/>
 <text x="1310" y="784" class="b" text-anchor="start">XD-E4AD số 3</text>
-<text x="1290" y="748" class="s" text-anchor="end">CH0 ORP, CH1 mức điều hòa,</text>
-<text x="1290" y="762" class="s" text-anchor="end">CH2 COD, CH3 amoni (dự phòng)</text>
+<text x="1290" y="748" class="s" text-anchor="end">CH0–CH3 dự phòng (ORP, mức,</text>
+<text x="1290" y="762" class="s" text-anchor="end">COD, amoni khi lắp thêm)</text>
 <rect x="1310" y="156" width="266" height="64" rx="4" fill="#fff" stroke="#0e1012" stroke-width="1.8"/>
 <text x="1322" y="182" class="b" text-anchor="start">PLC XD3-48R-E</text>
-<text x="1322" y="200" class="s" text-anchor="start">chân 24V ra (24V, 0V) trên hàng ngõ vào</text>
+<text x="1322" y="200" class="s" text-anchor="start">chân 24V, 0V ở hàng ngõ ra (cạnh A, B)</text>
 <text x="1322" y="214" class="s" text-anchor="start">(xem nhãn PLC)</text>
 <path d="M1452 220 L1452 732" fill="none" stroke="#1971c2" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M1452 266 L1426 266" fill="none" stroke="#1971c2" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
@@ -313,6 +313,9 @@
 <path d="M1474 754 L1426 754" fill="none" stroke="#0b7285" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="1474" cy="754" r="3" fill="#0b7285"/>
 <text x="1448" y="238" class="wn" text-anchor="end">+24V</text>
+<rect x="1446" y="242" width="12" height="20" rx="1" fill="#fff" stroke="#0e1012" stroke-width="1.4"/>
+<path d="M1452 242 L1452 262" fill="none" stroke="#0e1012" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1442" y="257" class="s" text-anchor="end">F10 0,5A</text>
 <text x="1480" y="238" class="wn" text-anchor="start">0V</text>
 <rect x="1414" y="260" width="12" height="12" rx="1.5" fill="#fff" stroke="#0e1012" stroke-width="1.2"/>
 <circle cx="1420" cy="266" r="2.2" fill="#0e1012"/>

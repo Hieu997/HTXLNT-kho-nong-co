@@ -40,11 +40,11 @@ MOT.forEach((m, i) => { m.n = i + 1; m.wp = m.wp || String(m.n); m.xa = m.xa || 
 const byId = id => MOT.find(m => m.id === id);
 /* ngõ vào dùng */
 const IN = [
-  { a: 'X0', dev: 'Phao LS1 (hố gom)', via: 'TF:1-2', w: 'X0', f: () => S.ls1, txt: 'Nước hố gom cao' },
-  { a: 'X1', dev: 'Phao LS2 (bể điều hòa)', via: 'TF:3-4', w: 'X1', f: () => S.ls2, txt: 'Nước bể điều hòa cao' },
+  { a: 'X0', dev: 'Phao LS1 (hố gom)', via: 'TF:1-2 → rơ le KF1', w: 'X0', f: () => S.ls1, txt: 'Nước hố gom cao' },
+  { a: 'X1', dev: 'Phao LS2 (bể điều hòa)', via: 'TF:3-4 → rơ le KF2', w: 'X1', f: () => S.ls2, txt: 'Nước bể điều hòa cao' },
   { a: 'X2', dev: 'Rơ le bảo vệ pha KP', via: '21-24', w: 'X2', f: () => phOK(), txt: 'Pha tốt' },
   { a: 'X3', dev: 'Nút dừng khẩn SB0', via: '13-14', w: 'X3', f: () => S.estop, txt: 'Đang nhấn dừng khẩn' },
-  { a: 'X32', dev: 'Phao LS3 (bể khử trùng)', via: 'TF:5-6', w: 'X32', f: () => S.ls3, txt: 'Nước bể khử trùng cao' },
+  { a: 'X32', dev: 'Phao LS3 (bể khử trùng)', via: 'TF:5-6 → rơ le KF3', w: 'X32', f: () => S.ls3, txt: 'Nước bể khử trùng cao' },
   ...MOT.map(m => ({ a: m.xa, dev: `Công tắc SA${m.n} · ${m.name}`, via: '13-14', w: m.xa, f: () => S.sel[m.id] === 'auto', txt: 'Ở vị trí Tự động', m, g: 'a' })),
   ...MOT.map(m => ({ a: m.xf, dev: `Contactor K${m.n} · ${m.name}`, via: '13-14', w: m.xf, f: () => S.K[m.id], txt: 'Contactor đã hút', m, g: 'k' }))
 ];
@@ -97,7 +97,7 @@ const plcOn = () => S.cb && S.f5ok;
 const TH_ON = 35, TH_OFF = 28;
 let thClosed = false;
 const thermo = () => { if (S.tTu >= TH_ON) thClosed = true; else if (S.tTu <= TH_OFF) thClosed = false; return thClosed; };
-const fanOn = () => plcOn() && thermo();
+const fanOn = () => S.cb && thermo();       // quạt có cầu chì riêng F7 (dây 107)
 const SM_thermo = () => thermo();
 const f6On = () => S.cb && S.f6ok;          // dây 106: nguồn 220V sang tủ đo AT-01
 
@@ -327,7 +327,7 @@ $('swF6').addEventListener('change', e => { S.f6ok = !e.target.checked; });
 const tTuShow = () => {
   $('tTuTx').textContent = S.tTu + ' °C';
   const th = thermo(), hot = S.tTu >= 50;
-  $('fanTx').textContent = !S.cb ? 'CB tổng cắt: quạt không có điện.' : !S.f5ok ? 'F5 đứt: PLC, màn và quạt cùng mất điện.' :
+  $('fanTx').textContent = !S.cb ? 'CB tổng cắt: quạt không có điện.' :
     (th ? `TH1 đóng (≥ ${TH_ON} °C hoặc chưa nguội xuống ${TH_OFF} °C): quạt chạy.` : `TH1 mở: quạt nghỉ (đóng lại khi tủ lên ${TH_ON} °C).`) +
     (hot ? ' Quá 50 °C là vượt giới hạn màn TG765: kiểm tra quạt, lọc gió, mái che.' : '');
   $('fanTx').classList.toggle('bad', hot);
@@ -450,7 +450,7 @@ function vContact(p, x, y, nc, f) {
 /* ---------- bản vẽ 2: nguồn, bảo vệ, PLC, nguồn 24V, màn hình ---------- */
 {
   const s = $('dSup');
-  frame(s, 1200, 560, 'Bản vẽ 2 · Nguồn, bảo vệ, PLC, màn, quạt, trạm đo', 'F1–F6 · KP · SB0 · PLC + 3 E4AD · PS1 · TH1 quạt · AT-01');
+  frame(s, 1200, 560, 'Bản vẽ 2 · Nguồn, bảo vệ, PLC, màn, quạt, trạm đo', 'F1–F7 · KP · SB0 · PLC + 3 E4AD · PS1 · TH1 quạt · AT-01');
   const g = G(s);
   const pc = ['pL1', 'pL2', 'pL3'];
   const live = i => S.cb && !(i === 2 && S.lossL3);
@@ -495,13 +495,13 @@ function vContact(p, x, y, nc, f) {
   TX(g, 434, 238, 'dừng khẩn', { class: 'd-trm' }); TX(g, 434, 252, '13-14 → X3', { class: 'd-out' });
   wire(g, [[420, 228], [420, 300]], () => ctrl(), 'v220');
   TX(g, 426, 270, '3', { class: 'd-wn' });
-  TX(g, 420, 318, '↓ dây 3: chung ngõ ra PLC, công tắc Tay,', { class: 'd-out', 'text-anchor': 'middle' });
+  TX(g, 420, 318, '↓ dây 3 → F8 T2A → 3Y: chung ngõ ra PLC; công tắc Tay,', { class: 'd-out', 'text-anchor': 'middle' });
   TX(g, 420, 334, 'đèn đỏ HR (bản vẽ 3)', { class: 'd-out', 'text-anchor': 'middle' });
   /* F5: PLC, nguồn 24V, quạt qua thermostat (lấy trước dừng khẩn để PLC và màn vẫn chạy) */
   dot(g, 640, 40);
   wire(g, [[640, 40], [640, 110]], () => S.cb, 'v220');
   fuse(640, 110, 'F5', '2A');
-  wire(g, [[640, 140], [640, 160], [1010, 160], [1010, 172]], () => plcOn(), 'v220');
+  wire(g, [[640, 140], [640, 160], [830, 160]], () => plcOn(), 'v220');
   TX(g, 646, 156, '105', { class: 'd-wn' });
   dot(g, 640, 160); dot(g, 830, 160);
   wire(g, [[640, 160], [600, 160], [600, 180]], () => plcOn(), 'v220');
@@ -516,7 +516,12 @@ function vContact(p, x, y, nc, f) {
   TX(g, 830, 218, 'HDR-30-24', { class: 'd-trm', 'text-anchor': 'middle' });
   TX(g, 830, 234, 'L – N → +24V, 0V', { class: 'd-trm', 'text-anchor': 'middle' });
   dot(g, 860, 88); wire(g, [[860, 88], [860, 180]], () => true, '', 'pN');
-  /* thermostat TH1 nối tiếp quạt */
+  /* F7: cầu chì riêng cho quạt, thermostat TH1 nối tiếp quạt (quạt chập không làm đứt F5 của PLC) */
+  dot(g, 1075, 40);
+  wire(g, [[1075, 40], [1075, 110]], () => S.cb, 'v220');
+  fuse(1075, 110, 'F7', '2A');
+  wire(g, [[1075, 140], [1075, 160], [1010, 160], [1010, 172]], () => S.cb, 'v220');
+  TX(g, 1040, 156, '107', { class: 'd-wn' });
   vContact(g, 1010, 172, false, () => SM_thermo());
   TX(g, 1024, 182, 'TH1 · KTS 011', { class: 'd-tag' });
   TX(g, 1024, 196, `đóng ≥ ${TH_ON} °C`, { class: 'd-trm' });
@@ -543,6 +548,7 @@ function vContact(p, x, y, nc, f) {
   TX(g, 816, 268, '+24V', { class: 'd-wn' });
   wire(g, [[850, 244], [850, 310], [790, 310], [790, 320]], () => true, '', 'pM');
   TX(g, 856, 268, '0V', { class: 'd-wn' });
+  TX(g, 858, 292, '+24V → F9 0,5A → 3 phao → cuộn KF1–KF3', { class: 'd-trm' });
   const hmib = R(g, 700, 320, 130, 60, { class: 'd-box' }); fillOn(hmib, () => plcOn(), 'd-box');
   TX(g, 765, 342, 'Màn Xinje TG765', { class: 'd-tag', 'text-anchor': 'middle' });
   TX(g, 765, 358, '7 inch · 24VDC', { class: 'd-trm', 'text-anchor': 'middle' });
@@ -552,7 +558,7 @@ function vContact(p, x, y, nc, f) {
   /* 3 module analog XD-E4AD: nguồn 24V lấy từ chân 24V của PLC (Xinje khuyên để chống nhiễu), cáp mở rộng nối tiếp */
   wire(g, [[560, 244], [560, 405], [920, 405], [920, 425]], () => plcOn(), 'v24');
   wire(g, [[580, 244], [580, 395], [940, 395], [940, 425]], () => true, '', 'pM');
-  TX(g, 566, 300, '24V', { class: 'd-wn' }); TX(g, 586, 330, '0V', { class: 'd-wn' });
+  TX(g, 566, 300, '24V', { class: 'd-wn' }); TX(g, 586, 330, '0V', { class: 'd-wn' }); TX(g, 566, 390, 'qua F10 0,5A', { class: 'd-trm' });
   [0, 1, 2].forEach(k => {
     const x = 620 + k * 124;
     if (k < 2) { dot(g, x + 60, 405); dot(g, x + 80, 395); wire(g, [[x + 60, 405], [x + 60, 425]], () => plcOn(), 'v24'); wire(g, [[x + 80, 395], [x + 80, 425]], () => true, '', 'pM'); }
@@ -568,8 +574,8 @@ function vContact(p, x, y, nc, f) {
   dot(g, 800, 492);
   TX(g, 1114, 440, '4–20 mA × 5', { class: 'd-wn', 'text-anchor': 'end' });
   TX(g, 1114, 456, 'cáp chống nhiễu', { class: 'd-trm', 'text-anchor': 'end' }); TX(g, 1114, 472, 'qua TA:4–13', { class: 'd-trm', 'text-anchor': 'end' });
-  TX(g, 60, 420, 'PLC, màn, quạt lấy nguồn sau F5; tủ đo lấy sau F6.', { class: 'd-trm' });
-  TX(g, 60, 436, 'Cả hai đều trước dừng khẩn: nhấn dừng khẩn', { class: 'd-trm' });
+  TX(g, 60, 420, 'PLC, màn lấy nguồn sau F5; tủ đo sau F6; quạt sau F7.', { class: 'd-trm' });
+  TX(g, 60, 436, 'Cả ba đều trước dừng khẩn: nhấn dừng khẩn', { class: 'd-trm' });
   TX(g, 60, 452, 'màn vẫn báo lỗi, đầu dò vẫn đo.', { class: 'd-trm' });
   TX(g, 60, 476, 'Quạt chỉ chạy khi TH1 đóng (tủ ≥ 35 °C).', { class: 'd-trm' });
 }
@@ -708,7 +714,7 @@ ladder('dLad', [
   ...MOT.map(m => MR(m.id)),
   ...MOT.map((m, i) => ({ title: i === 0 ? `Đèn báo lỗi quá tải HR1–HR${MOT.length} (đèn đỏ 220V, không qua PLC)` : null, ser: [NO(`OL${m.n}`, '97-98', () => S.ol[m.id], `${m.wp}9`)],
     end: [{ t: 'lamp', tag: `HR${m.n}`, terms: 'đèn đỏ', col: 'r' }] }))
-], { title: 'Bản vẽ 3 · Mạch 220V ngõ ra', sub: 'Dây 3 → chung C0–C2 của PLC hoặc công tắc Tay → OL → cuộn contactor', rail: 'Dây 3 (sau dừng khẩn, vào chung C0, C1, C2 của PLC)', power: () => ctrl(), cls: 'v220' });
+], { title: 'Bản vẽ 3 · Mạch 220V ngõ ra', sub: 'Dây 3 → chung COM0–COM6 của PLC hoặc công tắc Tay → OL → cuộn contactor', rail: 'Dây 3 (sau dừng khẩn, vào chung C0, C1, C2 của PLC)', power: () => ctrl(), cls: 'v220' });
 
 /* ---------- bản vẽ 4: ngõ vào PLC 24V ---------- */
 {
@@ -830,11 +836,11 @@ R(inG, 24, 40, 86, 140, { class: 'dv cbx', rx: 6 });
 lab(67, 70, 'QF0', 'i-w', { 'text-anchor': 'middle' }); lab(67, 88, '3P 30A', 'i-w', { 'text-anchor': 'middle' });
 const mccbK = R(inG, 55, 104, 24, 40, { rx: 4, fill: '#f1f3f5' });
 const fuses = [];
-['F1', 'F2', 'F3', 'F4', 'F5', 'F6'].forEach((f, i) => {
-  const x = 120 + i * 24;
-  R(inG, x, 58, 20, 104, { class: 'dv wht', rx: 3 });
-  fuses.push(R(inG, x + 4, 78, 12, 52, { rx: 2, fill: '#ced4da' }));
-  lab(x + 10, 176, f, 'i-n ext', { 'text-anchor': 'middle', style: 'font-size:13px' });
+['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7'].forEach((f, i) => {
+  const x = 118 + i * 21;
+  R(inG, x, 58, 18, 104, { class: 'dv wht', rx: 3 });
+  fuses.push(R(inG, x + 3, 78, 12, 52, { rx: 2, fill: '#ced4da' }));
+  lab(x + 9, 176, f, 'i-n ext', { 'text-anchor': 'middle', style: 'font-size:12px' });
 });
 lab(190, 196, 'Cầu chì', 'i-s ext', { 'text-anchor': 'middle' });
 R(inG, 270, 50, 58, 120, { class: 'dv wht', rx: 5 });
@@ -939,7 +945,7 @@ function render() {
 
   mccbK.setAttribute('y', S.cb ? 104 : 128);
   fuses.forEach((f, i) => f.setAttribute('fill', (i === 4 && !S.f5ok) || (i === 5 && !S.f6ok) ? '#e03131' : S.cb && !(i === 2 && S.lossL3) ? '#e9ecef' : '#868e96'));
-  thLed.setAttribute('class', 'led' + (plcOn() && thermo() ? ' g' : '')); thTx.textContent = S.tTu + ' °C';
+  thLed.setAttribute('class', 'led' + (fanOn() ? ' g' : '')); thTx.textContent = S.tTu + ' °C';
   rmUn.setAttribute('class', 'led' + (S.cb ? ' g' : ''));
   rmR.setAttribute('class', 'led' + (pOK ? ' y' : ''));
   fanB.setAttribute('class', fanOn() ? 'fan spin' : 'fan');

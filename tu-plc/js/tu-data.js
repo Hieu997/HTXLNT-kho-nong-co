@@ -12,6 +12,8 @@
     PS: { t: 'Nguồn 24V HDR-30-24', w: 35, h: 90, d: 55, c: 'k', src: 'Mean Well HDR-30: 35×90×54,5' },
     E4AD: { t: 'Module analog Xinje XD-E4AD', w: 63, h: 108, d: 89.9, c: 'c', src: 'Sổ tay module mở rộng XD: 63×108×89,9; nguồn 24VDC' },
     TH: { t: 'Thermostat làm mát KTS 011 (thường hở, nóng thì đóng)', w: 33, h: 60, d: 43, c: 'k', src: 'Loại KTS 011 gắn ray: 60×33×43' },
+    RLY: { t: 'Rơ le cách ly mỏng 24VDC, tiếp điểm mạ vàng (Omron G2RV-SR500-AP DC24)', w: 6.2, h: 90, d: 80, c: 'k', src: 'Catalog Omron G2RV-SR: rộng 6,2 mm, cao 90, sâu 80; loại -AP mạ vàng cho tải nhỏ như ngõ vào PLC' },
+    FT: { t: 'Cầu đấu cầu chì 5 × 20 (UK 5-HESI hoặc tương đương)', w: 8.2, h: 72, d: 60, c: 'k', src: 'Cầu đấu cầu chì 5 × 20: rộng 8,2 mm (Có khả năng cao)' },
     K: { t: 'Contactor MC-9b + rơ le nhiệt MT-32', w: 45, h: 135, d: 90, c: 'c', src: 'LS: MC-9b 45×73,5×87,4 · MT-32 45×75×90; ghép thẳng cao khoảng 135' },
     UA: { t: 'Tiếp điểm phụ UA-1 gắn hông', w: 9.5, h: 73, d: 70, c: 'u', src: 'Ước đoán' },
     TB: { t: 'Cầu đấu 2,5 mm²', w: 5.2, h: 50, d: 45, c: 'k', src: 'Bước 5,2 mm như loại UK 2,5' },
@@ -45,11 +47,11 @@
       /* vỏ đã mua 1200 × 600 × 350: tấm gắn chật, cho phép mỗi hàng đầy tới 96 %, khe máng 10 mm */
       fixed: [1200, 600, 350], gap: 10, fillMax: 0.96,
       rows: [
-        { t: 'Bảo vệ, nguồn 24V, thermostat quạt', h: 130, g: [['QF0', 1, ['QF0']], ['F', 6, ['F1', 'F2', 'F3', 'F4', 'F5', 'F6']], ['KP', 1, ['KP']], ['PS', 1, ['PS1']], ['TH', 1, ['TH1']]] },
+        { t: 'Bảo vệ, nguồn 24V, thermostat quạt', h: 130, g: [['QF0', 1, ['QF0']], ['F', 7, ['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7']], ['KP', 1, ['KP']], ['PS', 1, ['PS1']], ['TH', 1, ['TH1']]] },
         { t: 'PLC + 3 module analog XD-E4AD', h: 110, g: [['PLC', 1, ['PLC']], ['E4AD', 3, ['AD1', 'AD2', 'AD3']]] },
-        { t: 'Contactor + rơ le nhiệt K1–K6, cầu đấu trạm đo TA', h: 135, g: [['K', 6, KS.slice(0, 6)], ['TS', 15, 'TA · trạm đo AT-01', 1]] },
-        { t: 'Contactor + rơ le nhiệt K7–K11, cầu đấu phao TF, cầu đấu điều khiển TC', h: 135, g: [['K', 5, KS.slice(6)], ['TS', 6, 'TF · phao'], ['TS', 9, 'TC · dây 3, COM']] },
-        { t: 'Cầu đấu chung TB · TN và cầu đấu ra motor TM', h: 60, g: [['TS', 27, 'TB · TN', 2], ['TS', 33, 'TM · U V W', 11]] }
+        { t: 'Contactor + rơ le nhiệt K1–K6, cầu đấu trạm đo TA + cầu chì F10', h: 135, g: [['K', 6, KS.slice(0, 6)], ['TS', 15, 'TA · trạm đo AT-01', { pe: 1, tail: ['FT', ['F10']] }]] },
+        { t: 'K7–K11, cầu đấu phao TF + rơ le cách ly KF1–KF3, cầu đấu điều khiển TC + cầu chì F8 · F9', h: 135, g: [['K', 5, KS.slice(6)], ['TS', 6, 'TF · phao', { tail: ['RLY', ['KF1', 'KF2', 'KF3']] }], ['TS', 10, 'TC · dây 3, COM', { tail: ['FT', ['F8', 'F9']] }]] },
+        { t: 'Cầu đấu chung TB · TN và cầu đấu ra motor TM', h: 60, g: [['TS', 28, 'TB · TN', 1], ['TS', 33, 'TM · U V W', 11]] }
       ]
     }
   };
@@ -93,7 +95,8 @@
   };
   const TEMP = { amb: 38, sun: 200, rl: { max: 50, why: 'timer tuần, timer đôi chịu tới khoảng 50–55 °C' }, plc: { max: 45, why: 'màn TG765 chịu tới 50 °C, chừa 5 °C' } };
 
-  const DUCT = { glands: [['M25', 1, 'Cáp nguồn vào 4×6 mm²'], ['M20', 11, 'Cáp 11 motor CVV 4×2,5 mm²'], ['M16', 3, 'Cáp 3 phao'], ['M16', 1, 'Dây tiếp địa'], ['M20', 1, 'Cáp nguồn tủ đo AT-01 CVV 3×1,5 mm²'], ['M20', 1, 'Cáp tín hiệu AT-01 6 cặp chống nhiễu'], ['M20', 1, 'Dự phòng']] };
+  /* dải kẹp ghi theo đường kính cáp thường gặp (Có khả năng cao): đo cáp thật trước khi mua ốc, đường kính cáp phải nằm trong dải kẹp */
+  const DUCT = { glands: [['M25', 1, 'Cáp nguồn vào 4×6 mm² · kẹp 13–18 mm'], ['M20', 11, 'Cáp 11 motor CVV 4×2,5 mm² · loại kẹp 10–14 mm'], ['M16', 3, 'Cáp 3 phao · kẹp 5–10 mm'], ['M16', 1, 'Dây tiếp địa · kẹp 4–8 mm'], ['M20', 1, 'Cáp nguồn tủ đo AT-01 CVV 3×1,5 mm² · kẹp 6–12 mm'], ['M20', 1, 'Cáp tín hiệu AT-01 6 cặp chống nhiễu · kẹp 6–12 mm'], ['M20', 1, 'Dự phòng (nút bịt)']] };
 
   G.TU = { DEV, MOT, VER, RULE, CANDS, HEAT, TEMP, DUCT };
 })(typeof window !== 'undefined' ? window : globalThis);

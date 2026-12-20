@@ -6,7 +6,7 @@ CHỌN THƯ MỤC NÀO
                                   812 dòng lệnh + END (dòng 0 đến 812 trong XDPPro).
 2-ban-gop-chinh-va-cam-bien     : chỉ nạp khi đã lắp 3 module XD-E4AD bên phải PLC
                                   và cài cả 12 kênh 0-20 mA trong XDPPro.
-                                  977 dòng lệnh + END.
+                                  962 dòng lệnh + END.
 3-doan-bo-sung-cam-bien         : nếu đã nạp bản 1 rồi, sau này lắp module thì chỉ dán
                                   đoạn này vào ngay trước END (bỏ các dòng bắt đầu bằng ;).
 
@@ -25,8 +25,10 @@ CÁCH NẠP BẰNG FILE .ahk (gõ tự động từng dòng)
 5. Cài lại khóa chương trình và mật khẩu như hướng dẫn tổng hợp.
 
 ĐOẠN CẢM BIẾN LÀM GÌ (bản 2 và 3)
-- Bật kênh module, quy đổi 4-20 mA ra D400-D411 (D400 pH x100, D401 nhiệt độ x10,
+- Bật 5 kênh đang có đầu dò (AI-01..AI-05 từ tủ đo AT-01), quy đổi 4-20 mA ra D400-D411 (D400 pH x100, D401 nhiệt độ x10,
   D402 clo dư x100, D403 màu PCU, D404 TSS x10, D405 lưu lượng ra x100 m3/h ...).
+- AI-06..AI-12 (lưu lượng, DO, pH điều hòa, ORP, mức, COD, amoni) để dự phòng: chưa lắp đầu dò nên
+  không bật kênh, không báo lỗi. Lắp đầu dò kênh nào thì bỏ dấu ; ở dòng OUT và 2 dòng báo lỗi kênh đó.
 - Báo đứt dây ở D430 (dưới 3,2 mA), báo đang xả ở D431 (K10 hoặc K11 hút liên tục 3 phút).
 - Cộng lưu lượng ngày: D420-D421 hôm nay, D422-D423 hôm qua (lít, giữ khi mất điện).
 - Dùng thêm: D500-D519, HD400-HD405, M600, T200 (chương trình chính không dùng các ô này).

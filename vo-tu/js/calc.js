@@ -10,9 +10,18 @@
     row.g.forEach(([key, n, lab, extra], gi) => {
       if (gi) x += R.gapDev;
       if (key === 'TS') {
-        const pe = extra || 0, w = (n + pe) * DEV.TB.w + R.endTS;
+        /* extra: số cầu đấu PE, hoặc { pe, tail: [key, [nhãn…]] } = thiết bị dạng cầu đấu (rơ le 6,2 mm, cầu đấu cầu chì) kẹp liền cuối dải, chung chặn cuối */
+        const ex = extra && typeof extra === 'object' ? extra : { pe: extra || 0 };
+        const pe = ex.pe || 0, tl = ex.tail;
+        const w = (n + pe) * DEV.TB.w + (tl ? R.endTS / 2 : R.endTS);
         parts.push({ key, x, w, n, pe, lab, h: DEV.TB.h });
         x += w;
+        if (tl) {
+          const d = DEV[tl[0]], items = tl[1].map((l, i) => ({ l, x: x + i * d.w, w: d.w, h: d.h }));
+          const tw = tl[1].length * d.w + R.endTS / 2;
+          parts.push({ key: tl[0], x, w: tw, items, h: d.h, tail: 1 });
+          x += tw;
+        }
       } else {
         const d = DEV[key], ua = (extra && extra.ua) || [];
         const items = [];
