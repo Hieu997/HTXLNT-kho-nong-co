@@ -247,7 +247,12 @@
           s += rect(x0, y0 - 2, R.endTS / 2, pt.h + 4, 'endc');
           s += rect(x0 + R.endTS / 2, y0, wt, pt.h, 'tb', { fill: 'url(#tbp)' }) + rect(x0 + R.endTS / 2 + wt, y0, wp, pt.h, 'tb', { fill: 'url(#pep)' });
           s += rect(x0 + R.endTS / 2 + wt + wp, y0 - 2, R.endTS / 2, pt.h + 4, 'endc');
-          s += tx(x0 + R.endTS / 2 + (wt + wp) / 2, ym + 5, pt.lab + ' · ' + pt.n + (pt.pe ? ' + ' + pt.pe + ' PE' : ''), 'tbt', { 'font-size': fs, 'text-anchor': 'middle' });
+          { /* nhãn dài hơn dải cầu đấu thì rút gọn: chỉ giữ mã (TA, TF, TC…) và số cái, chữ nhỏ lại */
+            const full = pt.lab + ' · ' + pt.n + (pt.pe ? ' + ' + pt.pe + ' PE' : ''), room = wt + wp;
+            const lab = full.length * fs * 0.55 <= room ? full : pt.lab.split(' · ')[0] + ' · ' + (pt.n + (pt.pe || 0));
+            const f2 = Math.min(fs, room / (lab.length * 0.55));
+            s += tx(x0 + R.endTS / 2 + room / 2, ym + 5, lab, 'tbt', { 'font-size': f2, 'text-anchor': 'middle' });
+          }
         } else {
           s += rect(X + pt.x, ym - 8, 6, 16, 'endc') + rect(X + pt.x + pt.w - 6, ym - 8, 6, 16, 'endc');
           pt.items.forEach(it => {
@@ -334,9 +339,10 @@
     const pitch = 46, x0 = W / 2 - pitch * 5;
     for (let k = 0; k < 11; k++) { const x = x0 + k * pitch; s += cir(x, 110, dia.M20 / 2, 'hole') + tx(x, 150, 'M' + (k + 1), 'hl', { 'font-size': fs * 0.6, 'text-anchor': 'middle' }); }
     s += tx(W / 2, 80, '11 × M20 · cáp motor', 'dlab halo', { 'font-size': fs * 0.8, 'text-anchor': 'middle' });
-    const r2 = [['M25', 'Nguồn'], ['M16', 'LS1'], ['M16', 'LS2'], ['M16', 'LS3'], ['M16', 'PE'], ['M20', 'dp'], ['M20', 'dp'], ['M20', 'dp']];
-    r2.forEach(([m, l], k) => { const x = x0 + 23 + k * 58; s += cir(x, 235, dia[m] / 2, m === 'M20' ? 'hole sp' : 'hole') + tx(x, 278, l, 'hl', { 'font-size': fs * 0.6, 'text-anchor': 'middle' }); });
-    s += tx(W / 2, 205, 'nguồn M25 · 3 phao + tiếp địa M16 · 3 lỗ dự phòng M20', 'dlab halo', { 'font-size': fs * 0.8, 'text-anchor': 'middle' });
+    const plc = ver === 'plc';
+    const r2 = [['M25', 'Nguồn'], ['M16', 'LS1'], ['M16', 'LS2'], ['M16', 'LS3'], ['M16', 'PE'], ...(plc ? [['M20', 'W1'], ['M20', 'W2'], ['M20', 'dp']] : [['M20', 'dp'], ['M20', 'dp'], ['M20', 'dp']])];
+    r2.forEach(([m, l], k) => { const x = x0 + 23 + k * 58; s += cir(x, 235, dia[m] / 2, l === 'dp' ? 'hole sp' : 'hole') + tx(x, 278, l, 'hl', { 'font-size': fs * 0.6, 'text-anchor': 'middle' }); });
+    s += tx(W / 2, 205, plc ? 'nguồn M25 · 3 phao + tiếp địa M16 · W1, W2 tủ đo AT-01 + 1 dự phòng M20' : 'nguồn M25 · 3 phao + tiếp địa M16 · 3 lỗ dự phòng M20', 'dlab halo', { 'font-size': fs * 0.8, 'text-anchor': 'middle' });
     s += dimH(0, W, -20, 'Rộng ' + W, fs, true) + dimV(0, D, -24, 'Sâu ' + D, fs, true);
     s += tx(W / 2, D + 100, 'Nhìn từ dưới lên · 2 tấm đáy tháo rời được, khoét lỗ tại chỗ', 'vt', { 'font-size': fs * 0.95, 'text-anchor': 'middle' });
     return `<svg viewBox="${[-80, -70, W + 160, D + 200].join(' ')}" class="dw" role="img" aria-label="Đáy tủ và vị trí ốc siết cáp">${s}</svg>`;

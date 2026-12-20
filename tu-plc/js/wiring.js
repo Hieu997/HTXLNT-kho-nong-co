@@ -19,6 +19,10 @@ function calcNets() {
   const po = SM.plcOn();
   const N = { L1: ph[0], L2: ph[1], L3: ph[2], 101: ph[0], 102: ph[1], 103: ph[2], 1: cb, 105: po, 2: ok, 3: c, '+24V': po, RS232: po && s.comm };
   SM.IN.forEach(i => { N[i.w] = po && !!s.X[i.a]; });
+  /* F6 → tủ đo AT-01; thermostat TH1 → quạt; 24V của PLC → 3 module analog; 5 tín hiệu 4–20 mA có dòng khi tủ đo có điện */
+  const f6 = SM.f6On();
+  Object.assign(N, { 106: f6, '105A': SM.fanOn(), '24P': po });
+  for (let k = 1; k <= 5; k++) { N['AT' + k + '+'] = f6; N['AT' + k + '-'] = f6; }
   MOT.forEach(m => {
     const n = m.wp, id = m.id;
     N[n + '0'] = c && po && s.Y[id];
@@ -30,19 +34,20 @@ function calcNets() {
   NET = N;
 }
 const live = n => !!NET[n];
-const wtype = n => n == null ? 'ac' : n === 'N' ? 'n' : n === 'PE' ? 'pe' : (n === 'COM' || n === '0V') ? 'm' : n === 'RS232' ? 'com'
-  : (n === '+24V' || /^X\d/.test(n)) ? 'dc' : /^(L1|101|\d+U)$/.test(n) ? 'p1' : /^(L2|102|\d+V)$/.test(n) ? 'p2'
+const wtype = n => n == null ? 'ac' : n === 'N' ? 'n' : (n === 'PE' || n === 'SH') ? 'pe' : (n === 'COM' || n === '0V' || n === '24M') ? 'm' : n === 'RS232' ? 'com'
+  : /^AT\d[+-]$/.test(n) ? 'ai' : (n === '+24V' || n === '24P' || /^X\d/.test(n)) ? 'dc' : /^(L1|101|\d+U)$/.test(n) ? 'p1' : /^(L2|102|\d+V)$/.test(n) ? 'p2'
   : /^(L3|103|\d+W)$/.test(n) ? 'p3' : 'ac';
 const wt = n => /^10[123]$/.test(String(n)) ? 'VCm 1,0 mm² ' + ['đỏ', 'vàng', 'xanh dương'][+String(n)[2] - 1] : WTXT[wtype(n)];
 const WTXT = {
   ac: 'VCm 1,0 mm² đỏ', n: 'VCm 1,0 mm² đen', pe: 'VCm 2,5 mm² vàng–xanh lá', dc: 'VCm 0,5 mm² xanh dương',
-  m: 'VCm 0,5 mm² trắng', com: 'cáp truyền thông PLC – màn Xinje', p1: 'VCm 2,5 mm² đỏ', p2: 'VCm 2,5 mm² vàng', p3: 'VCm 2,5 mm² xanh dương'
+  m: 'VCm 0,5 mm² trắng', com: 'cáp truyền thông PLC – màn Xinje', ai: 'VCm 0,5 mm² xoắn đôi (+ xanh dương, − xám)', p1: 'VCm 2,5 mm² đỏ', p2: 'VCm 2,5 mm² vàng', p3: 'VCm 2,5 mm² xanh dương'
 };
 
 /* cỡ dây ghi trên bản vẽ tổng thể: lấy từ loại dây; cáp ra hiện trường ghi riêng cạnh cáp */
 const wsz = q => { if (q.cable) return null; const m = /([\d,]+) mm²/.exec(wt(q.net) || ''); return m ? m[1] : null; };
-const CABTXT = { 'cáp motor 4 lõi': 'cáp CVV 4×1,5 mm²', 'cáp phao': 'cáp phao 3×0,75 mm²', 'cáp truyền thông Xinje': 'cáp Xinje làm sẵn (cổng PLC)' };
-const SZLEG = ['Chữ xám nhỏ sau số dây là cỡ dây mm², dây VCm ruột mềm.', '2,5: L1 đỏ, L2 vàng, L3 xanh dương, PE vàng–xanh lá · 1,0: 220V đỏ, N đen, 101–103', '0,5: 24V xanh dương, COM, 0V trắng · cáp motor CVV 4×1,5 · cáp phao 3×0,75'];
+const CABTXT = { 'cáp motor 4 lõi': 'cáp CVV 4×2,5 mm²', 'cáp phao': 'cáp phao 3×0,75 mm²', 'cáp truyền thông Xinje': 'cáp Xinje làm sẵn (cổng PLC)',
+  'cáp W1 AT-01': 'W1 · cáp CVV 3×1,5 mm² (nguồn tủ đo)', 'cáp W2 AT-01': 'W2 · cáp 6 cặp xoắn 0,5 mm² có lưới chống nhiễu' };
+const SZLEG = ['Chữ xám nhỏ sau số dây là cỡ dây mm², dây VCm ruột mềm.', '2,5: L1 đỏ, L2 vàng, L3 xanh dương, PE vàng–xanh lá · 1,0: 220V đỏ, N đen, 101–103, 105, 106', '0,5: 24V xanh dương, COM, 0V trắng, AT± xoắn đôi · cáp motor CVV 4×2,5 · cáp phao 3×0,75'];
 
 /* ---------- thiết bị ---------- */
 const tm = (n, s, dx, o) => Object.assign({ n, s, dx }, o || {});
@@ -133,8 +138,27 @@ function fSB() {
     T: [tm('11', 'b', 18), tm('12', 'b', 42), tm('13', 'b', 78), tm('14', 'b', 102)],
     inner: [{ a: '11', b: '12', k: 'nc', f: () => !f() }, { a: '13', b: '14', k: 'no', f }] };
 }
-const fFan = () => ({ id: 'FAN', kind: 'fan', tag: 'Quạt', sub: '220V', w: 70, h: 130,
-  T: [tm('L', 't', 18), tm('N', 't', 42)], inner: [{ a: 'L', b: 'N', k: 'fan', f: () => SM.plcOn() }] });
+const fFan = () => ({ id: 'FAN', kind: 'fan', tag: 'Quạt', sub: '220V · có PE', w: 90, h: 130,
+  T: [tm('L', 't', 18), tm('N', 't', 42), tm('PE', 't', 68)], inner: [{ a: 'L', b: 'N', k: 'fan', f: () => SM.fanOn() }] });
+/* thermostat làm mát KTS 011: tiếp điểm thường hở, tủ nóng tới 35 °C thì đóng */
+const fTH = () => ({ id: 'TH1', kind: 'th', tag: 'TH1', sub: 'KTS 011', w: 84, h: 130,
+  T: [tm('1', 't', 20), tm('2', 't', 52)], inner: [{ a: '1', b: '2', k: 'no', f: () => SM.thermo() }] });
+/* module analog XD-E4AD: chân tín hiệu + nguồn 24V, vẽ cùng một phía */
+const E4P = ['AI0', 'C0', 'AI1', 'C1', 'AI2', 'C2', 'AI3', 'C3', '24V+', '24V-'];
+function fE4AD(id, side, use) {
+  /* side 'mix': nguồn 24V ở trên, 8 chân tín hiệu ở dưới (bản vẽ tổng thể) */
+  const sd = i => side === 'mix' ? (i >= 8 ? 't' : 'b') : (side || 'b');
+  return { id, kind: 'e4ad', tag: id, sub: 'XD-E4AD · ' + use, w: 236, h: 110,
+    T: E4P.map((n, i) => tm(n, sd(i), side === 'mix' && i >= 8 ? 150 + (i - 8) * 30 : 16 + i * 21 + (i >= 8 ? 10 + (i - 8) * 9 : 0), { lab: n === '24V-' ? '24V−' : n })) };
+}
+/* cầu đấu trạm đo TA: trên là dây trong tủ, dưới là 2 cáp ra tủ đo AT-01 */
+const TAN = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', 'SH'];
+const fTA = () => { const d = fTB('TA', 'TA · cầu đấu trạm đo AT-01 (16 cái)', TAN, TAN.map((_, i) => 20 + i * 26)); d.w = 16 * 26 + 14; return d; };
+/* tủ đo AT-01 ngoài hiện trường: chân đấu cáp W1, W2 */
+const ATP = [['XT1', '106'], ['XT2', 'N'], ['PE', 'PE'], ['XT11', 'AT1+'], ['XT12', 'AT1-'], ['XT13', 'AT2+'], ['XT14', 'AT2-'], ['XT15', 'AT3+'], ['XT16', 'AT3-'],
+  ['XT17', 'AT4+'], ['XT18', 'AT4-'], ['XT19', 'AT5+'], ['XT20', 'AT5-']];
+const fAT01 = () => ({ id: 'AT01', kind: 'at01', tag: 'Tủ đo AT-01', sub: 'pH · nhiệt độ · clo dư · màu · TSS', w: 16 * 26 + 14, h: 90,
+  T: ATP.map(([n], i) => tm(n, 't', 20 + i * 26)) });
 const fBus = () => ({ id: 'BUS', kind: 'bus', tag: 'Thanh cái L1 L2 L3', w: 300, h: 84, T: [tm('L1', 't', 20), tm('L2', 't', 46), tm('L3', 't', 72)] });
 const fPE = () => ({ id: 'PEB', kind: 'pebar', tag: 'Thanh PE', w: 200, h: 80, T: [tm('PE', 't', 30)] });
 
@@ -207,9 +231,9 @@ function layoutChung() {
   Object.assign(add(fCB()), { x: 60, y: Y1c });
   Object.assign(add(fPE()), { x: 960, y: Y1c });
   Object.assign(add(fBus()), { x: 60, y: Y2c });
-  ['F1', 'F2', 'F3', 'F4', 'F5'].forEach((f, i) => Object.assign(add(fFuse(f, ['2A', '2A', '2A', '6A', '2A'][i])), { x: 400 + i * 48, y: Y2c }));
+  ['F1', 'F2', 'F3', 'F4', 'F5', 'F6'].forEach((f, i) => Object.assign(add(fFuse(f, ['2A', '2A', '2A', '6A', '2A', '2A'][i])), { x: 400 + i * 48, y: Y2c }));
   const NB = add({ id: 'NB', kind: 'strip', tag: 'Thanh N', w: 200, h: 70, T: [tm('N', 't', 20, { net: 'N' }), tm('N', 'b', 100, { net: 'N' })] });
-  Object.assign(NB, { x: 660, y: Y2c });
+  Object.assign(NB, { x: 720, y: Y2c });
   [['HL1', 'L1', 'r', 0], ['HL2', 'L2', 'y', 1], ['HL3', 'L3', 'b', 2]].forEach(([id, ph, c, i]) => {
     Object.assign(add(fLamp(id, 'đèn pha ' + ph, c, () => live(ph), 't')), { x: 60 + i * 66, y: Y3c });
   });
@@ -220,16 +244,22 @@ function layoutChung() {
   Object.assign(plc, { x: 640, y: Y3c });
   Object.assign(add(fPS()), { x: 816, y: Y3c });
   Object.assign(add(fHMI()), { x: 942, y: Y3c });
-  Object.assign(add(fFan()), { x: 1108, y: Y3c });
+  Object.assign(add(fTH()), { x: 1108, y: Y3c });
+  Object.assign(add(fFan()), { x: 1208, y: Y3c });
+  const o106 = add(fOff('O106', 'dây 106', '→ TA:1 (trang AT-01)')); Object.assign(o106, { x: 1314, y: Y3c });
+  const ope = add(fOff('OPE', 'PE quạt', '→ thanh PE')); Object.assign(ope, { x: 1420, y: Y3c });
   ['L1', 'L2', 'L3'].forEach((p, i) => {
     const t = ['1/L1', '3/L2', '5/L3'][i], b = ['2/T1', '4/T2', '6/T3'][i];
     w(p, 'X0IN', 'QF0:' + t); w(p, 'QF0:' + b, 'BUS:' + p);
   });
   w('N', 'X0IN', 'NB:N@t'); w('PE', 'X0IN', 'PEB:PE');
-  w('L1', 'BUS:L1', 'F1:vào'); w('L2', 'BUS:L2', 'F2:vào'); w('L3', 'BUS:L3', 'F3:vào'); w('L1', 'BUS:L1', 'F4:vào'); w('L1', 'BUS:L1', 'F5:vào');
+  w('L1', 'BUS:L1', 'F1:vào'); w('L2', 'BUS:L2', 'F2:vào'); w('L3', 'BUS:L3', 'F3:vào'); w('L1', 'BUS:L1', 'F4:vào'); w('L1', 'BUS:L1', 'F5:vào'); w('L1', 'BUS:L1', 'F6:vào');
   ['1', '2', '3'].forEach(i => { w('10' + i, `F${i}:ra`, `HL${i}:1`); w('10' + i, `F${i}:ra`, 'KP:L' + i); w('N', 'NB:N@b', `HL${i}:2`); });
   w('1', 'F4:ra', 'KP:11');
-  ['PLC', 'PS1', 'FAN'].forEach(d => { w('105', 'F5:ra', d + ':L'); w('N', 'NB:N@b', d + ':N'); });
+  ['PLC', 'PS1'].forEach(d => { w('105', 'F5:ra', d + ':L'); w('N', 'NB:N@b', d + ':N'); });
+  /* quạt: dây 105 → thermostat TH1 → dây 105A → quạt; N, PE riêng */
+  w('105', 'F5:ra', 'TH1:1'); w('105A', 'TH1:2', 'FAN:L'); w('N', 'NB:N@b', 'FAN:N'); w('PE', 'FAN:PE', 'OPE:x');
+  w('106', 'F6:ra', 'O106:x');
   w('2', 'KP:14', 'SB0:11'); w('3', 'SB0:12', 'TC:3');
   w('COM', 'PLC:COM', 'KP:21'); w('X2', 'KP:24', 'PLC:X2');
   w('COM', 'PLC:COM', 'SB0:13'); w('X3', 'SB0:14', 'PLC:X3');
@@ -240,9 +270,33 @@ function layoutChung() {
   const avoid = Object.values(D).filter(d => d.y === Y3c).flatMap(d => d.T.filter(t => t.s === 'b').map(t => d.x + t.dx));
   placeRow([TC], 60, Y4c, avoid);
   TC.w = Math.max(TC.w, 600);
-  const L = { D, W, key: 'chung', title: 'Sơ đồ đấu dây · Nguồn chung, PLC, màn hình', H: 880,
+  const L = { D, W, key: 'chung', title: 'Sơ đồ đấu dây · Nguồn chung, PLC, màn, quạt', H: 880,
     CH: [{ y0: 86, y1: Y1c }, { y0: Y1c + 80, y1: Y2c }, { y0: Y2c + 70, y1: Y3c }, { y0: Y3c + 130, y1: Y4c }] };
   finish(L, 'X0IN', 'Cáp nguồn vào 3 pha + N + PE');
+  return L;
+}
+/* trang trạm đo AT-01: F6, cầu đấu TA, 3 module analog, nguồn 24V từ PLC, cáp ra tủ đo */
+function layoutAT01() {
+  const D = {}, W = [], add = d => (D[d.id] = d), w = (net, a, b, o) => W.push(Object.assign({ net, a, b }, o || {}));
+  const Y1a = 150, Y2a = 470, Y3a = 640;
+  Object.assign(add(fFuse('F6', '2A')), { x: 60, y: Y1a, h: 110 });
+  const plc = add({ id: 'PLC', kind: 'plc', tag: 'PLC', sub: 'XD3-48R-E · chân 24V ra (nguồn cảm biến)', w: 150, h: 110,
+    T: [tm('24V', 'b', 30), tm('0V', 'b', 60)] });
+  Object.assign(plc, { x: 130, y: Y1a });
+  [['AD1', 'pH, nhiệt độ, clo dư, màu'], ['AD2', 'TSS · 3 kênh dự phòng'], ['AD3', '4 kênh dự phòng']].forEach(([id, u], i) => Object.assign(add(fE4AD(id, 'b', u)), { x: 300 + i * 256, y: Y1a }));
+  const TA = add(fTA()); Object.assign(TA, { x: 150, y: Y2a });
+  const at = add(fAT01()); Object.assign(at, { x: 150, y: Y3a });
+  const offs = [['ON', 'thanh N', '← NB:N'], ['OPE', 'thanh PE', '→ PEB'], ['OSH', 'lưới chống nhiễu', '→ PEB (1 đầu)']].map(([id, a, b], i) => { const d = add(fOff(id, a, b)); Object.assign(d, { x: 640 + i * 110, y: Y2a }); return d; });
+  w('L1', 'TB', 'F6:vào');
+  w('106', 'F6:ra', 'TA:1@t'); w('N', 'TA:2@t', 'ON:x'); w('PE', 'TA:3@t', 'OPE:x'); w('SH', 'TA:SH@t', 'OSH:x');
+  const sig = [['AD1', 'AI0'], ['AD1', 'C0'], ['AD1', 'AI1'], ['AD1', 'C1'], ['AD1', 'AI2'], ['AD1', 'C2'], ['AD1', 'AI3'], ['AD1', 'C3'], ['AD2', 'AI0'], ['AD2', 'C0']];
+  sig.forEach(([ad, t], i) => w('AT' + (Math.floor(i / 2) + 1) + (i % 2 ? '-' : '+'), `TA:${i + 4}@t`, `${ad}:${t}`));
+  w('24P', 'PLC:24V', 'AD1:24V+'); w('24P', 'AD1:24V+', 'AD2:24V+'); w('24P', 'AD2:24V+', 'AD3:24V+');
+  w('24M', 'PLC:0V', 'AD1:24V-'); w('24M', 'AD1:24V-', 'AD2:24V-'); w('24M', 'AD2:24V-', 'AD3:24V-');
+  ATP.forEach(([pin, net], i) => w(net, `TA:${TAN[i]}@b`, `AT01:${pin}`, { direct: 1, cable: i < 3 ? 'cáp W1 AT-01' : 'cáp W2 AT-01' }));
+  const L = { D, W, key: 'at01', title: 'Sơ đồ đấu dây · Trạm đo AT-01 (F6, TA, 3 × XD-E4AD)', H: 820,
+    CH: [{ y0: Y0 + 46, y1: Y1a }, { y0: Y1a + 110, y1: Y2a }] };
+  finish(L, 'TB', 'TB · pha L1 sau QF0');
   return L;
 }
 function placeRow(devs, x0, y, avoid) {
@@ -531,6 +585,32 @@ function drawDevice(g, d, netOf, stat) {
       tx(d.tag, x + 8, y + 56, 'wtag'); tx(d.sub, x + 8, y + 70, 'wsub');
       break;
     }
+    case 'th': {
+      R(gg, x, y, w, h, { class: 'wd w-relay', rx: 6 });
+      const bt = d.T[0].s === 'b', y0 = bt ? y + 18 : y + h - 34;
+      tx(d.tag, x + 8, y0, 'wtag'); tx(d.sub, x + 8, y0 + 14, 'wsub'); tx('đóng ≥ ' + SM.TH_ON + ' °C', x + 8, y0 + 27, 'wsub', { style: 'font-size:9px' });
+      const lb = tx('', x + 8, bt ? y + 62 : y + 74, 'wsub', { style: 'font-size:9px' });
+      upd(() => { lb.textContent = 'tủ ' + S().tTu + ' °C'; });
+      break;
+    }
+    case 'e4ad': {
+      R(gg, x, y, w, h, { class: 'wd w-plc', rx: 6 });
+      const top = d.T[0].s === 't';
+      R(gg, x, y + (top ? 40 : 30), w, 30, { class: 'wplcf', rx: 2 });
+      tx(d.tag + ' · XD-E4AD', x + 8, y + (top ? 60 : 50), 'wtag wplct');
+      tx(d.sub.replace(/^XD-E4AD · /, ''), x + 8, y + (top ? 84 : 22), 'wsub');
+      const pw = mk('circle', { cx: x + w - 14, cy: y + (top ? 55 : 45), r: 4.5, class: 'wled' }, gg);
+      upd(() => pw.setAttribute('class', 'wled' + (SM.plcOn() ? ' on' : '')));
+      break;
+    }
+    case 'at01': {
+      R(gg, x, y, w, h, { class: 'wd w-dr', rx: 6 });
+      R(gg, x, y, w, 14, { class: 'wd w-strip', rx: 3 });
+      tx(d.tag, x + 8, y + 40, 'wtag'); tx(d.sub, x + 8, y + 56, 'wsub'); tx('4 bộ đo · 5 tín hiệu 4–20 mA chủ động · tủ đo lấy 220V qua F6 (xem bản vẽ AT-01)', x + 8, y + 72, 'wsub', { style: 'font-size:9px' });
+      const ld = mk('circle', { cx: x + w - 16, cy: y + 40, r: 5, class: 'wled' }, gg);
+      upd(() => ld.setAttribute('class', 'wled' + (SM.f6On() ? ' on' : '')));
+      break;
+    }
   }
   /* đường bên trong */
   (d.inner || []).forEach(el => drawInner(gg, d, el, netOf, stat));
@@ -665,10 +745,10 @@ function netMap(L, routes) {
 }
 const LAYOUTS = {};
 function getLayout(k) {
-  if (!LAYOUTS[k]) { const L = k === 'chung' ? layoutChung() : layoutMotor(byId(k)); L.routes = routeAll(L); L.netOf = netMap(L, L.routes); LAYOUTS[k] = L; }
+  if (!LAYOUTS[k]) { const L = k === 'chung' ? layoutChung() : k === 'at01' ? layoutAT01() : layoutMotor(byId(k)); L.routes = routeAll(L); L.netOf = netMap(L, L.routes); LAYOUTS[k] = L; }
   return LAYOUTS[k];
 }
-const TABS = [{ k: 'chung', name: 'Nguồn chung, PLC' }, ...MOT.map(m => ({ k: m.id, name: m.name }))];
+const TABS = [{ k: 'chung', name: 'Nguồn chung, PLC' }, { k: 'at01', name: 'Trạm đo AT-01' }, ...MOT.map(m => ({ k: m.id, name: m.name }))];
 let cur = 'chung';
 const svg = $('dWire'), cap = $('wCap');
 function drawLayout(sv, L, V, capEl, opts) {
@@ -722,7 +802,7 @@ function drawLayout(sv, L, V, capEl, opts) {
     const cab = {};
     L.routes.forEach((r, ri) => {
       if (!r.q.cable || !CABTXT[r.q.cable]) return;
-      const fd = [r.A, r.B].find(p => /^(motor|float|floatB|hmi)$/.test(p.d.kind)) || r.B;
+      const fd = [r.A, r.B].find(p => /^(motor|float|floatB|hmi|at01)$/.test(p.d.kind)) || r.B;
       const k = r.q.cable + '|' + fd.d.id;
       const c = cab[k] = cab[k] || { t: CABTXT[r.q.cable], d: fd.d, xs: [], ys: [], ri: [] };
       c.ri.push(ri);
@@ -788,6 +868,7 @@ function fPLCfull() {
   const T = [tm('L', 't', 20), tm('N', 't', 46), tm('COM1', 't', 84, { lab: 'COM1' }), tm('COM', 't', 130), tm('X0', 't', 160), tm('X1', 't', 186), tm('X2', 't', 212), tm('X3', 't', 238),
     tm('C0', 't', 280), tm('C1', 't', 306), tm('C2', 't', 332), tm('COM', 'b', 20)];
   T.push(tm('X32', 't', 362));
+  T.push(tm('24V', 't', 396, { lab: '24V' }), tm('0V', 't', 422, { lab: '0V' }));   /* nguồn cảm biến 24V của PLC → 3 module XD-E4AD */
   MOT.forEach((m, i) => T.push(tm(m.xa, 'b', 50 + i * 26)));
   MOT.forEach((m, i) => T.push(tm(m.xf, 'b', 340 + i * 26)));
   MOT.forEach((m, i) => T.push(tm(m.y, 'b', 630 + i * 26)));
@@ -813,21 +894,24 @@ function layoutAll() {
   const tf = fTB('TF', 'TF · cầu đấu phao (24V)', ['1', '2', '3', '4', '5', '6'], [20, 46, 120, 146, 220, 246]); tf.w = 270; put(r1, tf, 900);
   /* hàng 2: cầu chì, bảo vệ pha, dừng khẩn, đèn pha, quạt, nguồn 24V, màn hình */
   const r2 = row();
-  ['F1', 'F2', 'F3', 'F4', 'F5'].forEach((f, i) => put(r2, fFuse(f, ['2A', '2A', '2A', '6A', '2A'][i]), 60 + i * 48));
-  put(r2, bottomize(fKP(), [['L1', 14], ['L2', 36], ['L3', 58], ['12', 84], ['11', 106], ['14', 128], ['22', 154], ['21', 176], ['24', 198]], 212), 320);
-  put(r2, fSB(), 548);
-  [['HL1', 'L1', 'r'], ['HL2', 'L2', 'y'], ['HL3', 'L3', 'b']].forEach(([id, ph, c], i) => put(r2, fLamp(id, 'đèn pha ' + ph, c, () => live(ph)), 688 + i * 66));
-  put(r2, bottomize(fFan(), [['L', 16], ['N', 40]], 64), 900);
-  put(r2, bottomize(fPS(), [['L', 16], ['N', 40], ['+V', 70], ['-V', 94]], 110), 980);
-  put(r2, fHMI(), 1110);
-  /* hàng 3: PLC */
+  ['F1', 'F2', 'F3', 'F4', 'F5', 'F6'].forEach((f, i) => put(r2, fFuse(f, ['2A', '2A', '2A', '6A', '2A', '2A'][i]), 60 + i * 48));
+  put(r2, bottomize(fKP(), [['L1', 14], ['L2', 36], ['L3', 58], ['12', 84], ['11', 106], ['14', 128], ['22', 154], ['21', 176], ['24', 198]], 212), 370);
+  put(r2, fSB(), 598);
+  [['HL1', 'L1', 'r'], ['HL2', 'L2', 'y'], ['HL3', 'L3', 'b']].forEach(([id, ph, c], i) => put(r2, fLamp(id, 'đèn pha ' + ph, c, () => live(ph)), 738 + i * 66));
+  put(r2, bottomize(fTH(), [['1', 18], ['2', 46]], 70), 950);
+  put(r2, bottomize(fFan(), [['L', 16], ['N', 40], ['PE', 64]], 84), 1036);
+  put(r2, bottomize(fPS(), [['L', 16], ['N', 40], ['+V', 70], ['-V', 94]], 110), 1136);
+  put(r2, fHMI(), 1262);
+  /* hàng 3: PLC + 3 module analog */
   const r3 = row();
   put(r3, fPLCfull(), 60);
+
   /* 3 dải motor, mỗi dải 3 motor */
   const bands = [];
   for (let i = 0; i < MOT.length; i += 3) bands.push(MOT.slice(i, i + 3));
-  bands.forEach(list => {
+  bands.forEach((list, bi) => {
     const rK = row(), rD = row(), rX = row(), rM = row();
+
     list.forEach((m, i) => {
       const x0 = 60 + i * 430, n = m.n;
       put(rK, fKOL(m), x0);
@@ -841,6 +925,10 @@ function layoutAll() {
       put(rM, mo, x0 - 14);
     });
   });
+  /* dải cuối: 3 module analog, cầu đấu trạm đo TA, tủ đo AT-01 */
+  const rA = row(), rT = row(), rF = row();
+  [['AD1', 'pH, nhiệt, clo, màu'], ['AD2', 'TSS + 3 dự phòng'], ['AD3', '4 kênh dự phòng']].forEach(([id, u], i) => put(rA, fE4AD(id, 'mix', u), 60 + i * 260));
+  put(rT, fTA(), 60); put(rF, fAT01(), 60);
   /* dây */
   ['L1', 'L2', 'L3'].forEach((p, i) => w(p, 'X0IN:' + p, 'QF0:' + ['1/L1', '3/L2', '5/L3'][i]));
   w('N', 'X0IN:N', 'NB:N@t'); w('PE', 'X0IN:PE', 'PEB:PE@t');
@@ -848,11 +936,19 @@ function layoutAll() {
   w('COM', 'LS2:COM', 'TF:3@t', { cable: 'cáp phao' }); w('X1', 'LS2:NO', 'TF:4@t', { cable: 'cáp phao' });
   w('COM', 'LS3:COM', 'TF:5@t', { cable: 'cáp phao' }); w('X32', 'LS3:NO', 'TF:6@t', { cable: 'cáp phao' });
   const QO = { L1: 'QF0:2/T1', L2: 'QF0:4/T2', L3: 'QF0:6/T3' };
-  w('L1', QO.L1, 'F1:vào'); w('L2', QO.L2, 'F2:vào'); w('L3', QO.L3, 'F3:vào'); w('L1', QO.L1, 'F4:vào'); w('L1', QO.L1, 'F5:vào');
+  w('L1', QO.L1, 'F1:vào'); w('L2', QO.L2, 'F2:vào'); w('L3', QO.L3, 'F3:vào'); w('L1', QO.L1, 'F4:vào'); w('L1', QO.L1, 'F5:vào'); w('L1', QO.L1, 'F6:vào');
   ['1', '2', '3'].forEach(i => { w('10' + i, `F${i}:ra`, `HL${i}:1`); w('10' + i, `F${i}:ra`, 'KP:L' + i); w('N', 'NB:N@b', `HL${i}:2`); });
   w('1', 'F4:ra', 'KP:11'); w('2', 'KP:14', 'SB0:11');
-  ['FAN', 'PS1', 'PLC'].forEach(d => { w('105', 'F5:ra', d + ':L'); w('N', 'NB:N@b', d + ':N'); });
+  ['PS1', 'PLC'].forEach(d => { w('105', 'F5:ra', d + ':L'); w('N', 'NB:N@b', d + ':N'); });
+  w('105', 'F5:ra', 'TH1:1'); w('105A', 'TH1:2', 'FAN:L'); w('N', 'NB:N@b', 'FAN:N'); w('PE', 'PEB:PE@b', 'FAN:PE');
   w('+24V', 'PS1:+V', 'HMI:24V+'); w('0V', 'PS1:-V', 'HMI:0V');
+  /* trạm đo AT-01 */
+  w('106', 'F6:ra', 'TA:1@t'); w('N', 'NB:N@b', 'TA:2@t'); w('PE', 'PEB:PE@b', 'TA:3@t'); w('SH', 'TA:SH@t', 'PEB:PE@b');
+  [['AD1', 'AI0'], ['AD1', 'C0'], ['AD1', 'AI1'], ['AD1', 'C1'], ['AD1', 'AI2'], ['AD1', 'C2'], ['AD1', 'AI3'], ['AD1', 'C3'], ['AD2', 'AI0'], ['AD2', 'C0']]
+    .forEach(([ad, t], i) => w('AT' + (Math.floor(i / 2) + 1) + (i % 2 ? '-' : '+'), `TA:${i + 4}@t`, `${ad}:${t}`));
+  w('24P', 'PLC:24V', 'AD1:24V+'); w('24P', 'AD1:24V+', 'AD2:24V+'); w('24P', 'AD2:24V+', 'AD3:24V+');
+  w('24M', 'PLC:0V', 'AD1:24V-'); w('24M', 'AD1:24V-', 'AD2:24V-'); w('24M', 'AD2:24V-', 'AD3:24V-');
+  ATP.forEach(([pin, net], i) => w(net, `TA:${TAN[i]}@b`, `AT01:${pin}`, { direct: 1, cable: i < 3 ? 'cáp W1 AT-01' : 'cáp W2 AT-01' }));
   w('RS232', 'PLC:COM1', 'HMI:PLC', { cable: 'cáp truyền thông Xinje' });
   ['PLC:C0', 'PLC:C1', 'PLC:C2', ...MOT.flatMap(m => [`SA${m.n}:23`, `K${m.n}:97`])].forEach(t => w('3', 'SB0:12', t));
   MOT.flatMap(m => [`K${m.n}:A2`, `HG${m.n}:2`, `HR${m.n}:2`]).forEach(t => w('N', 'NB:N@b', t));
@@ -983,7 +1079,12 @@ const FN = {
   sb: { 11: 'Thường đóng, mở khi nhấn', 12: 'Thường đóng, mở khi nhấn', 13: 'Thường mở, đóng khi nhấn', 14: 'Thường mở, đóng khi nhấn' },
   plc: plcFn,
   ps: { L: 'Vào 220V', N: 'Vào N', '+V': 'Ra +24V', '-V': 'Ra 0V' },
-  hmi: { '24V+': 'Nguồn +24V', '0V': 'Nguồn 0V', PLC: 'Cổng nối PLC' }
+  hmi: { '24V+': 'Nguồn +24V', '0V': 'Nguồn 0V', PLC: 'Cổng nối PLC' },
+  th: { 1: 'Vào: dây 105 sau F5', 2: 'Ra quạt: dây 105A (đóng khi tủ ≥ 35 °C)' },
+  fan: { L: 'Nguồn 220V qua thermostat', N: 'N', PE: 'Nối đất vỏ quạt' },
+  e4ad: { AI0: 'Kênh 0 · vào dòng 4–20 mA (+)', C0: 'Kênh 0 · chung (−)', AI1: 'Kênh 1 · (+)', C1: 'Kênh 1 · (−)', AI2: 'Kênh 2 · (+)', C2: 'Kênh 2 · (−)', AI3: 'Kênh 3 · (+)', C3: 'Kênh 3 · (−)', '24V+': 'Nguồn module +24V', '24V-': 'Nguồn module 0V' },
+  at01: { XT1: 'Nguồn 220V vào tủ đo', XT2: 'N', PE: 'PE tủ đo', XT11: 'pH (+)', XT12: 'pH (−)', XT13: 'Nhiệt độ (+)', XT14: 'Nhiệt độ (−)', XT15: 'Clo dư (+)', XT16: 'Clo dư (−)', XT17: 'Độ màu (+)', XT18: 'Độ màu (−)', XT19: 'TSS (+)', XT20: 'TSS (−)' },
+  TA: { 1: 'Dây 106 · nguồn tủ đo', 2: 'N tủ đo', 3: 'PE (cầu đấu PE kẹp ray)', 4: 'AT1+ pH', 5: 'AT1− pH', 6: 'AT2+ nhiệt độ', 7: 'AT2− nhiệt độ', 8: 'AT3+ clo dư', 9: 'AT3− clo dư', 10: 'AT4+ độ màu', 11: 'AT4− độ màu', 12: 'AT5+ TSS', 13: 'AT5− TSS', 14: 'Dự phòng (cặp 6 cáp W2)', 15: 'Dự phòng (cặp 6 cáp W2)', SH: 'Lưới chống nhiễu cáp W2 → thanh PE' }
 };
 const GL = { 3: 'dây 3 chung, nguồn điều khiển sau dừng khẩn', N: 'thanh N', PE: 'thanh PE', L1: 'pha L1 sau QF0', L2: 'pha L2 sau QF0', L3: 'pha L3 sau QF0', COM: 'COM chung ngõ vào PLC (0V)' };
 const GSRC = { 3: 'SB0:12', N: 'NB:N', PE: 'PEB:PE', L1: 'QF0:2/T1', L2: 'QF0:4/T2', L3: 'QF0:6/T3', COM: 'PLC:COM' };
@@ -999,7 +1100,7 @@ function termsOf(L, id) {
     return { t, to };
   });
 }
-const tLab = (d, t) => (t.lab || t.n) + (d.kind === 'tb' ? (t.s === 't' ? ' (phía phao)' : ' (phía trong tủ)') : '');
+const tLab = (d, t) => (t.lab || t.n) + (d.id === 'TA' ? (t.s === 't' ? ' (phía trong tủ)' : ' (phía tủ đo)') : d.kind === 'tb' ? (t.s === 't' ? ' (phía phao)' : ' (phía trong tủ)') : '');
 let devGAll = {};
 function focusDev(id) {
   const V = VIEWS.all;
@@ -1036,18 +1137,25 @@ const PATHS = {
   SB0: '11-12 thường đóng: dây 2 qua thành dây 3, nhấn là cắt cứng mọi contactor, không chờ PLC. 13-14 thường mở, đóng khi nhấn: nối COM vào X3 để PLC biết đang dừng khẩn và hiện trên màn.',
   PLC: 'Nguồn 220V lấy sau F5 (dây 105), trước dừng khẩn, nên nhấn dừng khẩn PLC vẫn chạy và màn vẫn báo lỗi. Ngõ vào: COM là chung 0V, mỗi tiếp điểm khô nối giữa COM và một chân X (kiểu NPN, dùng nguồn 24V trong PLC). Ngõ ra rơ le: chân chung C0, C1, C2 nhận dây 3; Y đóng thì dây 3 ra dây n0 tới khối 33-34 của công tắc motor đó. Cổng COM1 nối màn hình. Còn trống X33 và Y13–Y23 để dự phòng.',
   PS1: 'Nguồn 24VDC riêng cho màn hình. Đầu vào L, N lấy dây 105 sau F5 và thanh N. +V, -V ra 2 chân nguồn của màn TG765.',
-  HMI: 'Màn hình gắn trên cửa tủ. Nguồn 24VDC từ PS1. Cổng PLC của màn nối cổng COM1 của PLC bằng cáp truyền thông Xinje. Trên màn: xem trạng thái, cài thời gian luân phiên, lịch bơm bùn, lịch khuấy, xem giờ chạy và bấm Reset lỗi.'
+  HMI: 'Màn hình gắn trên cửa tủ. Nguồn 24VDC từ PS1. Cổng PLC của màn nối cổng COM1 của PLC bằng cáp truyền thông Xinje. Trên màn: xem trạng thái, cài thời gian luân phiên, lịch bơm bùn, lịch khuấy, xem giờ chạy và bấm Reset lỗi.',
+  TH1: 'Thermostat làm mát KTS 011, tiếp điểm thường hở, gắn ray ở hàng trên. Dây 105 từ F5 vào chân 1; tủ nóng tới 35 °C thì đóng, chân 2 ra dây 105A sang quạt. Nguội khoảng 28 °C mới mở lại nên quạt không bật tắt liên tục.',
+  FAN: 'Quạt hút ở hông trên bên phải, cửa gió có lọc ở hông dưới. Chỉ chạy khi TH1 đóng. Vỏ quạt kim loại nối PE về thanh PE.',
+  AD1: 'Module analog thứ nhất, cắm cáp mở rộng vào PLC. 4 kênh dòng 4–20 mA: pH, nhiệt độ, clo dư, độ màu từ cầu đấu TA:4–11. Nguồn 24V lấy từ chân 24V, 0V của PLC (Xinje khuyên dùng nguồn này để chống nhiễu).',
+  TA: 'Ranh giới giữa tủ PLC và tủ đo AT-01. Phía dưới: cáp W1 (nguồn 220V, N, PE) và cáp W2 (5 cặp tín hiệu + 1 cặp dự phòng, có lưới). Phía trên: dây 106 từ F6, N từ nhóm TN, dây tín hiệu sang AD1, AD2. Lưới W2 nối đất ở TA:SH, đầu phía tủ đo cắt bỏ.',
+  AT01: 'Tủ đo đặt ở điểm cuối đầu ra. Lấy 220V qua F6 (dây 106), trước dừng khẩn nên nhấn dừng khẩn vẫn đo. 4 bộ đo xuất 5 tín hiệu 4–20 mA chủ động (tự cấp dòng), đi về TA. Chi tiết trong tủ đo xem bản vẽ AT-01.'
 };
 const FR = [['LS1', 'Phao hố gom', 'phao cáp nghiêng 3 dây'], ['LS2', 'Phao bể điều hòa', 'phao cáp nghiêng 3 dây'], ['LS3', 'Phao bể khử trùng', 'phao cáp nghiêng 3 dây'], ['TF', 'Cầu đấu phao', 'cầu đấu gắn ray 2,5 mm²'],
   ['KP', 'Rơ le bảo vệ pha', 'Schneider RM22TR33'], ['SB0', 'Nút dừng khẩn', 'Nấm đỏ phi 22, 1NC + 1NO'],
   ['PLC', 'PLC Xinje XD3-48R-E', '28 vào NPN 24V · 20 ra rơ le · nguồn 220V · nhóm chân chung ngõ ra theo nhãn trên PLC (Ước đoán)'],
-  ['PS1', 'Nguồn 24V', 'Mean Well HDR-30-24 (24V 1,5A)'], ['HMI', 'Màn hình Xinje TG765', '7 inch · 24VDC']];
+  ['PS1', 'Nguồn 24V', 'Mean Well HDR-30-24 (24V 1,5A)'], ['HMI', 'Màn hình Xinje TG765', '7 inch · 24VDC'],
+  ['TH1', 'Thermostat quạt', 'KTS 011 · thường hở · đặt 35 °C'], ['FAN', 'Quạt hút tủ', '220V · ≥ 210 m³/h · có lọc'],
+  ['AD1', 'Module analog 1', 'Xinje XD-E4AD · 4 kênh 4–20 mA'], ['TA', 'Cầu đấu trạm đo', '16 cầu đấu 2,5 mm² (cái số 3 là PE)'], ['AT01', 'Tủ đo AT-01', '4 bộ đo · 5 tín hiệu 4–20 mA · nguồn 220V qua F6']];
 const frBox = $('frList');
 FR.forEach(([id, name, model]) => {
   const d = LALL.D[id];
   const card = document.createElement('article');
   card.className = 'frcard';
-  const fn = FN[d.kind] || {};
+  const fn = FN[id] || FN[d.kind] || {};
   const list = termsOf(LALL, id);
   const body = list.map(({ t, to }) => {
     const f = fn[t.n] || '';
@@ -1102,15 +1210,15 @@ fillList();
 const m2 = byId('P2A');
 const CARDS = [
   { t: 'CB tổng QF0', s: 'LS ABN53c 3P 30A · bảo vệ ngắn mạch duy nhất của tủ', dev: () => fCB(), rows: [
-    ['1/L1 3/L2 5/L3', 'Đầu vào', 'Cáp nguồn L1 L2 L3'], ['2/T1 4/T2 6/T3', 'Đầu ra', `Thanh cái L1 L2 L3 → K1…K${MOT.length}, F1…F5`]] },
-  { t: 'Cầu chì F1–F5', s: 'Ống 10×38 mm + đế', dev: () => fFuse('F4', '6A'), rows: [
-    ['vào', 'Đầu trên', 'F1, F4, F5: L1 · F2: L2 · F3: L3'], ['ra', 'Đầu dưới', 'F1–F3 (2A): dây 101–103 → đèn pha, KP · F4 (6A): dây 1 → KP 11 · F5 (2A): dây 105 → PLC, nguồn 24V PS1, quạt']] },
+    ['1/L1 3/L2 5/L3', 'Đầu vào', 'Cáp nguồn L1 L2 L3'], ['2/T1 4/T2 6/T3', 'Đầu ra', `Cầu đấu TB L1 L2 L3 → K1…K${MOT.length}, F1…F6`]] },
+  { t: 'Cầu chì F1–F6', s: 'Ống 10×38 mm + đế', dev: () => fFuse('F4', '6A'), rows: [
+    ['vào', 'Đầu trên', 'F1, F4, F5, F6: L1 · F2: L2 · F3: L3'], ['ra', 'Đầu dưới', 'F1–F3 (2A): dây 101–103 → đèn pha, KP · F4 (6A): dây 1 → KP 11 · F5 (2A): dây 105 → PLC, nguồn 24V PS1, thermostat TH1 → quạt · F6 (2A): dây 106 → TA:1 → tủ đo AT-01']] },
   { t: 'PLC Xinje XD3-48R-E', s: 'Nguồn 220V · 28 vào NPN 24V · 20 ra rơ le · hình dưới chỉ vẽ các chân của bơm điều hòa A', dev: () => fPLCm(m2), rows: [
     ['L, N', 'Nguồn 220VAC', 'Dây 105 (F5), N · lấy trước dừng khẩn'], ['COM', 'Chung ngõ vào (0V)', 'Tới chân 13 của các công tắc, chân 13 phụ của contactor, KP 21, SB0 13, TF 1 và 3'],
     ['X0, X1, X32', 'Phao LS1, LS2, LS3', 'TF:2, TF:4, TF:6'], ['X2', 'Pha tốt', 'KP 24'], ['X3', 'Đang dừng khẩn', 'SB0 14'],
     ['X4–X14, X26, X27', 'Công tắc SA1–SA9, SA10, SA11 ở Tự động', 'Chân 14 của từng công tắc (bỏ X8, X9 vì đánh số bát phân)'], ['X15–X25, X30, X31', 'Contactor K1–K9, K10, K11 đã hút', 'Chân 14 phụ của từng contactor'],
     ['C0, C1, C2', 'Chung ngõ ra', 'Dây 3 · C0: Y0–Y3, C1: Y4–Y7, C2: Y10–Y13 (Ước đoán, xem nhãn trên PLC)'], ['Y0–Y12', 'Ngõ ra rơ le', 'Dây n0 (10, 20 … 90, 200, 210) → chân 33 của công tắc SA1–SA11'],
-    ['COM1', 'Cổng RS232', 'Cáp truyền thông tới màn TG765'], ['X33, Y13–Y23', 'Dự phòng', 'Để trống']] },
+    ['COM1', 'Cổng RS232', 'Cáp truyền thông tới màn TG765'], ['24V, 0V', 'Nguồn cảm biến 24V ra', 'AD1 → AD2 → AD3 chân 24V+, 24V− (mỗi module khoảng 13–17 mA theo bảng công suất Xinje; thông số nguồn ghi tối đa 150 mA)'], ['X33, Y13–Y23', 'Dự phòng', 'Để trống']] },
   { t: 'Nguồn 24V PS1', s: 'Mean Well HDR-30-24 · gắn ray · chỉ nuôi màn hình', dev: () => fPS(), rows: [
     ['L, N', 'Vào 220VAC', 'Dây 105 (F5), N'], ['+V, -V', 'Ra 24VDC', 'Màn TG765 chân 24V+, 0V']] },
   { t: 'Màn hình Xinje TG765', s: 'TouchWin 7 inch · nguồn 24VDC · lập trình bằng phần mềm TouchWin', dev: () => fHMI(true), rows: [
@@ -1135,8 +1243,14 @@ const CARDS = [
   { t: 'Phao điện LS1, LS2, LS3', s: 'Phao cáp nghiêng có quả đối trọng, 3 dây (thường đen = chung, nâu = đóng khi phao nổi, xanh = đóng khi phao chìm; Ước đoán). Đo trước khi đấu: kẹp đồng hồ vào 2 dây, nâng phao lên, cặp nào thông là chung + đóng khi nổi. Dùng cặp này, dây còn lại bọc cách điện. Khoảng bật–tắt chỉnh bằng đoạn cáp từ đối trọng tới phao.', dev: () => fFloat('LS2', () => false), rows: [
     ['COM', 'Dây chung', 'TF:1 (LS1), TF:3 (LS2), TF:5 (LS3) ← COM của PLC'], ['NO', 'Đóng khi phao nổi lên', 'TF:2 → X0 (LS1), TF:4 → X1 (LS2), TF:6 → X32 (LS3)'], ['NC', 'Đóng khi phao chìm', 'Bọc cách điện, để trống']] },
   { t: 'Cầu đấu TB, TN, TC, TM, TF', s: 'Cầu đấu gắn ray 2,5 mm² + thanh nối · đặt tên T… để khỏi lẫn với chân X của PLC', dev: () => fTB('TM', 'TM · ra motor', ['U', 'V', 'W', 'PE'], [20, 46, 72, 100]), rows: [
-    ['TB / TN / TC', 'Thanh cái và cầu đấu chung', 'L1 L2 L3, dây 3, N, PE, COM'], ['TM', 'Ra motor', 'U V W PE cho từng motor (U1…U11, …)'], ['TF', 'Ra phao', '1-2 phao LS1 · 3-4 phao LS2 · 5-6 phao LS3']] },
-  { t: 'Quạt hút tủ (có lọc, chụp mưa)', s: '204 × 204 mm, 220VAC, lưu lượng ghi ≥ 200 m³/h · đặt hông trên, cửa gió lọc ở hông dưới · nên nối thermostat 35 °C nối tiếp dây L (105 → thermostat → quạt)', dev: () => fFan(), rows: [['L, N', 'Nguồn', 'Dây 105 (F5), N · qua thermostat nếu có']] }
+    ['TB / TN / TC', 'Thanh cái và cầu đấu chung', 'L1 L2 L3, dây 3, N, PE, COM'], ['TM', 'Ra motor', 'U V W PE cho từng motor (U1…U11, …)'], ['TF', 'Ra phao', '1-2 phao LS1 · 3-4 phao LS2 · 5-6 phao LS3'],
+    ['TA', 'Ra tủ đo AT-01', '1 dây 106 · 2 N · 3 PE · 4–13 tín hiệu AT1±…AT5± · 14–15 dự phòng · SH lưới']] },
+  { t: 'Thermostat TH1', s: 'KTS 011 (tiếp điểm thường hở, đóng khi nóng) · gắn ray · đặt 35 °C', dev: () => fTH(), rows: [
+    ['1', 'Vào', 'Dây 105 sau F5'], ['2', 'Ra', 'Dây 105A → quạt chân L']] },
+  { t: 'Module analog XD-E4AD (AD1, AD2, AD3)', s: 'Xinje · 4 kênh dòng/áp · 63 × 108 × 89,9 mm · cắm cáp mở rộng nối tiếp từ PLC · vị trí chân theo nhãn in trên module', dev: () => fE4AD('AD1', 't', 'pH, nhiệt, clo, màu'), rows: [
+    ['AI0–AI3 / C0–C3', 'Vào dòng 4–20 mA (+ / −)', 'AD1: TA:4–11 (pH, nhiệt độ, clo dư, màu) · AD2 kênh 0: TA:12–13 (TSS) · còn lại dự phòng'],
+    ['24V+, 24V−', 'Nguồn module', 'Chân 24V, 0V của PLC, nối tiếp AD1 → AD2 → AD3']] },
+  { t: 'Quạt hút tủ (có lọc, chụp mưa)', s: '220VAC, lưu lượng ghi ≥ 210 m³/h (tính cho vỏ 1200 × 600 × 350, có lọc) · đặt hông trên, cửa gió lọc ở hông dưới · chạy qua thermostat TH1', dev: () => fFan(), rows: [['L', 'Nguồn', 'Dây 105A từ TH1:2'], ['N', 'Về', 'Thanh N (nhóm TN)'], ['PE', 'Nối đất vỏ', 'Thanh PE']] }
 ];
 const grid = $('pinGrid');
 CARDS.forEach(c => {

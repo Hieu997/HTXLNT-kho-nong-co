@@ -10,6 +10,8 @@
     DTS: { t: 'Timer tuần DTS-100', w: 72, h: 90, d: 65, c: 'u', src: 'Chưa có bản vẽ, giả định loại gắn ray 4 module' },
     PLC: { t: 'PLC Xinje XD3-48R-E', w: 177.2, h: 100, d: 85, c: 'k', src: 'Sổ tay phần cứng XD: dài 177,2, lỗ bắt cách 166,2; cao và sâu ước đoán' },
     PS: { t: 'Nguồn 24V HDR-30-24', w: 35, h: 90, d: 55, c: 'k', src: 'Mean Well HDR-30: 35×90×54,5' },
+    E4AD: { t: 'Module analog Xinje XD-E4AD', w: 63, h: 108, d: 89.9, c: 'c', src: 'Sổ tay module mở rộng XD: 63×108×89,9; nguồn 24VDC' },
+    TH: { t: 'Thermostat làm mát KTS 011 (thường hở, nóng thì đóng)', w: 33, h: 60, d: 43, c: 'k', src: 'Loại KTS 011 gắn ray: 60×33×43' },
     K: { t: 'Contactor MC-9b + rơ le nhiệt MT-32', w: 45, h: 135, d: 90, c: 'c', src: 'LS: MC-9b 45×73,5×87,4 · MT-32 45×75×90; ghép thẳng cao khoảng 135' },
     UA: { t: 'Tiếp điểm phụ UA-1 gắn hông', w: 9.5, h: 73, d: 70, c: 'u', src: 'Ước đoán' },
     TB: { t: 'Cầu đấu 2,5 mm²', w: 5.2, h: 50, d: 45, c: 'k', src: 'Bước 5,2 mm như loại UK 2,5' },
@@ -40,11 +42,14 @@
     },
     plc: {
       id: 'plc', name: 'Bản PLC', tb: 78, pe: 13, hmi: true,
+      /* vỏ đã mua 1200 × 600 × 350: tấm gắn chật, cho phép mỗi hàng đầy tới 96 %, khe máng 10 mm */
+      fixed: [1200, 600, 350], gap: 10, fillMax: 0.96,
       rows: [
-        { t: 'Bảo vệ, PLC, nguồn 24V', h: 130, g: [['QF0', 1, ['QF0']], ['F', 5, ['F1', 'F2', 'F3', 'F4', 'F5']], ['KP', 1, ['KP']], ['PLC', 1, ['PLC']], ['PS', 1, ['PS1']]] },
-        { t: 'Contactor + rơ le nhiệt', h: 135, g: [['K', 11, KS]] },
-        { t: 'Cầu đấu chung TB · TN · TC và cầu đấu phao TF', h: 60, g: [['TS', 45, 'TB · TN · TC · TF', 2]] },
-        { t: 'Cầu đấu ra motor TM', h: 60, g: [['TS', 33, 'TM · U V W', 11]] }
+        { t: 'Bảo vệ, nguồn 24V, thermostat quạt', h: 130, g: [['QF0', 1, ['QF0']], ['F', 6, ['F1', 'F2', 'F3', 'F4', 'F5', 'F6']], ['KP', 1, ['KP']], ['PS', 1, ['PS1']], ['TH', 1, ['TH1']]] },
+        { t: 'PLC + 3 module analog XD-E4AD', h: 110, g: [['PLC', 1, ['PLC']], ['E4AD', 3, ['AD1', 'AD2', 'AD3']]] },
+        { t: 'Contactor + rơ le nhiệt K1–K6, cầu đấu trạm đo TA', h: 135, g: [['K', 6, KS.slice(0, 6)], ['TS', 15, 'TA · trạm đo AT-01', 1]] },
+        { t: 'Contactor + rơ le nhiệt K7–K11, cầu đấu phao TF, cầu đấu điều khiển TC', h: 135, g: [['K', 5, KS.slice(6)], ['TS', 6, 'TF · phao'], ['TS', 9, 'TC · dây 3, COM']] },
+        { t: 'Cầu đấu chung TB · TN và cầu đấu ra motor TM', h: 60, g: [['TS', 27, 'TB · TN', 2], ['TS', 33, 'TM · U V W', 11]] }
       ]
     }
   };
@@ -78,17 +83,17 @@
     bendMin: 30         // dư tối thiểu để gọi là "thoải mái"
   };
 
-  const CANDS = [[800, 600, 300], [800, 800, 350], [900, 800, 350], [900, 800, 400], [1000, 700, 400], [1000, 800, 350], [1000, 800, 400], [1200, 800, 400]];
+  const CANDS = [[1200, 600, 350], [800, 600, 300], [800, 800, 350], [900, 800, 350], [900, 800, 400], [1000, 700, 400], [1000, 800, 350], [1000, 800, 400], [1200, 800, 400]];
 
   /* nhiệt tỏa bên trong (W), ước đoán theo số máy chạy cùng lúc nhiều nhất là 8 */
   const HEAT = {
     common: [['Cuộn hút 8 contactor đang hút (2,5 W/cái)', 20], ['Rơ le nhiệt 8 motor đang chạy (1,5 W/cái)', 12], ['CB tổng QF0 ở khoảng 17 A', 3], ['5 cầu chì', 2.5], ['Rơ le bảo vệ pha KP', 2], ['Đèn LED trên cửa trong (3 đèn pha + 8 đèn chạy)', 5.5], ['Dây dẫn, cầu đấu', 5]],
     rl: [['3 rơ le phao MY2N', 2.7], ['2 timer đôi H3CR-F8', 4], ['2 timer tuần DTS-100', 2]],
-    plc: [['PLC XD3-48R-E', 12], ['Màn TG765 (phần nằm trong tủ)', 5], ['Hao phí nguồn 24V', 3.5]]
+    plc: [['PLC XD3-48R-E', 12], ['3 module analog XD-E4AD (1 W/cái)', 3], ['Màn TG765 (phần nằm trong tủ)', 5], ['Hao phí nguồn 24V', 3.5]]
   };
   const TEMP = { amb: 38, sun: 200, rl: { max: 50, why: 'timer tuần, timer đôi chịu tới khoảng 50–55 °C' }, plc: { max: 45, why: 'màn TG765 chịu tới 50 °C, chừa 5 °C' } };
 
-  const DUCT = { glands: [['M25', 1, 'Cáp nguồn vào 4×6 mm²'], ['M20', 11, 'Cáp 11 motor 4×1,5–2,5 mm²'], ['M16', 3, 'Cáp 3 phao'], ['M16', 1, 'Dây tiếp địa'], ['M20', 3, 'Dự phòng']] };
+  const DUCT = { glands: [['M25', 1, 'Cáp nguồn vào 4×6 mm²'], ['M20', 11, 'Cáp 11 motor CVV 4×2,5 mm²'], ['M16', 3, 'Cáp 3 phao'], ['M16', 1, 'Dây tiếp địa'], ['M20', 1, 'Cáp nguồn tủ đo AT-01 CVV 3×1,5 mm²'], ['M20', 1, 'Cáp tín hiệu AT-01 6 cặp chống nhiễu'], ['M20', 1, 'Dự phòng']] };
 
   G.TU = { DEV, MOT, VER, RULE, CANDS, HEAT, TEMP, DUCT };
 })(typeof window !== 'undefined' ? window : globalThis);

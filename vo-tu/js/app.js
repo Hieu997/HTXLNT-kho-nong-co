@@ -3,7 +3,8 @@
   const $ = id => document.getElementById(id);
   const E = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const CONF = { c: 'Chắc chắn', k: 'Có khả năng cao', u: 'Ước đoán' };
-  const best = v => C.cands(v).find(c => c.ok && !c.depthTight);
+  /* bản có vỏ đã mua (VER.fixed) thì dùng đúng vỏ đó, không thì chọn vỏ nhỏ nhất đạt */
+  const best = v => VER[v].fixed ? C.check(v, ...VER[v].fixed) : C.cands(v).find(c => c.ok && !c.depthTight);
 
   let ver = 'plc';
   try { const s = localStorage.getItem('tu2lop.ver'); if (s === 'rl' || s === 'plc') ver = s; } catch (e) { }
@@ -17,7 +18,7 @@
     return ['no', 'Không đạt'];
   }
   const plateTxt = c => c.p.ok ? `✓ ${c.p.n} hàng ray, đầy nhất ${Math.round(c.p.fill * 100)} %` :
-    c.p.fill > R.fillMax ? `✗ hàng dài nhất đầy ${Math.round(c.p.fill * 100)} %` : `✗ thiếu ${Math.round(c.p.sh - c.p.lim)} mm chiều cao`;
+    c.p.fill > c.p.fmax ? `✗ hàng dài nhất đầy ${Math.round(c.p.fill * 100)} %` : `✗ thiếu ${Math.round(c.p.sh - c.p.lim)} mm chiều cao`;
   const doorTxt = c => !c.d.okW ? `✗ khối motor chỉ rộng ${c.d.P} mm` : !c.d.okH ? `✗ công tắc thấp nhất cách nền ${Math.round(c.d.gLow)} mm` : `✓ công tắc thấp nhất ${Math.round(c.d.gLow)} mm`;
   const depTxt = c => c.spare < 0 ? `✗ thiếu ${vn(-c.spare)} mm` : c.depthTight ? `sát, dư ${vn(c.spare)} mm` : `✓ dư ${vn(c.spare)} mm`;
 
@@ -70,6 +71,7 @@
     /* cánh trong */
     $('innFig').innerHTML = D.inner(ver, H, W);
     const d = c.d, n22 = 3 + 33 + (d.spare ? d.spare.length : 0);
+    $('innH').textContent = `Cánh trong: 11 khối motor xếp ${d.per} khối mỗi hàng × ${d.nRow} hàng`;
     $('innLead').textContent = (v.hmi ? 'Màn TG765 ở trên cùng, 3 đèn pha bên trái màn, 2 lỗ dự phòng bên phải. ' : '3 đèn pha ở trên cùng. ') +
       `Mỗi khối motor rộng ${d.P} mm: bảng tên, đèn xanh Chạy, đèn đỏ Lỗi, công tắc Tự động – 0 – Tay.`;
     $('innNotes').innerHTML = [

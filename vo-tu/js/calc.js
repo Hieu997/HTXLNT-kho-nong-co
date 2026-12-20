@@ -36,7 +36,8 @@
     return rows.slice(0, -2).concat([{ t: a.t + ' + ' + b.t.toLowerCase(), h: Math.max(a.h, b.h), g: a.g.concat(b.g) }]);
   }
 
-  function stackH(rows) { return 15 + R.topDuct + R.gap + rows.reduce((s, r) => s + r.h, 0) + (rows.length - 1) * (2 * R.gap + R.hDuct); }
+  const gapOf = ver => VER[ver].gap != null ? VER[ver].gap : R.gap;
+  function stackH(rows, gap) { return 15 + R.topDuct + gap + rows.reduce((s, r) => s + r.h, 0) + (rows.length - 1) * (2 * gap + R.hDuct); }
 
   /* tấm gắn thiết bị cho vỏ H × W */
   function plate(ver, H, W) {
@@ -44,22 +45,23 @@
     const L = pw - 2 * (R.vDuct + R.gapDev);
     const lim = ph - (R.tbBase - R.plateIn / 2);
     const tries = [VER[ver].rows, mergeLast(VER[ver].rows)];
+    const gap = gapOf(ver), fmax = VER[ver].fillMax || R.fillMax;
     let best = null;
     for (const rows of tries) {
       const lay = rows.map(rowLayout);
       const fill = Math.max(...lay.map(l => l.w / L));
-      const sh = stackH(rows);
-      const ok = fill <= R.fillMax && sh <= lim;
-      const res = { rows: lay, n: rows.length, fill, sh, lim, L, pw, ph, ok };
+      const sh = stackH(rows, gap);
+      const ok = fill <= fmax && sh <= lim;
+      const res = { rows: lay, n: rows.length, fill, fmax, gap, sh, lim, L, pw, ph, ok };
       if (ok) { best = res; break; }
       if (!best) best = res;
     }
     /* toạ độ y từng hàng và máng ngang */
     let y = 15;
     const ducts = [{ y, h: R.topDuct }];
-    y += R.topDuct + R.gap;
+    y += R.topDuct + gap;
     best.rows.forEach((r, i) => {
-      if (i) { y += R.gap; ducts.push({ y, h: R.hDuct }); y += R.hDuct + R.gap; }
+      if (i) { y += gap; ducts.push({ y, h: R.hDuct }); y += R.hDuct + gap; }
       r.y = y; y += r.h;
     });
     best.railX = R.vDuct + R.gapDev;
@@ -71,9 +73,14 @@
   function door(ver, H, W) {
     const v = VER[ver];
     const wi = W - 2 * R.innerIn, hi = H - 2 * R.innerIn;
-    const P = Math.min(110, Math.floor((wi - 2 * R.doorMargin) / 6));
-    const x0 = (wi - 6 * P) / 2;
-    const out = { wi, hi, P, name: { x: wi / 2, y: 30 }, lamps: [], blocks: [] };
+    const nM = G.TU.MOT.length;
+    /* số khối motor mỗi hàng: 6 nếu cánh đủ rộng, không thì ít hơn để bước khối ≥ pitchMin */
+    let per = 6;
+    while (per > 2 && Math.floor((wi - 2 * R.doorMargin) / per) < R.pitchMin) per--;
+    const nRow = Math.ceil(nM / per);
+    const P = Math.min(110, Math.floor((wi - 2 * R.doorMargin) / per));
+    const x0 = (wi - per * P) / 2;
+    const out = { wi, hi, P, per, nRow, name: { x: wi / 2, y: 30 }, lamps: [], blocks: [] };
     let yA;
     if (v.hmi) {
       const hx = (wi - DEV.HMI.w) / 2, hy = 85;
@@ -86,11 +93,11 @@
       yA = 150;
     }
     G.TU.MOT.forEach((m, i) => {
-      const row = i < 6 ? 0 : 1, col = i < 6 ? i : i - 6;
+      const row = Math.floor(i / per), col = i % per;
       out.blocks.push({ m, x: x0 + P * (col + 0.5), y: yA + row * 155 });
     });
-    out.bottom = yA + 155 + 140;
-    out.lowCtl = yA + 155 + 120;                 // tâm công tắc thấp nhất
+    out.bottom = yA + (nRow - 1) * 155 + 140;
+    out.lowCtl = yA + (nRow - 1) * 155 + 120;    // tâm công tắc thấp nhất
     out.topCtl = v.hmi ? out.hmi.y : yA + 46;    // mép trên màn hoặc đèn cao nhất
     /* cao độ so với nền */
     const top = R.plinth + H - R.innerIn;

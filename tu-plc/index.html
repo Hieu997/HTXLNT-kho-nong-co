@@ -67,6 +67,11 @@
     <label class="sw warn"><input type="checkbox" id="swL3"> Mất pha L3</label>
     <label class="sw warn"><input type="checkbox" id="swSeq"> Sai thứ tự pha</label>
     <label class="sw warn"><input type="checkbox" id="swF5"> Cầu chì F5 đứt (PLC, màn mất nguồn)</label>
+    <label class="sw warn"><input type="checkbox" id="swF6"> Cầu chì F6 đứt (tủ đo AT-01 mất nguồn)</label>
+    <label class="fld col">Nhiệt độ trong tủ <b id="tTuTx">32 °C</b>
+      <input type="range" id="tTu" min="20" max="60" step="1" value="32">
+    </label>
+    <p class="small" id="fanTx">Thermostat TH1 cài 35 °C: dưới 35 °C quạt nghỉ.</p>
     <label class="sw warn"><input type="checkbox" id="swCom"> Đứt cáp màn – PLC</label>
     <label class="sw warn"><input type="checkbox" id="swStk"> Phao LS1 kẹt ở mức cao</label>
     <label class="sw warn"><input type="checkbox" id="swStk3"> Phao LS3 (bể khử trùng) kẹt ở mức cao</label>
@@ -85,13 +90,19 @@
   </aside>
 </main>
 
+<section class="band dd" id="duong-dien">
+  <h2>Đường dòng điện</h2>
+  <p class="lead">Chọn một mạch để xem dòng điện đi qua từng chặng, theo đúng trạng thái đang mô phỏng ở bảng bên trên: chặng có điện tô xanh, chỗ bị hở tô đỏ kèm lý do, phía sau chỗ hở tô xám. Thử bật Mất pha L3, Dừng khẩn, F5, F6 đứt, quá tải, kéo nhiệt độ tủ lên 35 °C để thấy quạt chạy. Các bản vẽ bên dưới cũng tô màu dây có điện theo cùng trạng thái.</p>
+  <div id="ddBox"></div>
+</section>
+
 <section class="band dwg">
   <h2>Bản vẽ</h2>
   <p class="lead">Dây có điện tô màu (đỏ: 220V điều khiển, xanh dương: tín hiệu 24V về PLC, màu pha: động lực), dây không có điện màu xám. Tiếp điểm đang đóng có vạch xanh lá ở giữa. Số nhỏ cạnh dây là số dây để đánh ống lồng.</p>
   <h3>1 · Mạch động lực</h3>
   <div class="scroll paper"><svg id="dPow" viewBox="0 0 1200 600" role="img" aria-label="Bản vẽ mạch động lực 11 motor"></svg></div>
   <h3>2 · Nguồn, bảo vệ pha, PLC, nguồn 24V, màn hình</h3>
-  <div class="scroll paper"><svg id="dSup" viewBox="0 0 1200 430" role="img" aria-label="Bản vẽ nguồn, PLC và màn hình"></svg></div>
+  <div class="scroll paper"><svg id="dSup" viewBox="0 0 1200 560" role="img" aria-label="Bản vẽ nguồn, PLC và màn hình"></svg></div>
   <h3>3 · Mạch 220V ngõ ra: PLC → công tắc → contactor</h3>
   <div class="scroll paper"><svg id="dLad" viewBox="0 0 1200 1600" role="img" aria-label="Bản vẽ mạch 220V ngõ ra dạng thang"></svg></div>
   <h3>4 · Ngõ vào PLC 24V</h3>
@@ -328,7 +339,7 @@
 
 <section class="band route" id="di-day">
   <h2>Đi dây trong tủ</h2>
-  <p class="lead">Từng sợi dây vẽ đúng chỗ trên tấm gắn và mặt sau cánh trong, theo tỉ lệ mm của vỏ 1000 × 800 × 400: ra khỏi chân thiết bị, chui vào máng nào, đi tới chân nào. Nhãn ở mỗi chân ghi số dây, cỡ dây (mm²) và đầu bên kia. Dây phân phối về các nhóm cầu đấu có cầu nối răng lược ở hàng 3: TB (L1 L2 L3 sau QF0), TN (N), TC (dây 3, COM), TF (phao). Thiết bị trên cánh trong nối tiếp nhau ngay trên cửa, nên mỗi số dây chỉ có 1 sợi qua bó dây bản lề. Bấm vào dây hoặc nhãn để xem dây đó đi đâu.</p>
+  <p class="lead">Từng sợi dây vẽ đúng chỗ trên tấm gắn và mặt sau cánh trong, theo tỉ lệ mm của vỏ đã mua 1200 × 600 × 350 (5 hàng ray H1–H5): ra khỏi chân thiết bị, chui vào máng nào, đi tới chân nào. Nhãn ở mỗi chân ghi số dây, cỡ dây (mm²) và đầu bên kia. Dây phân phối về các nhóm cầu đấu có cầu nối răng lược: TB (L1 L2 L3 sau QF0), TN (N) ở hàng H5; TC (dây 3, COM) và TF (phao) ở hàng H4; TA (trạm đo AT-01) ở hàng H3. Thiết bị trên cánh trong nối tiếp nhau ngay trên cửa, nên mỗi số dây chỉ có 1 sợi qua bó dây bản lề. Bấm vào dây hoặc nhãn để xem dây đó đi đâu.</p>
   <div class="wl-bar" id="rtZoom" role="group" aria-label="Thu phóng bản vẽ đi dây">
     <button type="button" class="zb" data-z="fit" aria-pressed="false">Vừa khung</button>
     <button type="button" class="zb" data-z="2" aria-pressed="true">2×</button>
@@ -336,7 +347,7 @@
   </div>
   <div class="wcap" id="rtCap" aria-live="polite"></div>
   <div id="rtFig">
-    <div class="scroll paper" id="rtWrapP"><svg id="rtPlate" viewBox="0 0 800 1000" role="img" aria-label="Đi dây trên tấm gắn thiết bị"></svg></div>
+    <div class="scroll paper" id="rtWrapP"><svg id="rtPlate" viewBox="0 0 600 1200" role="img" aria-label="Đi dây trên tấm gắn thiết bị"></svg></div>
     <div class="scroll paper" id="rtWrapD"><svg id="rtDoor" viewBox="0 0 800 1000" role="img" aria-label="Đi dây trên mặt sau cánh trong"></svg></div>
   </div>
   <p class="small" id="rtCount"></p>
@@ -349,11 +360,13 @@
     <li><b>Dây điều khiển 1,0 mm².</b> Đi dây 3 và N trước, rồi từng mạch motor. Mỗi lỗ chân thiết bị tối đa 2 dây; 2 dây chung 1 lỗ cầu đấu thì bấm cos pin đôi. Dây 24V 0,5 mm² đi sau cùng, gom về 1 phía máng, cách xa dây 220V.</li>
     <li><b>Bó dây sang cánh trong.</b> Các dây ra cửa đi lên máng đứng trái tới điểm ra cửa, luồn ống ruột gà, chừa vòng đủ mở cánh hết cỡ, kẹp chặt 2 đầu ống. Trên cánh, dây 3, N, COM nối tiếp từ công tắc, đèn này sang cái kế như hình, chỉ 1 sợi mỗi số đi qua bản lề.</li>
     <li><b>Dừng khẩn trên cánh ngoài.</b> Dây SB0 đi ống mềm riêng qua bản lề cánh ngoài.</li>
-    <li><b>Cáp hiện trường.</b> Cáp motor CVV 4×1,5 vào đầu dưới cầu đấu TM, lõi PE vào cầu đấu PE kế bên. Cáp phao lên máng đứng trái, vào đầu dưới cầu đấu TF.</li>
+    <li><b>Cáp hiện trường.</b> Cáp motor CVV 4×2,5 vào đầu dưới cầu đấu TM, lõi PE vào cầu đấu PE kế bên. Cáp phao lên máng đứng trái, vào đầu dưới cầu đấu TF. Hai cáp tủ đo AT-01 (W1 nguồn, W2 tín hiệu có lưới) vào ốc siết đáy bên phải, đi riêng máng đứng phải lên đầu dưới cầu đấu TA; lưới W2 vào TA:SH, đầu phía tủ đo cắt bỏ.</li>
+    <li><b>Dây tín hiệu analog.</b> TA:4–13 lên AD1, AD2 bằng dây xoắn đôi 0,5 mm² (+ xanh dương, − xám), đi đoạn ngắn trong máng MN2 ở mép phải, buộc thành bó riêng, không bó chung dây 220V. 24V cho 3 module lấy từ chân 24V, 0V của PLC, nối tiếp AD1 → AD2 → AD3.</li>
+    <li><b>Quạt và thermostat.</b> Dây 105 từ F5 vào TH1:1, TH1:2 (dây 105A) sang quạt hông phải; N từ nhóm TN, PE quạt về thanh PE. Vặn núm TH1 về 35 °C.</li>
     <li><b>Kiểm trước khi đóng điện.</b> Đo thông từng dây theo bảng đi dây, kéo nhẹ từng đầu cos, siết lại cầu đấu động lực. Đo cách điện mạch động lực bằng megger 500 V sau khi tháo dây PLC, nguồn 24V, rơ le bảo vệ pha. Đóng nắp máng rồi mới đóng điện.</li>
   </ol>
   <div class="rt-grid">
-    <div><h3>Cầu đấu hàng 3 · nhóm chia và cầu nối</h3>
+    <div><h3>Cầu đấu phân phối, phao, trạm đo · nhóm chia và cầu nối</h3>
       <div class="scroll plain rt-tall"><table class="iot"><thead><tr><th>Cầu đấu</th><th>Dây</th><th>Cầu nối</th><th>Đầu trên nối tới</th><th>Đầu dưới nối tới</th></tr></thead><tbody id="rtTS"></tbody></table></div></div>
     <div><h3>Độ đầy máng</h3>
       <div class="scroll plain"><table class="iot"><thead><tr><th>Máng</th><th>Cỡ mm</th><th>Dây nhiều nhất</th><th>Tiết diện dây mm²</th><th>Đầy</th></tr></thead><tbody id="rtFill"></tbody></table></div>
@@ -395,5 +408,6 @@
 <script src="js/tu-data.js"></script>
 <script src="js/tu-calc.js"></script>
 <script src="js/routing.js"></script>
+<script src="js/duong-dien.js"></script>
 </body>
 </html>

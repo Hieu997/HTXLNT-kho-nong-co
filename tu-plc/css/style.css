@@ -138,6 +138,8 @@ input[type=range]{width:100%;accent-color:#1c7ed6;min-height:30px}
 .w0.vprg{stroke:#2f9e44;stroke-width:2.6}
 .w0.pM{stroke:#0b7285}
 .w0.com{stroke:#7048e8;stroke-dasharray:7 4}
+.w0.vai{stroke:#ae3ec9;stroke-width:2.2}
+.small.bad{color:#c92a2a;font-weight:600}
 .plcband{fill:#e3ebf1;stroke:#5c6b78;stroke-width:1.2}
 .coilc.onb{fill:#74c0fc}
 .w0.pL1{stroke:#c92a2a}.w0.pL2{stroke:#e8a400}.w0.pL3{stroke:#1864ab}.w0.pN{stroke:#343a40}
@@ -199,6 +201,7 @@ td:first-child{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-n
 .wr.pe{stroke:#2f9e44;stroke-dasharray:6 4}
 .wr.dc{stroke:#c5d6ea}.wr.dc.on{stroke:#1c7ed6}
 .wr.m{stroke:#0b7285}
+.wr.ai{stroke:#d0bfff}.wr.ai.on{stroke:#ae3ec9}
 .wr.com{stroke:#7048e8;stroke-dasharray:7 4;stroke-width:2.6}
 .wplcf{fill:#2d6e7e}
 .wtag.wplct{fill:#fff}
@@ -499,3 +502,18 @@ svg.focus .rw.hl{opacity:1;stroke-width:1.5}
 .vpw .bitr.on{background:#fab005;color:#1b1e21}
 .vpw input{width:72px;min-height:32px;padding:0 6px;border:1px solid var(--line);border-radius:8px;font:600 13px Barlow,sans-serif;text-align:right;background:var(--card);color:var(--ink)}
 .vpw .x{border:0;background:none;color:var(--mute);font-size:18px;cursor:pointer;min-width:32px;min-height:32px}
+/* đường dòng điện */
+.dd-bar{display:flex;flex-wrap:wrap;gap:10px 18px;margin:0 0 10px}
+.dd-bar label{font:600 15px Barlow,sans-serif;display:flex;gap:8px;align-items:center}
+.dd-bar select{font:500 15px Barlow,sans-serif;padding:6px 8px;border:1px solid #adb5bd;border-radius:6px;background:#fff;max-width:100%}
+.dd-sum{font:600 16px Barlow,sans-serif;color:#2b8a3e;margin:0 0 10px}
+.dd-sum.bad{color:#c92a2a}
+.dd-steps{list-style:none;margin:0;padding:0;counter-reset:dd;max-width:900px}
+.dd-steps li{counter-increment:dd;position:relative;padding:8px 12px 8px 46px;border-left:4px solid #ced4da;margin-left:14px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.dd-steps li::before{content:counter(dd);position:absolute;left:-15px;top:7px;width:26px;height:26px;border-radius:50%;background:#e9ecef;color:#495057;font:700 13px/26px Barlow,sans-serif;text-align:center}
+.dd-steps li.on{border-color:#2f9e44}.dd-steps li.on::before{background:#2f9e44;color:#fff}
+.dd-steps li.cut{border-color:#e03131;background:#fff5f5}.dd-steps li.cut::before{background:#e03131;color:#fff}
+.dd-steps li.off{color:#868e96}
+.dd-w{font:500 15px Barlow,sans-serif}
+.dd-n{font:600 13px Barlow,sans-serif;color:#5f3dc4;background:#f3f0ff;border-radius:4px;padding:1px 6px}
+.dd-why{flex-basis:100%;font:600 14px Barlow,sans-serif;color:#c92a2a}

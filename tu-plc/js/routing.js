@@ -1,4 +1,4 @@
-/* Đi dây thực tế trong tủ: tấm gắn và mặt sau cánh trong, vẽ theo tỉ lệ mm (vỏ 1000 × 800 × 400).
+/* Đi dây thực tế trong tủ: tấm gắn và mặt sau cánh trong, vẽ theo tỉ lệ mm (bản PLC: vỏ đã mua 1200 × 600 × 350; bản rơ le: 1000 × 800 × 400).
    Danh sách nối lấy từ bản vẽ tổng thể (WIRING.LALL), ghép thành từng sợi dây đi trong máng:
    - dây phân phối (L1 L2 L3 sau QF0, dây 3, N, COM) về 1 nhóm cầu đấu có cầu nối răng lược;
    - thiết bị trên cánh trong nối tiếp nhau ngay trên cửa, chỉ 1 dây mỗi số sang tủ qua bó dây bản lề;
@@ -12,7 +12,7 @@ const { mk, R: RC, TX, G } = SM.h;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const PLC = !!WG.LALL.D.PLC, ver = PLC ? 'plc' : 'rl';
-const RU = TU.RULE, HB = 1000, WB = 800;
+const RU = TU.RULE, FIX = TU.VER[ver].fixed, HB = FIX ? FIX[0] : 1000, WB = FIX ? FIX[1] : 800;
 const P = TU.calc.plate(ver, HB, WB), DR = TU.calc.door(ver, HB, WB);
 const OX = RU.plateIn / 2, OY = RU.plateIn / 2;
 const X = v => OX + v, Y = v => OY + v;
@@ -21,13 +21,13 @@ const FS = 4;                       // cỡ chữ nhãn dây (mm trên bản v�
 
 /* ---------- loại dây ---------- */
 const wtype = PLC
-  ? n => n === 'N' ? 'n' : n === 'PE' ? 'pe' : (n === 'COM' || n === '0V') ? 'm' : n === 'RS232' ? 'com'
-    : (n === '+24V' || /^X\d/.test(n)) ? 'dc' : /^(L1|101|\d+U)$/.test(n) ? 'p1' : /^(L2|102|\d+V)$/.test(n) ? 'p2' : /^(L3|103|\d+W)$/.test(n) ? 'p3' : 'ac'
+  ? n => n === 'N' ? 'n' : (n === 'PE' || n === 'SH') ? 'pe' : (n === 'COM' || n === '0V' || n === '24M') ? 'm' : n === 'RS232' ? 'com'
+    : /^AT\d[+-]$/.test(n) ? 'ai' : (n === '+24V' || n === '24P' || /^X\d/.test(n)) ? 'dc' : /^(L1|101|\d+U)$/.test(n) ? 'p1' : /^(L2|102|\d+V)$/.test(n) ? 'p2' : /^(L3|103|\d+W)$/.test(n) ? 'p3' : 'ac'
   : n => n === 'N' ? 'n' : n === 'PE' ? 'pe' : n === 'M' ? 'm' : (n === 'L+' || n[0] === 'I') ? 'dc'
     : /^(L1|101|\d+U)$/.test(n) ? 'p1' : /^(L2|102|\d+V)$/.test(n) ? 'p2' : /^(L3|103|\d+W)$/.test(n) ? 'p3' : 'ac';
 const TYPE = { ac: ['1,0', 'đỏ'], n: ['1,0', 'đen'], pe: ['2,5', 'vàng–xanh lá'], p1: ['2,5', 'đỏ'], p2: ['2,5', 'vàng'], p3: ['2,5', 'xanh dương'],
-  dc: PLC ? ['0,5', 'xanh dương'] : ['0,75', 'trắng'], m: PLC ? ['0,5', 'trắng'] : ['0,75', 'xám'], com: ['cáp', 'Xinje làm sẵn'] };
-const STROKE = { ac: '#e03131', n: '#343a40', pe: '#2f9e44', p1: '#c92a2a', p2: '#e8a400', p3: '#1864ab', dc: '#1c7ed6', m: '#0b7285', com: '#7048e8', core: '#868e96' };
+  dc: PLC ? ['0,5', 'xanh dương'] : ['0,75', 'trắng'], m: PLC ? ['0,5', 'trắng'] : ['0,75', 'xám'], com: ['cáp', 'Xinje làm sẵn'], ai: ['0,5', 'xoắn đôi xanh dương / xám'] };
+const STROKE = { ac: '#e03131', n: '#343a40', pe: '#2f9e44', p1: '#c92a2a', p2: '#e8a400', p3: '#1864ab', dc: '#1c7ed6', m: '#0b7285', com: '#7048e8', ai: '#ae3ec9', core: '#868e96' };
 const typeOf = n => /^10[123]$/.test(n) ? ['p1', 'p2', 'p3'][+n[2] - 1] : wtype(n);
 const sizeOf = n => /^10[123]$/.test(n) ? ['1,0', ['đỏ', 'vàng', 'xanh dương'][+n[2] - 1]] : TYPE[wtype(n)];
 const AREA = { '0,5': 3.8, '0,75': 4.5, '1,0': 5.3, '2,5': 9.6, '6': 20, 'cáp': 28 };   // tiết diện ngoài cả vỏ (mm²), ước đoán theo VCm
@@ -39,7 +39,7 @@ const DU = {};
 DU.VL = { id: 'VL', v: 1, x0: X(0), x1: X(RU.vDuct), y0: vTop, y1: vBot, name: 'Máng đứng trái' };
 DU.VR = { id: 'VR', v: 1, x0: X(pw - RU.vDuct), x1: X(pw), y0: vTop, y1: vBot, name: 'Máng đứng phải' };
 P.ducts.forEach((d, k) => { DU['H' + k] = { id: 'H' + k, v: 0, k, x0: X(RU.vDuct), x1: X(pw - RU.vDuct), y0: Y(d.y), y1: Y(d.y + d.h), name: k ? 'Máng ngang ' + k : 'Máng ngang trên' }; });
-const DSHORT = { VL: 'MĐT', VR: 'MĐP', H0: 'MN0', H1: 'MN1', H2: 'MN2', H3: 'MN3', DD: 'máng cửa', HR: 'bó cửa', OD: 'ống mềm cánh ngoài' };
+const DSHORT = { VL: 'MĐT', VR: 'MĐP', H0: 'MN0', H1: 'MN1', H2: 'MN2', H3: 'MN3', H4: 'MN4', H5: 'MN5', DD: 'máng cửa', HR: 'bó cửa', OD: 'ống mềm cánh ngoài' };
 const yExit = Y(260);                // bó dây sang cánh trong vào máng đứng trái
 const yExitOD = Y(120);              // dây sang cánh ngoài (dừng khẩn)
 const yFan = vTop + 18;              // quạt ở hông phải, gần nóc
@@ -75,6 +75,10 @@ const PMAP = {
     b: even(used(d, ['A2', '14', '22', '2/T1', '95', '96', '4/T2', '97', '98', '6/T3']), d.w, 2.5), ty: 9.5, by: 8 }),
   UA: d => ({ t: [['53', d.w / 2]], b: [['54', d.w / 2]], ty: 9, by: 9 }),
   PS: d => ({ t: [['L', 10], ['N', 25]], b: [['+V', 10.5], ['-V', 24.5]], ty: 9, by: 9 }),
+  /* XD-E4AD: giả định nguồn 24V ở hàng trên, 8 chân tín hiệu ở hàng dưới (đấu theo nhãn in trên module) */
+  E4AD: d => ({ t: [['24V+', 12], ['24V-', 22]], b: even(['AI0', 'C0', 'AI1', 'C1', 'AI2', 'C2', 'AI3', 'C3'], d.w, 7), ty: 12, by: 12 }),
+  /* thermostat KTS 011: 2 vít ở đáy */
+  TH: d => ({ t: [], b: [['1', 10], ['2', d.w - 10]], ty: 9, by: 9 }),
   PLC: d => {
     const used = new Set();
     WG.LALL.W.forEach(q => [q.a, q.b].forEach(r => { if (r.startsWith('PLC:')) used.add(r.slice(4).replace(/@[tb]$/, '')); }));
@@ -84,10 +88,10 @@ const PMAP = {
     const bot = [];
     cs.forEach((c, i) => { bot.push(c); ys.filter(y => Math.floor(+y.slice(1) / 4) === i || (i === cs.length - 1 && Math.floor(+y.slice(1) / 4) >= i)).forEach(y => { if (!bot.includes(y)) bot.push(y); }); });
     ys.forEach(y => { if (!bot.includes(y)) bot.push(y); });
-    return { t: even(['L', 'N', 'COM', ...xs], d.w, 7), b: even(bot, d.w, 9), ty: 13, by: 13, port: { COM1: [23, 43] } };
+    return { t: even(['L', 'N', ...['24V', '0V'].filter(t => used.has(t)), 'COM', ...xs], d.w, 7), b: even(bot, d.w, 9), ty: 13, by: 13, port: { COM1: [23, 43] } };
   }
 };
-const KEYMAP = { QF0: 'QF0', F: 'F', KP: 'KP', KF: 'KF', TT: 'TT', DTS: 'DTS', K: 'K', UA: 'UA', PS: 'PS', PLC: 'PLC' };
+const KEYMAP = { QF0: 'QF0', F: 'F', KP: 'KP', KF: 'KF', TT: 'TT', DTS: 'DTS', K: 'K', UA: 'UA', PS: 'PS', PLC: 'PLC', E4AD: 'E4AD', TH: 'TH' };
 const PIN = {};          // 'DEV:chân' → { id, x, y, side, zone, dev, att }
 function addPin(id, o) { PIN[id] = Object.assign({ id }, o); return PIN[id]; }
 Object.values(DEV).forEach(d => {
@@ -142,7 +146,7 @@ DOOR.SB0 = { x: SBX, y: SBY, r: 20, kind: 'es', t: 'SB0' };
 (PLC ? ['11', '12', '13', '14'] : ['11', '12']).forEach((t, i, a) => addPin('SB0:' + t, { dev: 'SB0', term: t, x: SBX - 9 + i * 18 / (a.length - 1), y: SBY + 18, side: 'b', zone: 'odoor' }));
 
 /* ---------- netlist: gom thành từng nhóm cùng điện thế ---------- */
-const FIELD = r => /^(LS\d|M\d+|X0IN):/.test(r);
+const FIELD = r => /^(LS\d|M\d+|X0IN|AT01):/.test(r);
 const normRef = (ref) => {
   let [dv, t] = ref.split(':');
   t = (t || '').replace(/@[tb]$/, '');
@@ -167,16 +171,21 @@ WG.LALL.W.forEach(q => {
 const COMP = {};
 Object.keys(UF).forEach(k => { const r = find(k); (COMP[r] = COMP[r] || []).push(k); });
 
-/* ---------- dải cầu đấu hàng 3 (phân phối) và hàng 4 (ra motor) ---------- */
+/* ---------- dải cầu đấu: phân phối, phao, trạm đo (row 3) và ra motor (row 4) ----------
+   bản rơ le: mọi cầu đấu phân phối chung 1 dải; bản PLC: mỗi nhóm (TB·TN, TC, TF, TA, TM) một dải riêng theo bố trí vỏ 1200 × 600 */
 const STRIP = [];                     // { id, strip, no, lab, net, x, yt, yb, pe, ri, bridgeTo }
-const tsRow3 = tsParts.find(t => !/U V W/.test(t.pt.lab)), tsRow4 = tsParts.find(t => /U V W/.test(t.pt.lab));
-const tsGeom = (t) => ({ x0: X(P.railX + t.pt.x) + RU.endTS / 2, yt: Y(t.r.y + (t.r.h - 50) / 2) + 8, yb: Y(t.r.y + (t.r.h - 50) / 2) + 42, top: Y(t.r.y + (t.r.h - 50) / 2), ri: t.ri });
-const G3 = tsGeom(tsRow3), G4 = tsGeom(tsRow4);
+const tsGeom = (t) => ({ x0: X(P.railX + t.pt.x) + RU.endTS / 2, yt: Y(t.r.y + (t.r.h - 50) / 2) + 8, yb: Y(t.r.y + (t.r.h - 50) / 2) + 42, top: Y(t.r.y + (t.r.h - 50) / 2), ri: t.ri, n: t.pt.n + (t.pt.pe || 0), k: 0, lab: t.pt.lab });
+const tsBy = re => tsParts.find(t => re.test(t.pt.lab));
+const G4 = tsGeom(tsBy(/U V W/));
+const GD = tsGeom(tsParts.find(t => !/U V W/.test(t.pt.lab) && !/^T[ACF] /.test(t.pt.lab)));   // TB · TN (PLC) hoặc X0 · XB · X2 (rơ le)
+const GOF = PLC ? { TB: GD, TN: GD, PE: GD, TC: tsGeom(tsBy(/^TC /)), TF: tsGeom(tsBy(/^TF /)), TA: tsGeom(tsBy(/^TA /)) } : {};
+const geomOf = st => GOF[st] || GD;
+const G3 = GD;
 /* hàng 4: U V W PE từng motor */
 const MOTN = SM.MOT.map(m => m.n);
 const strip4 = PLC ? 'TM' : 'X1';
 MOTN.forEach((n, k) => ['U', 'V', 'W', 'PE'].forEach((ph_, j) => {
-  const i = k * 4 + j;
+  const i = G4.k++;
   STRIP.push({ id: `${strip4}:${ph_}${n}`, strip: strip4, no: i + 1, lab: ph_ + n, net: '', x: G4.x0 + (i + 0.5) * 5.2, yt: G4.yt, yb: G4.yb, ytop: G4.top, ri: G4.ri, pe: ph_ === 'PE', row: 4 });
 }));
 STRIP.forEach(s => addPin(s.id, { dev: s.strip, term: s.lab, x: s.x, y: s.yt, side: 't', zone: 'plate', ri: s.ri, strip: s }));
@@ -184,7 +193,7 @@ STRIP.forEach(s => addPin(s.id, { dev: s.strip, term: s.lab, x: s.x, y: s.yt, si
 /* ---------- ghép dây vật lý ---------- */
 const WIRES = [];        // { i, net, a, b, kind: 'w'|'core'|'cab', size, col, t }
 const addW = (net, a, b, o) => { const t = (o && o.t) || typeOf(net), sz = (o && o.size) || sizeOf(net)[0], col = (o && o.col) || sizeOf(net)[1]; WIRES.push(Object.assign({ i: WIRES.length, net, a, b, t, size: sz, col, kind: 'w' }, o || {})); };
-const zoneOf = id => id === 'NB' || id === 'PEB' ? 'hub' : id.startsWith('IN:') ? 'in' : /^(LS\d|M\d+):/.test(id) ? 'field'
+const zoneOf = id => id === 'NB' || id === 'PEB' ? 'hub' : id.startsWith('IN:') ? 'in' : /^(LS\d|M\d+|AT01):/.test(id) ? 'field'
   : /^(SA|HG|HR|HL)\d+:/.test(id) || id.startsWith('HMI:') ? 'door' : id.startsWith('SB0:') ? 'odoor' : id.startsWith('FAN:') ? 'side' : 'plate';
 
 /* khoảng cách gần đúng để xếp thứ tự nối tiếp */
@@ -231,8 +240,7 @@ comps.forEach(c => {
   c.hub = after && (c.ids.includes('NB') || plate.length + side.length >= 5) && HUBSTRIP[c.net];
 });
 /* cấp phát cầu đấu hàng 3 theo thứ tự nhóm */
-let k3 = 0;
-const add3 = (strip, net, lab, o) => { const i = k3++; const s = Object.assign({ id: `${strip}:${lab}`, strip, lab, net, x: G3.x0 + (i + 0.5) * 5.2, yt: G3.yt, yb: G3.yb, ytop: G3.top, ri: G3.ri, row: 3 }, o || {}); STRIP.push(s); return s; };
+const add3 = (strip, net, lab, o) => { const G = geomOf(strip), i = G.k++; const s = Object.assign({ id: `${strip}:${lab}`, strip, lab, net, x: G.x0 + (i + 0.5) * 5.2, yt: G.yt, yb: G.yb, ytop: G.top, ri: G.ri, row: 3 }, o || {}); STRIP.push(s); return s; };
 const stripNo = {};
 const nextNo = st => (stripNo[st] = (stripNo[st] || 0) + 1);
 const twin = net => ['1,0', '0,75', '0,5'].includes(sizeOf(net)[0]);
@@ -272,7 +280,14 @@ const fstrip = PLC ? 'TF' : 'X2';
   addPin(id, { dev: fstrip, term: String(n), x: t.x, y: t.yt, side: 't', zone: 'plate', ri: t.ri, strip: t });
   addPin(id + '@b', { dev: fstrip, term: String(n), x: t.x, y: t.yb, side: 'b', zone: 'plate', ri: t.ri, strip: t });
 });
-for (let j = 0; j < 2; j++) add3('PE', 'PE', 'PE', { pe: true, no: j + 1, id: 'PE3:' + (j + 1) });
+for (let j = 0; j < (PLC ? (TU.VER.plc.rows.flatMap(r => r.g).find(g => g[0] === 'TS' && /^TB/.test(g[2])) || [])[3] || 0 : 2); j++) add3('PE', 'PE', 'PE', { pe: true, no: j + 1, id: 'PE3:' + (j + 1) });
+/* bản PLC: cầu đấu trạm đo TA giữ số như bản vẽ AT-01 (1 = dây 106, 2 = N, 3 = PE bắt ray, 4–13 tín hiệu, 14–15 dự phòng, SH = lưới chống nhiễu) */
+if (PLC) ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', 'SH'].forEach(n => {
+  const t = add3('TA', '', n, { no: n, pe: n === '3' });
+  t.id = 'TA:' + n;
+  addPin(t.id, { dev: 'TA', term: n, x: t.x, y: t.yt, side: 't', zone: 'plate', ri: t.ri, strip: t });
+  addPin(t.id + '@b', { dev: 'TA', term: n, x: t.x, y: t.yb, side: 'b', zone: 'plate', ri: t.ri, strip: t });
+});
 /* các nhóm còn lại: nối tiếp */
 comps.forEach(c => {
   if (c.hub || c.pe) return;
@@ -297,16 +312,20 @@ const PEBX = X(pw) - 150, PEBY = Y(ph) - 55;
 const PEB = { x: PEBX, y: PEBY, w: 120, h: 14 };
 const pePins = [0, 1, 2, 3, 4, 5, 6].map(k => addPin('PEB:' + (k + 1), { dev: 'PEB', term: String(k + 1), x: PEBX + 12 + k * 16, y: PEBY + 1, side: 't', zone: 'pe' }));
 const railEnd = (ri, id) => addPin(id, { dev: 'ray', term: 'H' + (ri + 1), x: X(P.railX + P.L + 6), y: Y(rows[ri].y + rows[ri].h / 2), side: 'r', zone: 'rail', ri });
-const rail3 = railEnd(G3.ri, 'RAIL:3'), rail4 = railEnd(G4.ri, 'RAIL:4');
 WIRES.push({ i: WIRES.length, net: 'PE', a: 'IN:PE', b: 'PEB:1', t: 'pe', size: '6', col: 'vàng–xanh lá', kind: 'core' });
-addW('PE', 'PEB:2', 'RAIL:4', { t: 'pe' }); addW('PE', 'PEB:3', 'RAIL:3', { t: 'pe' });
+/* mỗi ray có cầu đấu PE (kẹp vào ray) nối về thanh PE bằng 1 dây 2,5 mm² */
+let pk = 2;
+[...new Set(STRIP.filter(t => t.pe).map(t => t.ri))].sort((a, b) => b - a).forEach(ri => { const id = 'RAIL:' + (ri + 1); railEnd(ri, id); addW('PE', 'PEB:' + (pk++), id, { t: 'pe' }); });
+/* bản PLC: PE quạt, lưới chống nhiễu cáp AT-01 (nối đất 1 đầu, phía tủ) */
+if (PLC) { addW('PE', 'PEB:' + (pk++), 'FAN:PE', { t: 'pe' }); addW('SH', 'PEB:' + (pk++), 'TA:SH', { t: 'pe', size: '1,0' }); }
 /* cáp hiện trường: phao lên cầu đấu phao, motor ra từ cầu đấu hàng 4 */
 CABLE.forEach(c => {
-  const fA = /^(LS\d|M\d+):/.test(c.a) ? c.a : /^(LS\d|M\d+):/.test(c.b) ? c.b : null;
+  const fA = /^(LS\d|M\d+|AT01):/.test(c.a) ? c.a : /^(LS\d|M\d+|AT01):/.test(c.b) ? c.b : null;
   if (!fA) return;
   const inner = fA === c.a ? c.b : c.a;
   if (/^LS/.test(fA)) WIRES.push({ i: WIRES.length, net: c.net, a: fA, b: inner + '@b', t: typeOf(c.net), size: '0,75', col: 'lõi cáp phao', kind: 'cab', cab: 'cáp phao 3×0,75' });
-  else WIRES.push({ i: WIRES.length, net: c.net, a: fA, b: inner, t: c.net === 'PE' ? 'pe' : typeOf(c.net), size: '1,5', col: 'lõi cáp motor', kind: 'cab', cab: 'cáp CVV 4×1,5' });
+  else if (/^AT01/.test(fA)) { const w1 = /W1/.test(c.cable); WIRES.push({ i: WIRES.length, net: c.net, a: fA, b: inner + '@b', t: c.net === 'PE' ? 'pe' : typeOf(c.net), size: w1 ? '1,5' : '0,5', col: w1 ? 'lõi cáp W1' : 'cặp xoắn cáp W2', kind: 'cab', cab: w1 ? 'cáp W1 CVV 3×1,5' : 'cáp W2 6 cặp xoắn 0,5 có lưới' }); }
+  else WIRES.push({ i: WIRES.length, net: c.net, a: fA, b: inner, t: c.net === 'PE' ? 'pe' : typeOf(c.net), size: '2,5', col: 'lõi cáp motor', kind: 'cab', cab: 'cáp CVV 4×2,5' });
 });
 
 /* ---------- đi đường: chân → máng → máng → chân ---------- */
@@ -315,6 +334,7 @@ function attach(id) {
   if (id === '__exit') return { kind: 'V', d: DU.VL, y: yExit, x: DU.VL.x0, y0: yExit };
   if (id.startsWith('IN:')) return { kind: 'V', d: DU.VL, y: DU.VL.y1 - 4, x: X(70), y0: Y(ph) + 30, gland: 1 };
   if (/^LS\d:/.test(id)) return { kind: 'V', d: DU.VL, y: DU.VL.y1 - 4, x: X(90), y0: Y(ph) + 30, gland: 1 };
+  if (/^AT01:/.test(id)) return { kind: 'V', d: DU.VR, y: DU.VR.y1 - 4, x: X(pw - 70), y0: Y(ph) + 30, gland: 1 };   /* 2 cáp tủ đo: ốc siết đáy phải → máng đứng phải */
   if (/^M\d+:/.test(id)) return { kind: 'field' };
   if (id.startsWith('FAN:')) return { kind: 'V', d: DU.VR, y: yFan, x: X(pw) + 6, y0: yFan, side: 1 };
   const p = PIN[id];
@@ -505,7 +525,7 @@ const viaTxt = rt => {
   if (rt.harness) { (rt.flip ? [] : pl).forEach(add); if (!rt.flip) { add('bó cửa'); dr.forEach(add); } else { dr.forEach(add); add('bó cửa'); pl.slice().reverse().forEach(add); } }
   else if (rt.od) { pl.forEach(add); add('ống mềm cánh ngoài'); }
   else if (rt.door.length) { add('trên cánh'); dr.forEach(add); }
-  else if (rt.field) add(rt.w.cab && /phao/.test(rt.w.cab) ? 'ốc siết đáy → MĐT → MN' + (P.ducts.length - 1) : 'ốc siết đáy');
+  else if (rt.field) add(rt.w.cab && /phao/.test(rt.w.cab) ? 'ốc siết đáy → MĐT → MN' + (P.ducts.length - 1) : rt.w.cab && /W[12]/.test(rt.w.cab) ? 'ốc siết đáy → MĐP → MN' + (rt.field.ri + 1) : 'ốc siết đáy');
   else pl.forEach(add);
   return segs.join(' → ');
 };
@@ -618,7 +638,7 @@ function drawPlate() {
     const u = STRIP.find(t => t.id === `${strip4}:U${n}`);
     TX(gL, u.x + 7.8, Y(ph) + 18, 'M' + n, { class: 'rt-tag2', 'text-anchor': 'middle' });
   });
-  TX(gL, X(P.railX + 260), Y(ph) + 40, 'Cáp motor CVV 4×1,5 đi thẳng xuống ốc siết đáy · cáp phao 3×0,75 lên MĐT', { class: 'rt-tag2' });
+  TX(gL, X(P.railX + (PLC ? 150 : 260)), Y(ph) + 40, PLC ? 'Cáp motor CVV 4×2,5 thẳng xuống ốc siết đáy · cáp phao lên MĐT · 2 cáp AT-01 lên MĐP' : 'Cáp motor CVV 4×1,5 đi thẳng xuống ốc siết đáy · cáp phao 3×0,75 lên MĐT', { class: 'rt-tag2' });
   /* tên máng (trên cùng, có viền nền) */
   Object.values(DU).forEach(d => TX(gL, d.v ? (d.x0 + d.x1) / 2 : d.x1 - 3, d.v ? d.y0 + 6 : d.y0 + 5, DSHORT[d.id], { class: 'rt-dn', 'text-anchor': d.v ? 'middle' : 'end' }));
   /* bó dây sang cửa */
@@ -717,8 +737,12 @@ function tables() {
   $('rtTS').innerHTML = tsRows.join('');
   $('rtFill').innerHTML = FILL.sort((a, b) => b.pct - a.pct).map(f => `<tr><td>${esc(f.name)}</td><td>${f.sec}</td><td class="num">${f.n}</td><td class="num">${Math.round(f.area)}</td><td class="num ${f.pct > 50 ? 'bad' : ''}">${f.pct} %</td></tr>`).join('');
   const n3 = STRIP.filter(t => t.row === 3).length;
-  $('rtCount').textContent = `${rowsW.length} sợi dây trong tủ; dải cầu đấu hàng 3 dùng ${n3} cái (${STRIP.filter(t => t.row === 3 && t.pe).length} PE), hàng 4 dùng ${STRIP.filter(t => t.row === 4).length} cái.`;
-  window.ROUTING = { rows: rowsW, fill: FILL, strip3: STRIP.filter(t => t.row === 3).map(t => ({ id: t.id, strip: t.strip, lab: t.lab, net: t.net, bridge: !!t.bridge, pe: !!t.pe })), sum, hubs: HUBS.map(h => ({ net: h.net, strip: h.strip, n: h.n, terms: h.terms.map(t => t.lab) })) };
+  const per = PLC ? ['TB', 'TN', 'PE', 'TC', 'TF', 'TA'].map(st => { const n = STRIP.filter(t => t.strip === st).length; return n ? `${st} ${n}` : ''; }).filter(Boolean).join(', ') : '';
+  $('rtCount').textContent = PLC
+    ? `${rowsW.length} sợi dây trong tủ; cầu đấu phân phối, phao, trạm đo dùng ${n3} cái (${per}), cầu đấu ra motor TM dùng ${STRIP.filter(t => t.row === 4).length} cái.`
+    : `${rowsW.length} sợi dây trong tủ; dải cầu đấu hàng 3 dùng ${n3} cái (${STRIP.filter(t => t.row === 3 && t.pe).length} PE), hàng 4 dùng ${STRIP.filter(t => t.row === 4).length} cái.`;
+  window.ROUTING = { rows: rowsW, fill: FILL, strip3: STRIP.filter(t => t.row === 3).map(t => ({ id: t.id, strip: t.strip, lab: t.lab, net: t.net, bridge: !!t.bridge, pe: !!t.pe })), sum, hubs: HUBS.map(h => ({ net: h.net, strip: h.strip, n: h.n, terms: h.terms.map(t => t.lab) })),
+    geo: PLC ? Object.fromEntries(Object.entries(GOF).map(([k, g]) => [k, { used: g.k, room: g.n, lab: g.lab }])) : null, tm: { used: G4.k, room: G4.n } };
 }
 
 let zoom = 2;
