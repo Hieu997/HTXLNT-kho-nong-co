@@ -2,7 +2,7 @@
 
 ## 👉 [Mở trang web: hieu997.github.io/HTXLNT-kho-nong-co](https://hieu997.github.io/HTXLNT-kho-nong-co/)
 
-Trạm 50 m³/ngày, 11 motor. Bản 16/12/2026.
+Trạm 50 m³/ngày, 11 motor. Bản 29/12/2026.
 
 Mở `index.html` (trang chính) để vào mọi phần: trang tủ PLC, tủ rơ le, SCADA, vỏ tủ, bản vẽ PDF, tài liệu Word/Excel, chương trình PLC.
 
@@ -19,7 +19,7 @@ Mở `index.html` (trang chính) để vào mọi phần: trang tủ PLC, tủ r
 | `nap-plc/` | Hướng dẫn nạp chương trình PLC và màn TG765, mật khẩu, màn tắt sau 1 phút; ảnh chụp XDPPro và video |
 | `ban-ve/` | Bản vẽ PDF A3/A1 |
 | `tai-lieu/` | Hướng dẫn (Word), mua đầu dò AT-01 (Word), dự toán (Excel) |
-| `chuong-trinh-plc/` | Chương trình PLC 16/12/2026, đọc `DOC-TRUOC.txt` trước |
+| `chuong-trinh-plc/` | Chương trình PLC 29/12/2026 (1217 dòng), đọc `DOC-TRUOC.txt` trước |
 | `css/` | Giao diện trang chính |
 
 Mỗi trang web tách `index.html`, `css/`, `js/` để sửa.

@@ -14,7 +14,7 @@
   <p class="kicker">Hướng dẫn · màn TG765-MT · TouchWin</p>
   <h1>Hướng dẫn dựng màn HMI TG765-MT trong TouchWin</h1>
   <p class="lead">Dựng đủ 7 trang và 1 cửa sổ giống màn ảo ở <a href="../tu-plc/">trang tủ PLC</a>. Mỗi trang có bản vẽ đánh số và bảng tọa độ; mục Cài từng loại đối tượng chỉ nhập vào thẻ nào, ô nào.</p>
-  <nav class="phases"><a href="#cach-dung-tai-lieu"><b>1</b> Cách dùng tài liệu</a><a href="#chuan-bi-du-an"><b>2</b> Chuẩn bị dự án</a><a href="#cai-tung-loai-doi-tuong-lay-o-dau-nhap-vao-the-nao"><b>3</b> Cài từng loại đối tượng: lấy ở đâu, nhập vào thẻ nào</a><a href="#quy-uoc-chung-thanh-tieu-de-va-thanh-nut-day"><b>4</b> Quy ước chung, thanh tiêu đề và thanh nút đáy</a><a href="#trang-1-tong-quan-41-doi-tuong"><b>5</b> Trang 1 · Tổng quan (41 đối tượng)</a><a href="#trang-2-motor-55-doi-tuong"><b>6</b> Trang 2 · Motor (55 đối tượng)</a><a href="#trang-3-cai-dat-26-doi-tuong"><b>7</b> Trang 3 · Cài đặt (26 đối tượng)</a><a href="#trang-4-va-7-lich-bom-bun-43-doi-tuong-moi-trang"><b>8</b> Trang 4 và 7 · Lịch bơm bùn (43 đối tượng mỗi trang)</a><a href="#trang-5-bao-loi-6-doi-tuong-1-cua-so-27-bao-dong"><b>9</b> Trang 5 · Báo lỗi (6 đối tượng, 1 cửa sổ, 27 báo động)</a><a href="#trang-6-vao-ra-48-den"><b>10</b> Trang 6 · Vào / ra (48 đèn)</a><a href="#mat-khau-va-tat-man-sau-1-phut"><b>11</b> Mật khẩu và tắt màn sau 1 phút</a><a href="#chay-thu-nap-va-kiem-tra-tai-tu"><b>12</b> Chạy thử, nạp và kiểm tra tại tủ</a><a href="#bang-tong-hop-dia-chi-man-plc"><b>13</b> Bảng tổng hợp địa chỉ màn – PLC</a></nav>
+  <nav class="phases"><a href="#cach-dung-tai-lieu"><b>1</b> Cách dùng tài liệu</a><a href="#chuan-bi-du-an"><b>2</b> Chuẩn bị dự án</a><a href="#cai-tung-loai-doi-tuong-lay-o-dau-nhap-vao-the-nao"><b>3</b> Cài từng loại đối tượng: lấy ở đâu, nhập vào thẻ nào</a><a href="#quy-uoc-chung-thanh-tieu-de-va-thanh-nut-day"><b>4</b> Quy ước chung, thanh tiêu đề và thanh nút đáy</a><a href="#trang-1-tong-quan-41-doi-tuong"><b>5</b> Trang 1 · Tổng quan (41 đối tượng)</a><a href="#trang-2-motor-55-doi-tuong"><b>6</b> Trang 2 · Motor (55 đối tượng)</a><a href="#trang-3-cai-dat-26-doi-tuong"><b>7</b> Trang 3 · Cài đặt (26 đối tượng)</a><a href="#trang-4-va-7-lich-bom-bun-43-doi-tuong-moi-trang"><b>8</b> Trang 4 và 7 · Lịch bơm bùn (43 đối tượng mỗi trang)</a><a href="#trang-5-bao-loi-6-doi-tuong-1-cua-so-32-bao-dong"><b>9</b> Trang 5 · Báo lỗi (6 đối tượng, 1 cửa sổ, 32 báo động)</a><a href="#trang-6-vao-ra-48-den"><b>10</b> Trang 6 · Vào / ra (48 đèn)</a><a href="#mat-khau-va-tat-man-sau-1-phut"><b>11</b> Mật khẩu và tắt màn sau 1 phút</a><a href="#chay-thu-nap-va-kiem-tra-tai-tu"><b>12</b> Chạy thử, nạp và kiểm tra tại tủ</a><a href="#bang-tong-hop-dia-chi-man-plc"><b>13</b> Bảng tổng hợp địa chỉ màn – PLC</a></nav>
 </header>
 <main>
 <section class="band">
@@ -539,7 +539,7 @@
 <td>5</td>
 <td>Alarm</td>
 <td>bảng No. / Control / Content</td>
-<td>27 dòng: bit ở Control, câu báo ở Content, lấy ở bảng 27 báo động của mục Trang 5</td>
+<td>32 dòng: bit ở Control, câu báo ở Content, lấy ở bảng 32 báo động của mục Trang 5</td>
 </tr>
 </tbody>
 </table></div>
@@ -560,7 +560,7 @@
 <td>1</td>
 <td>Event</td>
 <td>Add: Object, Descript, Spring</td>
-<td>27 dòng giống Alarm list; Spring chọn Rising (ghi khi bit chuyển từ tắt sang bật)</td>
+<td>32 dòng giống Alarm list; Spring chọn Rising (ghi khi bit chuyển từ tắt sang bật)</td>
 </tr>
 <tr>
 <td>2</td>
@@ -2117,9 +2117,9 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="trang-5-bao-loi-6-doi-tuong-1-cua-so-27-bao-dong">Trang 5 · Báo lỗi (6 đối tượng, 1 cửa sổ, 27 báo động)</h2>
-<p>Trang 5 hiện lỗi đang có, lịch sử lỗi và nút Reset 2 bước. Làm theo thứ tự: tạo cửa sổ xác nhận, đặt 6 đối tượng lên trang, rồi gõ 27 câu báo vào Alarm list và Display history event.</p>
-<p><strong>1 · 27 câu báo động</strong></p>
+<h2 id="trang-5-bao-loi-6-doi-tuong-1-cua-so-32-bao-dong">Trang 5 · Báo lỗi (6 đối tượng, 1 cửa sổ, 32 báo động)</h2>
+<p>Trang 5 hiện lỗi đang có, lịch sử lỗi và nút Reset 2 bước. Làm theo thứ tự: tạo cửa sổ xác nhận, đặt 6 đối tượng lên trang, rồi gõ 32 câu báo vào Alarm list và Display history event.</p>
+<p><strong>1 · 32 câu báo động</strong></p>
 <p>Không khai ở cây dự án. Mỗi câu gõ 2 lần: một lần trong <strong>Alarm list</strong> (đối tượng 2, cột Control và Content) và một lần trong <strong>Display history event</strong> (đối tượng 4, cột Object và Descript, Spring chọn Rising). Cùng bit, cùng chữ như bảng dưới. Cách gõ xem mục Cài từng loại đối tượng, phần 9 và 10.</p>
 <div class="tbl"><table>
 <thead>
@@ -2148,6 +2148,26 @@
 <tr>
 <td>M53</td>
 <td>Bể khử trùng cao liền quá lâu, kiểm tra bơm cột lọc, cột lọc tắc, phao LS3</td>
+</tr>
+<tr>
+<td>M57</td>
+<td>Mất nguồn cuộn hút: kiểm F8, F4</td>
+</tr>
+<tr>
+<td>M55</td>
+<td>Bể điều hòa cao quá lâu</td>
+</tr>
+<tr>
+<td>M56</td>
+<td>Bơm 24 giờ chưa chạy: kiểm phao</td>
+</tr>
+<tr>
+<td>M59</td>
+<td>Máy thổi khí ngừng quá 30 phút</td>
+</tr>
+<tr>
+<td>M58</td>
+<td>PLC hết pin hoặc sai giờ</td>
 </tr>
 <tr>
 <td>M1–M11</td>
@@ -2228,7 +2248,7 @@
 <tr>
 <td>2</td>
 <td>Alarm list</td>
-<td>27 bit báo động</td>
+<td>32 bit báo động</td>
 <td>12, 104 · 776×140</td>
 <td>Bỏ Title, 5 dòng cao 26, chữ đỏ đậm (phần 9)</td>
 </tr>
@@ -2242,7 +2262,7 @@
 <tr>
 <td>4</td>
 <td>Display history event</td>
-<td>27 bit báo động</td>
+<td>32 bit báo động</td>
 <td>12, 278 · 776×144</td>
 <td>5 dòng mỗi trang, chứa 50 sự kiện, Rising (phần 10)</td>
 </tr>
@@ -2485,8 +2505,8 @@
 <td>Đọc</td>
 </tr>
 <tr>
-<td>M50–M54</td>
-<td>Mất pha, dừng khẩn, cảnh báo chạy liền, chờ Reset</td>
+<td>M50–M59</td>
+<td>Mất pha, dừng khẩn, cảnh báo chạy liền, chờ Reset, nghi phao hỏng, mất nguồn cuộn hút, pin PLC</td>
 <td>5</td>
 <td>Đọc</td>
 </tr>

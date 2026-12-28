@@ -12,7 +12,7 @@
 <body>
 
 <header class="band top">
-  <p class="kicker">Trạm 50 m³/ngày · 11 motor · bản 16/12/2026</p>
+  <p class="kicker">Trạm 50 m³/ngày · 11 motor · bản 29/12/2026</p>
   <h1>Tủ điều khiển trạm xử lý nước thải</h1>
   <p class="lead">Hai phương án tủ: rơ le đấu cứng và PLC Xinje XD3-48R-E + màn TG765. Kèm trang SCADA chỉ tiêu nước thải đầu ra, bản vẽ in A3/A1, tài liệu và chương trình PLC.</p>
 </header>
@@ -48,7 +48,7 @@
     <a class="card guide hmi" href="man-hmi/">
       <span class="tag">Hướng dẫn · bản vẽ đánh số</span>
       <h3>Dựng màn HMI TG765-MT trong TouchWin</h3>
-      <p>7 trang và 1 cửa sổ giống màn ảo: ảnh nền tải sẵn, bản vẽ đánh số từng đối tượng, bảng tọa độ và địa chỉ, 11 hình chỉ nhập vào thẻ nào, ô nào, 27 câu báo lỗi, danh sách kiểm tra tại tủ.</p>
+      <p>7 trang và 1 cửa sổ giống màn ảo: ảnh nền tải sẵn, bản vẽ đánh số từng đối tượng, bảng tọa độ và địa chỉ, 11 hình chỉ nhập vào thẻ nào, ô nào, 32 câu báo lỗi, danh sách kiểm tra tại tủ.</p>
       <span class="go">Mở hướng dẫn →</span>
     </a>
     <a class="card guide sw" href="phan-mem/">
@@ -73,7 +73,7 @@
   <table>
     <thead><tr><th>Bản vẽ</th><th>Khổ</th><th>Số tờ</th><th>Dung lượng</th></tr></thead>
     <tbody>
-      <tr><td><a href="ban-ve/A3-tu-PLC-77-to.pdf">Bộ bản vẽ tủ PLC</a><small>Vỏ 1200 × 600 × 350 đã mua · tờ 3 kiểm tra an toàn · tờ 4 đấu dây PLC an toàn (từng chân PLC, cầu chì F8, thứ tự cấp điện lần đầu)</small></td><td>A3</td><td>77</td><td>12,0 MB</td></tr>
+      <tr><td><a href="ban-ve/A3-tu-PLC-80-to.pdf">Bộ bản vẽ tủ PLC</a><small>Vỏ 1200 × 600 × 350 đã mua · tờ 3 kiểm tra an toàn · tờ 4 đấu dây PLC an toàn (từng chân PLC, cầu chì F8, thứ tự cấp điện lần đầu)</small></td><td>A3</td><td>80</td><td>12,0 MB</td></tr>
       <tr><td><a href="ban-ve/A3-tu-ro-le-59-to.pdf">Bộ bản vẽ tủ rơ le</a><small>Tờ 3 (vỏ tủ) gửi xưởng báo giá</small></td><td>A3</td><td>59</td><td>10,8 MB</td></tr>
       <tr><td><a href="ban-ve/A1-dau-day-PLC-XD3-48R-E.pdf">Bản vẽ riêng PLC XD3-48R-E</a><small>Từng chân: số dây, cỡ, màu, đầu kia, đường đi, dài cắt · bảng kiểm đã đấu, đã đo · mạch mẫu · an toàn</small></td><td>A1</td><td>1</td><td>0,3 MB</td></tr>
       <tr><td><a href="ban-ve/A1-tong-hop-di-day-tu-PLC.pdf">Tổng hợp đường đi dây tủ PLC</a></td><td>A1</td><td>1</td><td>2,8 MB</td></tr>
@@ -106,6 +106,13 @@
 </section>
 
 <section class="band">
+  <h2>Cập nhật 29/12/2026</h2>
+  <ul class="log">
+    <li><b>Chương trình PLC mới, 1217 dòng:</b> giả lập 44 tình huống cúp điện, mất pha, nổ cầu chì, hỏng contactor, hỏng phao, sai giờ; bản cũ đạt 20, bản này đạt 44. Đã gõ bản cũ vào XDPPro thì phải gõ lại. Xem mục <a href="tu-plc/index.html#su-co">Cúp điện và sự cố</a>.</li>
+    <li><b>Có điện lại:</b> chờ 10 giây rồi khởi động lần lượt; giữ lỗi đang khóa, phiên luân phiên, lượt bơm bùn dở; đang chờ Reset sau dừng khẩn thì vẫn đứng yên.</li>
+    <li><b>Màn hình:</b> thêm 5 câu báo M55–M59, địa chỉ cũ giữ nguyên. <b>Rơ le KP:</b> chỉnh −15%, +15%, trễ 1 giây (dưới 3 giây).</li>
+    <li>Bộ A3 tủ PLC tăng từ 77 lên 80 tờ vì phần chương trình dạng thang dài hơn.</li>
+  </ul>
   <h2>Cập nhật 20/12/2026</h2>
   <ul class="log">
     <li>Bảo vệ PLC: chung ngõ ra COM0–COM6 qua cầu chì F8 T2A, FG của PLC và màn về PE, sửa chia nhóm chân COM ngõ ra theo sổ tay XD3-48. Phao nối thẳng X0, X1, X32 (không dùng rơ le cách ly): cáp phao đi ống riêng, cách cáp bơm. Trang tủ PLC có mục mới <a href="tu-plc/#plc-an-toan">Đấu dây PLC an toàn</a>; bộ A3 tờ 4.</li>

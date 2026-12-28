@@ -12,7 +12,7 @@
 <body>
 <header class="band top">
   <a class="back" href="../">← Trang chính</a>
-  <p class="kicker">PLC Xinje XD3-48R-E · màn TG765 · XDPPro · TouchWin · bản 16/12/2026</p>
+  <p class="kicker">PLC Xinje XD3-48R-E · màn TG765 · XDPPro · TouchWin · bản 29/12/2026</p>
   <h1>Nạp chương trình PLC và màn TG765, mật khẩu, màn tắt sau 1 phút</h1>
   <p class="lead">Làm theo thứ tự từ A đến J: A–F cho PLC, G–I cho màn TG765. Mỗi bước có dòng <b>Đúng là thấy</b> để tự kiểm và dòng <b>Nếu không</b> để xử lý. Ảnh có nhãn xanh là ảnh chụp XDPPro trên máy bạn. Hình có nhãn cam là hình vẽ minh họa theo sổ tay XDPPro, chữ trên máy có thể khác một chút. Số đỏ trên ảnh khớp với số trong lời dẫn. Cài phần mềm và driver: xem trang <a href="../phan-mem/">Cài và dùng phần mềm</a>. Tick <b>Đã làm</b> ở từng bước để biết mình đang tới đâu.</p>
   <nav class="phases"><a href="#a"><b>A</b> Chuẩn bị</a><a href="#b"><b>B</b> Đưa chương trình vào XDPPro</a><a href="#c"><b>C</b> Kết nối và nạp xuống PLC</a><a href="#d"><b>D</b> Sửa thông số khi đang chạy</a><a href="#e"><b>E</b> Sửa chương trình</a><a href="#f"><b>F</b> Mật khẩu PLC</a><a href="#g"><b>G</b> Màn TG765: làm dự án màn</a><a href="#h"><b>H</b> Màn TG765: mật khẩu, tắt màn sau 1 phút</a><a href="#i"><b>I</b> Màn TG765: nạp và thử</a><a href="#j"><b>J</b> Bàn giao</a></nav>
@@ -30,7 +30,7 @@
 <li><b>TouchWin</b> bản cho màn dòng TG: dùng ở phần G để làm màn, đặt mật khẩu màn, tắt màn sau 1 phút.</li>
 <li><b>AutoHotkey v2</b> (autohotkey.com): khi cài chọn đúng bản <b>v2</b>. Bản v1 chạy script sẽ báo lỗi.</li>
 <li>Tạo thư mục <code>C:\HTXLNT</code>. Ở trang chính, mục Chương trình PLC → <b>1 · Chương trình chính</b>, tải 2 file <code>chuong-trinh-XD3-48R-E.txt</code> và <code>nhap-chuong-trinh-XDPPro.ahk</code> vào thư mục này.</li>
-<li>Đợt lắp này trạm đo AT-01 <b>lắp sau</b>: chỉ nạp bản <b>1</b>. Bản <b>2</b> (gộp cảm biến) chỉ dùng khi đã lắp 3 module XD-E4AD; nạp bản 2 khi chưa có module thì PLC báo lỗi cảm biến liên tục.</li>
+<li>Bản <b>2</b> (gộp cảm biến) chỉ dùng khi đã lắp 3 module XD-E4AD.</li>
 </ol><p class="see"><b>Đúng là thấy:</b> Thư mục C:\HTXLNT có đúng 2 file .txt và .ahk.</p><p class="fix"><b>Nếu không:</b> Trình duyệt mở file .txt ra chữ thay vì tải về: bấm chuột phải vào link, chọn Lưu liên kết thành.</p></div></article><article class="step" id="a2"><div class="txt"><div class="sh"><span class="no">2</span><h3>Cắm cáp USB từ laptop vào PLC</h3><label class="done"><input type="checkbox" data-step="a2"> Đã làm</label></div>
 <ol>
 <li>Mở cửa ngoài, cửa trong. PLC đang có điện: đèn <b>PWR</b> sáng. Không cần cắt điện tủ.</li>
@@ -59,32 +59,32 @@
 <li>Bấm nút <b>Thang / Lệnh</b> (số 8 ở bước Các nút cần nhớ).</li>
 <li>Hiện bảng 3 cột <b>Row</b>, <b>Instruction</b>, <b>Comment</b>, phía trên có <i>Delete Row, Insert Row, Undo, Redo</i>.</li>
 <li>Bấm <b>một lần</b> vào ô trắng cột <b>Instruction</b> của dòng <b>0</b>. Không bấm vào số 0 ở cột Row, không bấm đúp.</li>
-</ol><p class="see"><b>Đúng là thấy:</b> Ô Instruction dòng 0 tô xanh.</p><p class="fix"><b>Nếu không:</b> Bấm nhầm ô Row hoặc Comment: bấm lại đúng ô Instruction.</p></div><figure class="fig"><div class="pic" style="max-width:896px"><div class="in" style="--mw:460px"><img src="img/bang-lenh.png" width="560" height="105" alt="Bảng lệnh trống, ô Instruction dòng 0"><span class="mk" style="left:20.71%;top:80.00%;width:54.29%;height:19.05%"><b>1</b></span></div></div><span class="swipe">Kéo ngang để xem hết hình →</span><figcaption><span class="kind shot">Ảnh chụp XDPPro trên máy bạn</span><ol class=lg><li><b>1</b> Ô Instruction dòng 0</li></ol></figcaption></figure></article><article class="step" id="b3"><div class="txt"><div class="sh"><span class="no">6</span><h3>Chạy script gõ tự động 812 dòng</h3><label class="done"><input type="checkbox" data-step="b3"> Đã làm</label></div>
+</ol><p class="see"><b>Đúng là thấy:</b> Ô Instruction dòng 0 tô xanh.</p><p class="fix"><b>Nếu không:</b> Bấm nhầm ô Row hoặc Comment: bấm lại đúng ô Instruction.</p></div><figure class="fig"><div class="pic" style="max-width:896px"><div class="in" style="--mw:460px"><img src="img/bang-lenh.png" width="560" height="105" alt="Bảng lệnh trống, ô Instruction dòng 0"><span class="mk" style="left:20.71%;top:80.00%;width:54.29%;height:19.05%"><b>1</b></span></div></div><span class="swipe">Kéo ngang để xem hết hình →</span><figcaption><span class="kind shot">Ảnh chụp XDPPro trên máy bạn</span><ol class=lg><li><b>1</b> Ô Instruction dòng 0</li></ol></figcaption></figure></article><article class="step" id="b3"><div class="txt"><div class="sh"><span class="no">6</span><h3>Chạy script gõ tự động cả chương trình</h3><label class="done"><input type="checkbox" data-step="b3"> Đã làm</label></div>
 <ol>
-<li>Mở thư mục <code>C:\HTXLNT</code>, bấm đúp <code>nhap-chuong-trinh-XDPPro.ahk</code>. Góc phải màn hình báo <i>Đã đọc 812 dòng lệnh</i>, có biểu tượng chữ H xanh dưới thanh Taskbar.</li>
+<li>Mở thư mục <code>C:\HTXLNT</code>, bấm đúp <code>nhap-chuong-trinh-XDPPro.ahk</code>. Góc phải màn hình báo <i>Đã đọc 1217 dòng lệnh</i>, có biểu tượng chữ H xanh dưới thanh Taskbar.</li>
 <li>Bấm lại vào ô Instruction dòng 0 trong XDPPro, để XDPPro là cửa sổ đang chọn.</li>
 <li>Bấm <kbd>F7</kbd>: script gõ thử 10 dòng (dòng 0 đến 9). So với bảng:
   <table class="reg mini"><tbody>
-  <tr><td>0</td><td>LDI HM10</td><td>5</td><td>MOV K6 HD20</td></tr>
-  <tr><td>1</td><td>MOV K20 HD0</td><td>6</td><td>MOV K0 HD21</td></tr>
-  <tr><td>2</td><td>MOV K120 HD1</td><td>7</td><td>MOV K3 HD22</td></tr>
-  <tr><td>3</td><td>MOV K60 HD2</td><td>8</td><td>MOV K6 HD23</td></tr>
-  <tr><td>4</td><td>MOV K60 HD3</td><td>9</td><td>MOV K15 HD24</td></tr>
+  <tr><td>0</td><td>LDI HM10</td><td>5</td><td>MOV K240 HD4</td></tr>
+  <tr><td>1</td><td>MOV K20 HD0</td><td>6</td><td>MOV K1440 HD5</td></tr>
+  <tr><td>2</td><td>MOV K120 HD1</td><td>7</td><td>MOV K6 HD20</td></tr>
+  <tr><td>3</td><td>MOV K60 HD2</td><td>8</td><td>MOV K0 HD21</td></tr>
+  <tr><td>4</td><td>MOV K60 HD3</td><td>9</td><td>MOV K3 HD22</td></tr>
   </tbody></table></li>
-<li>Đúng thì bấm <kbd>F9</kbd> gõ tiếp hết, khoảng 3–4 phút. Góc màn hiện <i>Dòng n / 812</i>. <b>Không chạm chuột, bàn phím</b>, không để máy ngủ.</li>
-<li>Xong hiện <i>Xong 812 dòng. Bấm kiểm tra chương trình trong XDPPro.</i> Bấm <kbd>F10</kbd> thoát script.</li>
+<li>Đúng thì bấm <kbd>F9</kbd> gõ tiếp hết, khoảng 5–6 phút. Góc màn hiện <i>Dòng n / 1217</i>. <b>Không chạm chuột, bàn phím</b>, không để máy ngủ.</li>
+<li>Xong hiện <i>Xong 1217 dòng. Bấm kiểm tra chương trình trong XDPPro.</i> Bấm <kbd>F10</kbd> thoát script.</li>
 </ol>
-<p class="small">Phím của script: <kbd>Esc</kbd> dừng ngay · <kbd>F9</kbd> gõ tiếp từ dòng đang dừng · <kbd>F8</kbd> quay về dòng 1 · <kbd>F10</kbd> thoát.</p><p class="see"><b>Đúng là thấy:</b> Dòng 0 là LDI HM10, dòng 811 là INC HD140.</p><p class="fix"><b>Nếu không:</b> Chữ gõ vào mà ô không hiện, hoặc dồn sai dòng: bấm Esc, xóa từ dòng sai bằng Delete Row, bấm ô dòng đó rồi F9 gõ tiếp. Lệch nhiều thì tạo dự án mới, bấm F8 rồi gõ lại từ đầu. Máy chậm: mở file .ahk bằng Notepad, đổi 150 thành 300 ở dòng xDelayMs.</p></div><figure class="fig"><div class="pic" style="max-width:862px"><div class="in" style="--mw:440px"><img src="img/dang-go.png" width="539" height="144" alt="Dòng 0 đã gõ LDI HM10, con trỏ ở dòng 1"><span class="mk" style="left:17.63%;top:52.78%;width:56.03%;height:13.19%"><b>1</b></span><span class="mk" style="left:17.63%;top:66.67%;width:56.03%;height:11.81%"><b>2</b></span></div></div><span class="swipe">Kéo ngang để xem hết hình →</span><figcaption><span class="kind shot">Ảnh chụp XDPPro trên máy bạn</span><ol class=lg><li><b>1</b> Dòng 0: LDI HM10</li><li><b>2</b> Script đang gõ dòng tiếp theo</li></ol></figcaption></figure></article><article class="step" id="b4"><div class="txt"><div class="sh"><span class="no">7</span><h3>Kiểm tra chương trình</h3><label class="done"><input type="checkbox" data-step="b4"> Đã làm</label></div>
+<p class="small">Phím của script: <kbd>Esc</kbd> dừng ngay · <kbd>F9</kbd> gõ tiếp từ dòng đang dừng · <kbd>F8</kbd> quay về dòng 1 · <kbd>F10</kbd> thoát.</p><p class="see"><b>Đúng là thấy:</b> Dòng 0 là LDI HM10, dòng 1216 là INC HD140.</p><p class="fix"><b>Nếu không:</b> Chữ gõ vào mà ô không hiện, hoặc dồn sai dòng: bấm Esc, xóa từ dòng sai bằng Delete Row, bấm ô dòng đó rồi F9 gõ tiếp. Lệch nhiều thì tạo dự án mới, bấm F8 rồi gõ lại từ đầu. Máy chậm: mở file .ahk bằng Notepad, đổi 150 thành 300 ở dòng xDelayMs.</p></div><figure class="fig"><div class="pic" style="max-width:862px"><div class="in" style="--mw:440px"><img src="img/dang-go.png" width="539" height="144" alt="Dòng 0 đã gõ LDI HM10, con trỏ ở dòng 1"><span class="mk" style="left:17.63%;top:52.78%;width:56.03%;height:13.19%"><b>1</b></span><span class="mk" style="left:17.63%;top:66.67%;width:56.03%;height:11.81%"><b>2</b></span></div></div><span class="swipe">Kéo ngang để xem hết hình →</span><figcaption><span class="kind shot">Ảnh chụp XDPPro trên máy bạn</span><ol class=lg><li><b>1</b> Dòng 0: LDI HM10</li><li><b>2</b> Script đang gõ dòng tiếp theo</li></ol></figcaption></figure></article><article class="step" id="b4"><div class="txt"><div class="sh"><span class="no">7</span><h3>Kiểm tra chương trình</h3><label class="done"><input type="checkbox" data-step="b4"> Đã làm</label></div>
 <ol>
-<li>Kéo xuống cuối bảng lệnh: dòng <b>812</b> phải là <code>END</code>.</li>
+<li>Kéo xuống cuối bảng lệnh: dòng <b>1217</b> phải là <code>END</code>.</li>
 <li>Bấm nút <b>Thang / Lệnh</b> để về dạng thang. Khung dưới báo <i>Convert Complete</i>.</li>
 <li>Bấm <b>Grammar Check</b> (nút dấu tích cuối thanh công cụ thứ hai).</li>
 <li>Mở thẻ <b>Error List</b> ở khung dưới: phải trống.</li>
 </ol><p class="see"><b>Đúng là thấy:</b> Error List không có dòng nào.</p><p class="fix"><b>Nếu không:</b> Có dòng báo lỗi: xem cột Row, mở file .txt bằng Notepad, so dòng đó (số dòng XDPPro đếm từ 0), sửa tay rồi kiểm lại.</p></div><figure class="fig"><div class="pic" style="max-width:1408px"><div class="in" style="--mw:520px"><img src="img/kiem-tra.png" width="880" height="270" alt="Nút Grammar Check trên thanh công cụ"><span class="mk" style="left:52.73%;top:39.26%;width:8.18%;height:26.67%"><b>1</b></span><span class="mk" style="left:61.14%;top:39.26%;width:8.41%;height:26.67%"><b>2</b></span></div></div><span class="swipe">Kéo ngang để xem hết hình →</span><figcaption><span class="kind shot">Ảnh chụp XDPPro trên máy bạn</span><ol class=lg><li><b>1</b> Nút Thang / Lệnh</li><li><b>2</b> Nút Grammar Check</li></ol></figcaption></figure></article><article class="step" id="b5"><div class="txt"><div class="sh"><span class="no">8</span><h3>Lưu dự án</h3><label class="done"><input type="checkbox" data-step="b5"> Đã làm</label></div>
 <ol>
-<li><b>File → Save</b>. Đặt tên có ngày: <code>HTXLNT-kho-nong-co-16-12-2026</code>, lưu trong <code>C:\HTXLNT</code>.</li>
+<li><b>File → Save</b>. Đặt tên có ngày: <code>HTXLNT-kho-nong-co-29-12-2026</code>, lưu trong <code>C:\HTXLNT</code>.</li>
 <li>Chép thêm 1 bản sang USB. Đây là <b>bản gốc</b> giữ cả chú thích, dùng mỗi lần sửa về sau.</li>
-</ol><p class="see"><b>Đúng là thấy:</b> Thanh tiêu đề XDPPro hiện tên dự án vừa lưu.</p></div><figure class="fig"><div class="pic" style="max-width:638px"><div class="in"><img src="img/dong-cuoi.png" width="399" height="138" alt="Dòng 808 đến 812, dòng cuối là END"><span class="mk" style="left:6.02%;top:52.17%;width:60.15%;height:13.04%"><b>1</b></span></div></div><figcaption><span class="kind shot">Ảnh chụp XDPPro trên máy bạn</span><ol class=lg><li><b>1</b> Dòng 812: END</li></ol></figcaption></figure></article></section><section class="band phase" id="c"><h2><span class="pl">C</span>Kết nối và nạp xuống PLC</h2><article class="step" id="c1"><div class="txt"><div class="sh"><span class="no">9</span><h3>Cài cổng USB trong XDPPro</h3><label class="done"><input type="checkbox" data-step="c1"> Đã làm</label></div>
+</ol><p class="see"><b>Đúng là thấy:</b> Thanh tiêu đề XDPPro hiện tên dự án vừa lưu.</p></div><figure class="fig"><div class="pic" style="max-width:638px"><div class="in"><img src="img/dong-cuoi.png" width="399" height="138" alt="Dòng cuối của bảng lệnh là END"><span class="mk" style="left:6.02%;top:52.17%;width:60.15%;height:13.04%"><b>1</b></span></div></div><figcaption><span class="kind shot">Ảnh chụp XDPPro trên máy bạn</span><ol class=lg><li><b>1</b> Dòng cuối là END (hình chụp từ bản cũ 812 dòng, bản mới END ở dòng 1217)</li></ol></figcaption></figure></article></section><section class="band phase" id="c"><h2><span class="pl">C</span>Kết nối và nạp xuống PLC</h2><article class="step" id="c1"><div class="txt"><div class="sh"><span class="no">9</span><h3>Cài cổng USB trong XDPPro</h3><label class="done"><input type="checkbox" data-step="c1"> Đã làm</label></div>
 <ol>
 <li>Menu <b>Option → Software Serial Port Settings</b>, hoặc nút cài cổng (số 7 ở bước Các nút cần nhớ).</li>
 <li>Bấm <b>New</b>. Chọn cổng <b>USB</b>, giao thức <b>Xnet</b>, loại thiết bị XD.</li>
@@ -138,11 +138,11 @@
 <tr><td>HM(19+n)</td><td>Bơm bùn lần n: bật (ON) / tắt</td><td>—</td></tr>
 <tr><td>D60–D66 + M102</td><td>Chỉnh giờ cách 2: năm, tháng, ngày, giờ, phút, giây, thứ (0 = CN), rồi bật M102 một lần</td><td>—</td></tr>
 </tbody></table>
-<p class="small">Ví dụ lần 5: HD212 giờ, HD213 phút, HD214 số phút, HM24 bật. Lịch không được vắt qua 0 giờ (ví dụ 23:50 chạy 20 phút).</p><p class="see"><b>Đúng là thấy:</b> Trang Lịch bùn trên màn hiện đúng số vừa sửa.</p></div><figure class="fig"><div class="pic"><div class="in" style="--mw:600px"><img src="img/free-monitor.svg" width="760" height="380" alt="Cửa sổ Free Monitoring"></div></div><span class="swipe">Kéo ngang để xem hết hình →</span><figcaption><span class="kind ve">Hình minh họa · chữ trên máy có thể khác</span><ol class=lg><li><b>1</b> Add</li><li><b>2</b> Gõ địa chỉ</li><li><b>3</b> Bấm đúp sửa số, Enter</li></ol></figcaption></figure></article></section><section class="band phase" id="e"><h2><span class="pl">E</span>Sửa chương trình</h2><article class="step" id="e1"><div class="txt"><div class="sh"><span class="no">14</span><h3>Sửa chương trình</h3><label class="done"><input type="checkbox" data-step="e1"> Đã làm</label></div>
+<p class="small">Ví dụ lần 5: HD212 giờ, HD213 phút, HD214 số phút, HM24 bật. Lịch vắt qua 0 giờ được (ví dụ 23:50 chạy 20 phút).</p><p class="see"><b>Đúng là thấy:</b> Trang Lịch bùn trên màn hiện đúng số vừa sửa.</p></div><figure class="fig"><div class="pic"><div class="in" style="--mw:600px"><img src="img/free-monitor.svg" width="760" height="380" alt="Cửa sổ Free Monitoring"></div></div><span class="swipe">Kéo ngang để xem hết hình →</span><figcaption><span class="kind ve">Hình minh họa · chữ trên máy có thể khác</span><ol class=lg><li><b>1</b> Add</li><li><b>2</b> Gõ địa chỉ</li><li><b>3</b> Bấm đúp sửa số, Enter</li></ol></figcaption></figure></article></section><section class="band phase" id="e"><h2><span class="pl">E</span>Sửa chương trình</h2><article class="step" id="e1"><div class="txt"><div class="sh"><span class="no">14</span><h3>Sửa chương trình</h3><label class="done"><input type="checkbox" data-step="e1"> Đã làm</label></div>
 <ol>
 <li>Mở <b>file dự án gốc</b> (File → Open). Chỉ dùng <b>Upload</b> khi mất file gốc: PLC đã khóa thì phải nhập mật khẩu; bản nạp bảo mật thì không tải lên được.</li>
 <li>Chuyển dạng lệnh. Bấm vào ô Instruction của dòng cần sửa, gõ đè, <kbd>Enter</kbd>. Thêm dòng: chọn dòng rồi <b>Insert Row</b>. Xóa: <b>Delete Row</b>.</li>
-<li>Ví dụ bản 16/12: dòng 624, 671, 711, 718 đổi <code>AND SM014</code> thành <code>ANDP SM014</code>.</li>
+<li>Cách này dùng khi chỉ đổi vài dòng. Bản 29/12/2026 đổi nhiều chỗ: tạo dự án mới rồi gõ lại hết bằng script như phần B.</li>
 <li><b>Grammar Check</b> → Error List trống.</li>
 <li><b>Download</b>, chọn <i>Data Maintain, Continue Download</i> → <b>Run</b> nếu PLC chưa tự chạy.</li>
 <li>Xem lại lịch bơm bùn trên màn còn đúng. <b>File → Save As</b> với ngày mới, giữ bản cũ để quay lại khi cần.</li>
@@ -190,7 +190,7 @@
   <li><b>Screen jump</b> (nút chuyển trang): 6 nút ở đáy màn.</li>
   </ul></li>
 <li>Làm thanh 6 nút ở đáy trang 1 trước, chép sang các trang còn lại cho đều.</li>
-<li>Trang 5: cài báo động theo bit M50–M54, M1–M11, M61–M71 với chữ báo trong bảng. Nút Reset (M100) đặt trong cửa sổ xác nhận.</li>
+<li>Trang 5: cài báo động theo bit M50–M59, M1–M11, M61–M71 với chữ báo trong bảng. Nút Reset (M100) đặt trong cửa sổ xác nhận.</li>
 <li>Lưu thường xuyên (<kbd>Ctrl</kbd>+<kbd>S</kbd>).</li>
 </ol>
 <p class="small">Ô "Đang khóa, Mở khóa" trên ảnh mẫu là kiểu của trang mô phỏng. Trên màn thật thay bằng nút Đăng nhập ở phần H.</p><p class="see"><b>Đúng là thấy:</b> Off-line simulation chuyển được đủ 6 trang, bố cục giống ảnh mẫu.</p></div><figure class="fig"><div class="pic"><div class="in" style="--mw:820px"><img src="img/man-6-trang.png" width="1968" height="806" alt="6 trang màn mẫu: Tổng quan, Motor, Cài đặt, Lịch bùn, Báo lỗi, Vào/ra"></div></div><span class="swipe">Kéo ngang để xem hết hình →</span><figcaption><span class="kind mau">Màn mẫu, chụp từ trang mô phỏng tủ PLC</span></figcaption></figure></article><article class="step nofig" id="g4"><div class="txt"><div class="sh"><span class="no">20</span><h3>Chạy thử trên laptop</h3><label class="done"><input type="checkbox" data-step="g4"> Đã làm</label></div>
@@ -255,7 +255,7 @@
 <li>Cất 2 nơi: một bản trên laptop, một bản trên USB để trong két, kèm cả 2 file dự án.</li>
 <li>Chỉ đưa <b>mật khẩu cấp 2</b> cho kỹ sư, trưởng ca. Mật khẩu PLC và cấp 9 giữ riêng.</li>
 <li>Rút hết cáp, đóng cửa trong, khóa cửa ngoài bằng chìa. Cổng nạp PLC và màn đều nằm trong tủ.</li>
-<li>Ghi sổ: ngày, người nạp, bản chương trình PLC (ví dụ 16/12/2026, ANDP), bản dự án màn, việc đã sửa.</li>
+<li>Ghi sổ: ngày, người nạp, bản chương trình PLC (ví dụ 29/12/2026, 1217 dòng), bản dự án màn, việc đã sửa.</li>
 </ol></div></article></section>
 <section class="band">
   <h2>Lỗi thường gặp</h2>

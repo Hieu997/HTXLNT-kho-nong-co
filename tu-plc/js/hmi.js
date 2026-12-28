@@ -248,13 +248,18 @@ SM.hooks.push(() => {
   host.querySelectorAll('[data-now]').forEach(x => { x.textContent = clkTx(SM.clockArr()); });
   if (LOCK.until && !unlocked()) { LOCK.until = 0; buildSet(); }
   const act = [];
-  if (!s.X.X2) act.push(['e', 'Mất pha hoặc sai thứ tự pha (M50)']);
+  if (P.M50) act.push(['e', 'Mất pha hoặc sai thứ tự pha (M50)']);
   if (s.X.X3) act.push(['e', 'Đang nhấn dừng khẩn SB0 (M51)']);
   else if (P.M54) act.push(['e', 'Đã nhả dừng khẩn · bấm Reset để chạy lại (M54)']);
+  if (P.M57) act.push(['e', 'Nhiều motor cùng không hút · kiểm tra cầu chì F8, F4 (M57)']);
   MOT.forEach(m => { if (P.F[m.id]) act.push(['e', `${m.name}: có lệnh chạy nhưng K${m.n} không hút · kiểm tra OL${m.n}, cuộn K${m.n} (${m.mf})`]); });
   MOT.forEach(m => { if (P.W[m.id]) act.push(['e', `${m.name}: không có lệnh mà K${m.n} vẫn hút · contactor dính hoặc ngõ ra ${m.y} của PLC dính (${m.mw})`]); });
   if (P.M52) act.push(['w', `Bơm hố gom chạy liền quá ${P.set.p1max} phút · kiểm tra phao LS1, bơm (M52)`]);
   if (P.M53) act.push(['w', `Bể khử trùng ở mức cao liền quá ${P.set.p4max} phút · kiểm tra bơm cột lọc, cột lọc tắc, phao LS3 (M53)`]);
+  if (P.M55) act.push(['w', `Bể điều hòa ở mức cao liền quá ${P.set.dhmax} phút · kiểm tra 2 bơm điều hòa, phao LS2 (M55)`]);
+  if (P.M56) act.push(['w', 'Có bơm quá 24 giờ chưa chạy · kiểm tra phao (M56)']);
+  if (P.M59) act.push(['w', 'Máy thổi khí ngừng quá 30 phút · kiểm tra công tắc SA5, SA6 (M59)']);
+  if (P.M58) act.push(['w', 'PLC hết pin hoặc đồng hồ sai · thay pin CR2032, chỉnh giờ (M58)']);
   const nE = act.filter(a => a[0] === 'e').length, nW = act.length - nE;
   const al = $('hmiAl');
   al.textContent = nE ? `⚠ ${nE} lỗi` : nW ? `⚠ ${nW} cảnh báo` : 'Bình thường';

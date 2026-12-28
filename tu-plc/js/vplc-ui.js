@@ -11,10 +11,9 @@ const NOTE = {};
   if (f[0]) NOTE[f[0].trim().toUpperCase()] = (f[2] || '').trim();
 });
 const note = o => NOTE[o.s] || (o.t === 'T' && o.n >= 11 && o.n <= 21 ? `Chờ 3 s contactor K${o.n - 10} không hút` : o.t === 'T' && o.n >= 31 && o.n <= 41 ? `Chờ 3 s contactor K${o.n - 30} dính`
-  : ({ C0: 'Đếm phút đổi phiên bơm điều hòa (đặt = HD0)', C1: 'Đếm phút đổi phiên máy thổi khí (đặt = HD1)', C2: 'Đếm phút bơm hố gom chạy liền (đặt = HD2)', C3: 'Đếm phút bể khử trùng cao liền (đặt = HD3)',
-      D22: 'Phút trong ngày = giờ × 60 + phút (từ SD015, SD014)', SM14: 'Xung 1 phút (30 s bật, 30 s tắt)', SM0: 'Luôn bật khi PLC chạy' })[o.s] || '');
+  : ({ D22: 'Phút trong ngày = giờ × 60 + phút (từ SD015, SD014)', SM14: 'Xung 1 phút (30 s bật, 30 s tắt)', SM0: 'Luôn bật khi PLC chạy' })[o.s] || '');
 
-const DEF = ['M0', 'M54', 'M20', 'C0', 'HD0', 'M21', 'C1', 'HD1', 'M30', 'M31', 'D22', 'C2', 'M52', 'T11', 'M1'];
+const DEF = ['M0', 'T60', 'HM154', 'M20', 'HD30', 'HD0', 'M21', 'HD31', 'HD1', 'M30', 'HD33', 'M31', 'D22', 'T11', 'M1'];
 let list = DEF.slice();
 const tb = $('vpWatch');
 function build() {
@@ -61,19 +60,12 @@ $('vpAdd').addEventListener('click', add);
 $('vpAddr').addEventListener('keydown', e => { if (e.key === 'Enter') add(); });
 $('vpAddr').addEventListener('input', e => e.target.setCustomValidity(''));
 
-/* chọn bộ não */
-document.querySelectorAll('[data-eng]').forEach(b => b.addEventListener('click', () => {
-  if (SM.eng !== b.dataset.eng) { SM.eng = b.dataset.eng; if (SM.eng === 'il') SM.vplc.powerOff(); }
-  document.querySelectorAll('[data-eng]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.eng === SM.eng)));
-}));
-
 const info = $('vpInfo');
 let k = 0;
 SM.hooks.push(() => {
   if (++k % 3) return;
   const V = SM.vplc;
-  if (!V) { info.textContent = 'Chưa nạp được PLC ảo, đang dùng mô hình JS.'; return; }
-  if (SM.eng !== 'il') { info.innerHTML = 'Đang chạy <b>mô hình JS</b> (bản viết lại logic để vẽ). Bấm "PLC ảo" để chạy đúng file nạp vào PLC.'; upd(); return; }
+  if (!V) { info.textContent = 'Chưa nạp được PLC ảo.'; return; }
   const n = V.code.length, er = V.errors.length, re = V.runErr.n;
   info.innerHTML = `Đang chạy <b>${n} lệnh</b> của <b>chuong-trinh-XD3-48R-E.txt</b> · ` +
     (er ? `<span class="bad">${er} lệnh lỗi: dòng ${V.errors[0].line} ${esc(V.errors[0].src)} (${esc(V.errors[0].msg)})</span>` : 'không có lệnh lỗi') +

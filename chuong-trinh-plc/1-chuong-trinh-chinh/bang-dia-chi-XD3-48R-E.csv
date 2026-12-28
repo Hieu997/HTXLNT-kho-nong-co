@@ -49,9 +49,12 @@ M8,C1,Lỗi không hút · Định lượng 2,PLC
 M9,C1,Lỗi không hút · Khuấy hóa chất,PLC
 M10,C1,Lỗi không hút · Bơm cột lọc A,PLC
 M11,C1,Lỗi không hút · Bơm cột lọc B,PLC
-M20,E2,"Phiên bơm điều hòa: tắt = A, bật = B",PLC
-M21,E4,"Phiên máy thổi khí: tắt = máy 1, bật = máy 2",PLC
-M30,D2,Đến giờ bơm bùn,PLC
+M20,E2,"Phiên bơm điều hòa: tắt = A, bật = B (chép từ HM120)",PLC
+M21,E4,"Phiên máy thổi khí: tắt = máy 1, bật = máy 2 (chép từ HM121)",PLC
+M80,B4,"Phao LS1 cao, đã lọc rung",PLC
+M81,B4,"Phao LS2 cao, đã lọc rung",PLC
+M82,B4,"Phao LS3 cao, đã lọc rung",PLC
+M30,D2b,Đến giờ bơm bùn,PLC
 M31,D3,Đến giờ khuấy,PLC
 M40,E2,Bơm điều hòa A sẵn sàng,PLC
 M41,E2,Bơm điều hòa B sẵn sàng,PLC
@@ -61,7 +64,12 @@ M50,B,Báo mất pha,PLC
 M51,B,Báo đang dừng khẩn,PLC
 M52,F1,Cảnh báo bơm hố gom chạy liền,PLC
 M53,F2,Cảnh báo bể khử trùng cao liền,PLC
-M54,B,Chờ Reset sau dừng khẩn,PLC
+M54,B1,Chờ Reset sau dừng khẩn (chép từ HM154),PLC
+M55,F3,Cảnh báo bể điều hòa cao liền,PLC
+M56,F4,"Cảnh báo bơm quá 24 giờ chưa chạy, nghi phao hỏng",PLC
+M57,C3,"Báo nhiều motor cùng không hút: kiểm tra F8, F4",PLC
+M58,D5,Báo PLC hết pin hoặc đồng hồ sai,PLC
+M59,F5,Cảnh báo máy thổi khí ngừng quá 30 phút,PLC
 M61,C2,Contactor hoặc ngõ ra dính · Bơm hố gom,PLC
 M62,C2,Contactor hoặc ngõ ra dính · Bơm điều hòa A,PLC
 M63,C2,Contactor hoặc ngõ ra dính · Bơm điều hòa B,PLC
@@ -80,28 +88,56 @@ M103,D4,Nút Lấy giờ hiện tại (nhấn nhả),Màn hình
 M104,D4,Xung ghi giờ,PLC
 M105,D4,"Ô nhập giờ sai, không ghi",PLC
 M106,D4,Xung lấy giờ,PLC
-HM20,D2,Bật/tắt bơm bùn lần 1,Màn hình
-HM21,D2,Bật/tắt bơm bùn lần 2,Màn hình
-HM22,D2,Bật/tắt bơm bùn lần 3,Màn hình
-HM23,D2,Bật/tắt bơm bùn lần 4,Màn hình
-HM24,D2,Bật/tắt bơm bùn lần 5,Màn hình
-HM25,D2,Bật/tắt bơm bùn lần 6,Màn hình
-HM26,D2,Bật/tắt bơm bùn lần 7,Màn hình
-HM27,D2,Bật/tắt bơm bùn lần 8,Màn hình
-HM28,D2,Bật/tắt bơm bùn lần 9,Màn hình
-HM29,D2,Bật/tắt bơm bùn lần 10,Màn hình
-HM30,D2,Bật/tắt bơm bùn lần 11,Màn hình
-HM31,D2,Bật/tắt bơm bùn lần 12,Màn hình
-HM32,D2,Bật/tắt bơm bùn lần 13,Màn hình
-HM33,D2,Bật/tắt bơm bùn lần 14,Màn hình
-HM34,D2,Bật/tắt bơm bùn lần 15,Màn hình
-HM35,D2,Bật/tắt bơm bùn lần 16,Màn hình
-HM36,D2,Bật/tắt bơm bùn lần 17,Màn hình
-HM37,D2,Bật/tắt bơm bùn lần 18,Màn hình
-HM38,D2,Bật/tắt bơm bùn lần 19,Màn hình
-HM39,D2,Bật/tắt bơm bùn lần 20,Màn hình
+M110,D2a,Vừa sang phút mới: xét lịch trong vòng quét này,PLC
+M112,D2a,Vừa chỉnh giờ trên màn (bật 2 giây),PLC
+HM20,D2b,Bật/tắt bơm bùn lần 1,Màn hình
+HM21,D2b,Bật/tắt bơm bùn lần 2,Màn hình
+HM22,D2b,Bật/tắt bơm bùn lần 3,Màn hình
+HM23,D2b,Bật/tắt bơm bùn lần 4,Màn hình
+HM24,D2b,Bật/tắt bơm bùn lần 5,Màn hình
+HM25,D2b,Bật/tắt bơm bùn lần 6,Màn hình
+HM26,D2b,Bật/tắt bơm bùn lần 7,Màn hình
+HM27,D2b,Bật/tắt bơm bùn lần 8,Màn hình
+HM28,D2b,Bật/tắt bơm bùn lần 9,Màn hình
+HM29,D2b,Bật/tắt bơm bùn lần 10,Màn hình
+HM30,D2b,Bật/tắt bơm bùn lần 11,Màn hình
+HM31,D2b,Bật/tắt bơm bùn lần 12,Màn hình
+HM32,D2b,Bật/tắt bơm bùn lần 13,Màn hình
+HM33,D2b,Bật/tắt bơm bùn lần 14,Màn hình
+HM34,D2b,Bật/tắt bơm bùn lần 15,Màn hình
+HM35,D2b,Bật/tắt bơm bùn lần 16,Màn hình
+HM36,D2b,Bật/tắt bơm bùn lần 17,Màn hình
+HM37,D2b,Bật/tắt bơm bùn lần 18,Màn hình
+HM38,D2b,Bật/tắt bơm bùn lần 19,Màn hình
+HM39,D2b,Bật/tắt bơm bùn lần 20,Màn hình
 HM10,A1,Đã nạp giá trị mặc định,PLC
 HM11,A1b,Đã nạp lịch bơm bùn 20 lần,PLC
+HM12,D2a,Đã ghi mốc xét lịch lần đầu,PLC
+HM101,C1,"Lỗi không hút, giữ khi cúp điện · Bơm hố gom",PLC
+HM102,C1,"Lỗi không hút, giữ khi cúp điện · Bơm điều hòa A",PLC
+HM103,C1,"Lỗi không hút, giữ khi cúp điện · Bơm điều hòa B",PLC
+HM104,C1,"Lỗi không hút, giữ khi cúp điện · Bơm bùn",PLC
+HM105,C1,"Lỗi không hút, giữ khi cúp điện · Máy thổi khí 1",PLC
+HM106,C1,"Lỗi không hút, giữ khi cúp điện · Máy thổi khí 2",PLC
+HM107,C1,"Lỗi không hút, giữ khi cúp điện · Định lượng 1",PLC
+HM108,C1,"Lỗi không hút, giữ khi cúp điện · Định lượng 2",PLC
+HM109,C1,"Lỗi không hút, giữ khi cúp điện · Khuấy hóa chất",PLC
+HM110,C1,"Lỗi không hút, giữ khi cúp điện · Bơm cột lọc A",PLC
+HM111,C1,"Lỗi không hút, giữ khi cúp điện · Bơm cột lọc B",PLC
+HM120,E2,"Phiên bơm điều hòa, giữ khi cúp điện",PLC
+HM121,E4,"Phiên máy thổi khí, giữ khi cúp điện",PLC
+HM154,B1,"Chờ Reset sau dừng khẩn, giữ khi cúp điện",PLC
+HM161,C2,"Contactor dính, giữ khi cúp điện · Bơm hố gom",PLC
+HM162,C2,"Contactor dính, giữ khi cúp điện · Bơm điều hòa A",PLC
+HM163,C2,"Contactor dính, giữ khi cúp điện · Bơm điều hòa B",PLC
+HM164,C2,"Contactor dính, giữ khi cúp điện · Bơm bùn",PLC
+HM165,C2,"Contactor dính, giữ khi cúp điện · Máy thổi khí 1",PLC
+HM166,C2,"Contactor dính, giữ khi cúp điện · Máy thổi khí 2",PLC
+HM167,C2,"Contactor dính, giữ khi cúp điện · Định lượng 1",PLC
+HM168,C2,"Contactor dính, giữ khi cúp điện · Định lượng 2",PLC
+HM169,C2,"Contactor dính, giữ khi cúp điện · Khuấy hóa chất",PLC
+HM170,C2,"Contactor dính, giữ khi cúp điện · Bơm cột lọc A",PLC
+HM171,C2,"Contactor dính, giữ khi cúp điện · Bơm cột lọc B",PLC
 T11,C1,Chờ 3 s contactor hút · Bơm hố gom,PLC
 T12,C1,Chờ 3 s contactor hút · Bơm điều hòa A,PLC
 T13,C1,Chờ 3 s contactor hút · Bơm điều hòa B,PLC
@@ -124,53 +160,83 @@ T38,C2,Chờ 3 s contactor dính · Định lượng 2,PLC
 T39,C2,Chờ 3 s contactor dính · Khuấy hóa chất,PLC
 T40,C2,Chờ 3 s contactor dính · Bơm cột lọc A,PLC
 T41,C2,Chờ 3 s contactor dính · Bơm cột lọc B,PLC
-C0,E2,Đếm phút đổi phiên bơm điều hòa,PLC
-C1,E4,Đếm phút đổi phiên máy thổi khí,PLC
+T60,B2,Chờ điện ổn định 10 s,PLC
+T61,B3,"Khởi động lần lượt: bơm cột lọc A, 3 s",PLC
+T63,B3,"Khởi động lần lượt: bơm điều hòa, 9 s",PLC
+T64,B3,"Khởi động lần lượt: bơm hố gom, 12 s",PLC
+T65,B3,"Khởi động lần lượt: bơm bùn, 15 s",PLC
+T66,B3,"Khởi động lần lượt: khuấy, 18 s",PLC
+T67,B2,Báo mất pha trễ 3 s,PLC
+T69,E7,Bơm cột lọc B vào sau A 3 s,PLC
+T70,B4,Lọc rung phao LS1 lên 3 s,PLC
+T71,B4,Lọc rung phao LS1 xuống 5 s,PLC
+T72,B4,Lọc rung phao LS2 lên 3 s,PLC
+T73,B4,Lọc rung phao LS2 xuống 5 s,PLC
+T74,B4,Lọc rung phao LS3 lên 3 s,PLC
+T75,B4,Lọc rung phao LS3 xuống 5 s,PLC
+T76,D1,Đồng hồ đọc ổn định sau 2 s,PLC
+T77,D2a,Hết thời gian chỉnh giờ 2 s,PLC
+T78,D2a,Sang phút mới ổn định 1 s,PLC
 C2,F1,Đếm phút bơm hố gom chạy liền,PLC
 C3,F2,Đếm phút bể khử trùng cao liền,PLC
+C4,F3,Đếm phút bể điều hòa cao liền,PLC
+C5,F4,Đếm phút bơm hố gom chưa chạy,PLC
+C6,F4,Đếm phút bơm điều hòa chưa chạy,PLC
+C7,F4,Đếm phút bơm cột lọc chưa chạy,PLC
+C8,F5,Đếm phút không có máy thổi khí,PLC
 D20,D1,Giờ hiện tại,PLC
 D21,D1,Phút hiện tại,PLC
 D22,D1,Phút trong ngày (D23 bị MUL dùng),PLC
-D200,D2,Bơm bùn lần 1: phút bắt đầu,PLC
-D201,D2,Bơm bùn lần 1: phút kết thúc,PLC
-D202,D2,Bơm bùn lần 2: phút bắt đầu,PLC
-D203,D2,Bơm bùn lần 2: phút kết thúc,PLC
-D204,D2,Bơm bùn lần 3: phút bắt đầu,PLC
-D205,D2,Bơm bùn lần 3: phút kết thúc,PLC
-D206,D2,Bơm bùn lần 4: phút bắt đầu,PLC
-D207,D2,Bơm bùn lần 4: phút kết thúc,PLC
-D208,D2,Bơm bùn lần 5: phút bắt đầu,PLC
-D209,D2,Bơm bùn lần 5: phút kết thúc,PLC
-D210,D2,Bơm bùn lần 6: phút bắt đầu,PLC
-D211,D2,Bơm bùn lần 6: phút kết thúc,PLC
-D212,D2,Bơm bùn lần 7: phút bắt đầu,PLC
-D213,D2,Bơm bùn lần 7: phút kết thúc,PLC
-D214,D2,Bơm bùn lần 8: phút bắt đầu,PLC
-D215,D2,Bơm bùn lần 8: phút kết thúc,PLC
-D216,D2,Bơm bùn lần 9: phút bắt đầu,PLC
-D217,D2,Bơm bùn lần 9: phút kết thúc,PLC
-D218,D2,Bơm bùn lần 10: phút bắt đầu,PLC
-D219,D2,Bơm bùn lần 10: phút kết thúc,PLC
-D220,D2,Bơm bùn lần 11: phút bắt đầu,PLC
-D221,D2,Bơm bùn lần 11: phút kết thúc,PLC
-D222,D2,Bơm bùn lần 12: phút bắt đầu,PLC
-D223,D2,Bơm bùn lần 12: phút kết thúc,PLC
-D224,D2,Bơm bùn lần 13: phút bắt đầu,PLC
-D225,D2,Bơm bùn lần 13: phút kết thúc,PLC
-D226,D2,Bơm bùn lần 14: phút bắt đầu,PLC
-D227,D2,Bơm bùn lần 14: phút kết thúc,PLC
-D228,D2,Bơm bùn lần 15: phút bắt đầu,PLC
-D229,D2,Bơm bùn lần 15: phút kết thúc,PLC
-D230,D2,Bơm bùn lần 16: phút bắt đầu,PLC
-D231,D2,Bơm bùn lần 16: phút kết thúc,PLC
-D232,D2,Bơm bùn lần 17: phút bắt đầu,PLC
-D233,D2,Bơm bùn lần 17: phút kết thúc,PLC
-D234,D2,Bơm bùn lần 18: phút bắt đầu,PLC
-D235,D2,Bơm bùn lần 18: phút kết thúc,PLC
-D236,D2,Bơm bùn lần 19: phút bắt đầu,PLC
-D237,D2,Bơm bùn lần 19: phút kết thúc,PLC
-D238,D2,Bơm bùn lần 20: phút bắt đầu,PLC
-D239,D2,Bơm bùn lần 20: phút kết thúc,PLC
+D24,D1,Ngày trong tháng,PLC
+D25,D2a,Số phút đã qua từ lần xét lịch trước,PLC
+D26,D2a,Cách mấy ngày so với lần xét lịch trước,PLC
+D30,C3,Số motor đang lỗi không hút,PLC
+HD30,E2,"Số phút đã chạy của phiên bơm điều hòa, giữ khi cúp điện",PLC
+HD31,E4,"Số phút đã chạy của phiên máy thổi khí, giữ khi cúp điện",PLC
+HD32,D2a,Phút xét lịch gần nhất,PLC
+HD33,D2b,Số phút bơm bùn còn phải chạy,PLC
+HD34,D2a,Ngày xét lịch gần nhất,PLC
+HD35,D2b,Lượt bơm bùn đang chạy (1–20),PLC
+D200,D2b,Bơm bùn lần 1: phút bắt đầu,PLC
+D201,D2b,Bơm bùn lần 1: số phút đã qua từ giờ bắt đầu,PLC
+D202,D2b,Bơm bùn lần 2: phút bắt đầu,PLC
+D203,D2b,Bơm bùn lần 2: số phút đã qua từ giờ bắt đầu,PLC
+D204,D2b,Bơm bùn lần 3: phút bắt đầu,PLC
+D205,D2b,Bơm bùn lần 3: số phút đã qua từ giờ bắt đầu,PLC
+D206,D2b,Bơm bùn lần 4: phút bắt đầu,PLC
+D207,D2b,Bơm bùn lần 4: số phút đã qua từ giờ bắt đầu,PLC
+D208,D2b,Bơm bùn lần 5: phút bắt đầu,PLC
+D209,D2b,Bơm bùn lần 5: số phút đã qua từ giờ bắt đầu,PLC
+D210,D2b,Bơm bùn lần 6: phút bắt đầu,PLC
+D211,D2b,Bơm bùn lần 6: số phút đã qua từ giờ bắt đầu,PLC
+D212,D2b,Bơm bùn lần 7: phút bắt đầu,PLC
+D213,D2b,Bơm bùn lần 7: số phút đã qua từ giờ bắt đầu,PLC
+D214,D2b,Bơm bùn lần 8: phút bắt đầu,PLC
+D215,D2b,Bơm bùn lần 8: số phút đã qua từ giờ bắt đầu,PLC
+D216,D2b,Bơm bùn lần 9: phút bắt đầu,PLC
+D217,D2b,Bơm bùn lần 9: số phút đã qua từ giờ bắt đầu,PLC
+D218,D2b,Bơm bùn lần 10: phút bắt đầu,PLC
+D219,D2b,Bơm bùn lần 10: số phút đã qua từ giờ bắt đầu,PLC
+D220,D2b,Bơm bùn lần 11: phút bắt đầu,PLC
+D221,D2b,Bơm bùn lần 11: số phút đã qua từ giờ bắt đầu,PLC
+D222,D2b,Bơm bùn lần 12: phút bắt đầu,PLC
+D223,D2b,Bơm bùn lần 12: số phút đã qua từ giờ bắt đầu,PLC
+D224,D2b,Bơm bùn lần 13: phút bắt đầu,PLC
+D225,D2b,Bơm bùn lần 13: số phút đã qua từ giờ bắt đầu,PLC
+D226,D2b,Bơm bùn lần 14: phút bắt đầu,PLC
+D227,D2b,Bơm bùn lần 14: số phút đã qua từ giờ bắt đầu,PLC
+D228,D2b,Bơm bùn lần 15: phút bắt đầu,PLC
+D229,D2b,Bơm bùn lần 15: số phút đã qua từ giờ bắt đầu,PLC
+D230,D2b,Bơm bùn lần 16: phút bắt đầu,PLC
+D231,D2b,Bơm bùn lần 16: số phút đã qua từ giờ bắt đầu,PLC
+D232,D2b,Bơm bùn lần 17: phút bắt đầu,PLC
+D233,D2b,Bơm bùn lần 17: số phút đã qua từ giờ bắt đầu,PLC
+D234,D2b,Bơm bùn lần 18: phút bắt đầu,PLC
+D235,D2b,Bơm bùn lần 18: số phút đã qua từ giờ bắt đầu,PLC
+D236,D2b,Bơm bùn lần 19: phút bắt đầu,PLC
+D237,D2b,Bơm bùn lần 19: số phút đã qua từ giờ bắt đầu,PLC
+D238,D2b,Bơm bùn lần 20: phút bắt đầu,PLC
+D239,D2b,Bơm bùn lần 20: số phút đã qua từ giờ bắt đầu,PLC
 D50,D4,Đồng hồ PLC đọc bằng TRD: năm (2 số),PLC
 D60,D4,Ô nhập giờ mới: năm (2 số),Màn hình
 D51,D4,Đồng hồ PLC đọc bằng TRD: tháng,PLC
@@ -194,6 +260,8 @@ HD0,A,"phút luân phiên bơm điều hòa · giới hạn 1–600, mặc đị
 HD1,A,"phút luân phiên máy thổi khí · giới hạn 10–1440, mặc định 120",Màn hình
 HD2,A,"giới hạn bơm hố gom chạy liền (phút) · giới hạn 5–600, mặc định 60",Màn hình
 HD3,A,"giới hạn bể khử trùng cao liền (phút) · giới hạn 5–600, mặc định 60",Màn hình
+HD4,A,"giới hạn bể điều hòa cao liền (phút) · giới hạn 5–1440, mặc định 240",Màn hình
+HD5,A,"bơm không chạy quá số phút này thì nghi phao hỏng · giới hạn 60–20000, mặc định 1440",Màn hình
 HD20,A,"khuấy: giờ bắt đầu · giới hạn 0–23, mặc định 6",Màn hình
 HD21,A,"khuấy: phút bắt đầu · giới hạn 0–59, mặc định 0",Màn hình
 HD22,A,"khuấy: cách mấy giờ · giới hạn 1–12, mặc định 3",Màn hình

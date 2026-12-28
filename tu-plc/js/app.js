@@ -61,8 +61,8 @@ const tod0 = now0.getHours() * 3600 + now0.getMinutes() * 60 + now0.getSeconds()
 const P3DEF = Array.from({ length: 20 }, (_, i) => ({ on: i < 2, h: i < 2 ? [8, 16][i] : i - 2, m: 0, d: 20 }));
 const P3H = P3DEF.map(x => x.h);
 const initPlc = () => ({
-  F: {}, ft: {}, W: {}, wt: {}, R: {}, M20: false, M21: false, t0: 0, t1: 0, c2: 0, c3: 0, M52: false, M53: false, M54: false, hr: {}, starts: {}, prevFb: {}, log: [], seen: {},
-  set: { alt1: 20, alt2: 120, p1max: 60, p4max: 60,
+  F: {}, ft: {}, W: {}, wt: {}, R: {}, M20: false, M21: false, t0: 0, t1: 0, c2: 0, c3: 0, M52: false, M53: false, M54: false, M55: false, M56: false, M57: false, M58: false, M59: false, hr: {}, starts: {}, prevFb: {}, log: [], seen: {},
+  set: { alt1: 20, alt2: 120, p1max: 60, p4max: 60, dhmax: 240, nghi: 1440,
     p3: P3DEF.map(x => ({ ...x })), clk: null,
     mx: { h: 6, m: 0, every: 3, n: 6, d: 15 } }
 });
@@ -82,15 +82,12 @@ const clockArr = () => { const d = new Date(day0 + (tod0 + S.t + S.clk) * 1000);
 const CLKLIM = [[0, 99], [1, 12], [1, 31], [0, 23], [0, 59], [0, 59], [0, 6]];
 const clkBad = v => !Array.isArray(v) || v.some((x, i) => !(Number.isInteger(x) && x >= CLKLIM[i][0] && x <= CLKLIM[i][1]));
 function clockGet() {
-  if (ENG === 'il' && vReady() && plcOn()) { if (!Array.isArray(S.plc.set.clk)) S.plc.set.clk = clockArr(); vPress('M103'); return; }
-  S.plc.set.clk = clockArr();
+  if (!Array.isArray(S.plc.set.clk)) S.plc.set.clk = clockArr();
+  if (vReady() && plcOn()) vPress('M103');
 }
 function clockSet() {
-  const v = S.plc.set.clk;
-  if (ENG === 'il' && vReady() && plcOn()) { vPress('M102'); return !V.bit('M105'); }
-  if (clkBad(v)) return false;                                   /* M105 bật: không ghi */
-  clkWrite(v);
-  return true;
+  if (!vReady() || !plcOn()) return false;
+  vPress('M102'); return !V.bit('M105');                          /* M105 bật: ô nhập sai, không ghi */
 }
 const phOK = () => S.cb && !S.lossL3 && !S.seqBad;
 const ctrl = () => phOK() && !S.estop;
@@ -107,100 +104,44 @@ const f6On = () => S.cb && S.f6ok;          // dây 106: nguồn 220V sang tủ 
 const schP3 = () => S.plc.set.p3.filter(s => s.on).map(s => { const a = s.h * 3600 + s.m * 60; return [a, a + s.d * 60]; });
 const schMX = () => {
   const c = S.plc.set.mx, out = [];
-  for (let i = 0; i < c.n; i++) { const a = (c.h + i * c.every) * 3600 + c.m * 60; if (a < 86400) out.push([a, a + c.d * 60]); }
+  for (let i = 0; i < c.n; i++) { const a = (c.h + i * c.every) * 3600 + c.m * 60; if (i * c.every < 24) out.push([a % 86400, a % 86400 + c.d * 60]); }
   return out;
 };
-const inSch = (list, T) => list.some(([a, b]) => T >= a && T < b);
 
-/* ---------- chương trình PLC (mô phỏng một vòng quét) ---------- */
+/* ---------- nhật ký sự kiện của trang mô phỏng ---------- */
 const logEv = (key, msg, on) => {
   const P = S.plc;
   if (on && !P.seen[key]) { P.seen[key] = true; P.log.unshift({ t: tod(), msg, kind: 'on' }); }
   if (!on && P.seen[key]) { P.seen[key] = false; P.log.unshift({ t: tod(), msg: msg + ' · đã hết', kind: 'off' }); }
   if (P.log.length > 40) P.log.length = 40;
 };
-function plcScan(dt) {
-  const P = S.plc, X = S.X, Y = S.Y;
-  if (!plcOn()) {
-    Object.keys(X).forEach(k => { X[k] = false; });
-    MOT.forEach(m => { Y[m.id] = false; P.F[m.id] = false; P.ft[m.id] = 0; P.W[m.id] = false; P.wt[m.id] = 0; P.prevFb[m.id] = false; });
-    /* M, C mất khi mất điện: phiên luân phiên về bơm A, máy thổi 1 và đếm lại từ đầu (giống PLC ảo) */
-    P.M0 = P.M52 = P.M53 = P.M54 = P.M30 = P.M31 = P.M20 = P.M21 = false; P.c2 = 0; P.c3 = 0; P.t0 = 0; P.t1 = 0; P.seen = {};
-    return;
-  }
-  /* đọc ngõ vào */
-  IN.forEach(i => { X[i.a] = !!i.f(); });
-  /* A2: kiểm tra giá trị cài đặt, ngoài giới hạn thì trả về mặc định */
-  checkSettings(P.set);
-  /* B1–B3: dừng khẩn chốt M54, phải bấm Reset mới chạy lại */
-  if (X.X3) P.M54 = true;
-  const M0 = X.X2 && !X.X3 && !P.M54;
-  P.M0 = M0;
-  /* phát hiện lỗi: có lệnh chạy mà contactor không hút sau 3 s */
-  MOT.forEach(m => {
-    if (Y[m.id] && !X[m.xf]) P.ft[m.id] += dt; else P.ft[m.id] = 0;
-    if (P.ft[m.id] >= 3 && !P.F[m.id]) P.F[m.id] = true;
-    /* contactor dính: đang Tự động, không có lệnh mà K vẫn hút sau 3 s */
-    if (X[m.xa] && !Y[m.id] && X[m.xf]) P.wt[m.id] += dt; else P.wt[m.id] = 0;
-    if (P.wt[m.id] >= 3 && !P.W[m.id]) P.W[m.id] = true;
-    /* đếm giờ chạy, số lần chạy */
-    if (X[m.xf]) P.hr[m.id] += dt / 3600;
-    if (X[m.xf] && !P.prevFb[m.id]) P.starts[m.id]++;
-    P.prevFb[m.id] = X[m.xf];
-  });
-  /* bơm hố gom chạy liên tục quá lâu: phao kẹt hoặc bơm không lên nước */
-  if (X[byId('P1').xf]) P.c2 += dt; else P.c2 = 0;
-  P.M52 = P.c2 >= P.set.p1max * 60;
-  /* bể khử trùng ở mức cao liên tục quá lâu: bơm cột lọc không bơm được, cột lọc tắc, hoặc phao LS3 kẹt */
-  if (X.X32) P.c3 += dt; else P.c3 = 0;
-  P.M53 = P.c3 >= P.set.p4max * 60;
-  const T = tod();
-  P.M30 = inSch(schP3(), T); P.M31 = inSch(schMX(), T);
-  const av = id => { const m = byId(id); return X[m.xa] && !P.F[id] && M0; };
-  /* M40–M43: máy sẵn sàng (Tự động, không lỗi, hệ thống sẵn sàng) */
-  ['P2A', 'P2B', 'B1', 'B2'].forEach(id => { P.R[id] = av(id); });
-  const Rd = P.R;
-  const fb2 = X[byId('P2A').xf] || X[byId('P2B').xf], fb5 = X[byId('B1').xf] || X[byId('B2').xf];
-  /* luân phiên theo thời gian chạy */
-  if (X.X1 && fb2) { P.t0 += dt; if (P.t0 >= P.set.alt1 * 60) { P.t0 = 0; P.M20 = !P.M20; } }
-  if (M0 && fb5) { P.t1 += dt; if (P.t1 >= P.set.alt2 * 60) { P.t1 = 0; P.M21 = !P.M21; } }
-  Y.P1 = av('P1') && X.X0;
-  /* khóa chéo thêm bằng phản hồi: máy kia đang hút (kể cả chạy Tay) thì không ra lệnh, tránh báo lỗi giả */
-  const xf = id => X[byId(id).xf];
-  Y.P2A = X.X1 && Rd.P2A && (!P.M20 || !Rd.P2B) && !xf('P2B');
-  Y.P2B = X.X1 && Rd.P2B && (P.M20 || !Rd.P2A) && !Y.P2A && !xf('P2A');
-  Y.P3 = av('P3') && P.M30;
-  Y.B1 = Rd.B1 && (!P.M21 || !Rd.B2) && !xf('B2');
-  Y.B2 = Rd.B2 && (P.M21 || !Rd.B1) && !Y.B1 && !xf('B1');
-  /* 2 bơm cột lọc chạy song song theo phao LS3, không luân phiên */
-  Y.P4A = av('P4A') && X.X32; Y.P4B = av('P4B') && X.X32;
-  Y.D1 = av('D1') && fb2; Y.D2 = av('D2') && fb2;
-  Y.MX = av('MX') && P.M31;
-  logAll();
-}
-/* nhật ký sự kiện (dùng chung cho mô hình JS và PLC ảo) */
 function logAll() {
   const P = S.plc, X = S.X;
   MOT.forEach(m => {
     logEv('F' + m.id, `${m.name}: có lệnh chạy nhưng K${m.n} không hút (kiểm tra OL${m.n}, cuộn K${m.n})`, P.F[m.id]);
     logEv('W' + m.id, `${m.name}: không có lệnh mà K${m.n} vẫn hút (contactor dính hoặc ngõ ra ${m.y} dính)`, P.W[m.id]);
   });
-  logEv('PH', 'Mất pha hoặc sai thứ tự pha (X2 tắt)', !X.X2);
+  logEv('M57', 'Nhiều motor cùng không hút: kiểm tra cầu chì F8, F4 (M57)', P.M57);
+  logEv('PH', 'Mất pha hoặc sai thứ tự pha (M50)', P.M50);
   logEv('ES', 'Đang nhấn dừng khẩn SB0 (X3)', X.X3);
   logEv('M54', 'Đã nhả dừng khẩn, chờ bấm Reset để chạy lại (M54)', P.M54 && !X.X3);
   logEv('M52', `Bơm hố gom chạy liên tục quá ${P.set.p1max} phút (kiểm tra phao LS1, bơm)`, P.M52);
   logEv('M53', `Bể khử trùng ở mức cao liên tục quá ${P.set.p4max} phút (kiểm tra bơm cột lọc, cột lọc tắc, phao LS3)`, P.M53);
+  logEv('M55', `Bể điều hòa ở mức cao liên tục quá ${P.set.dhmax} phút (kiểm tra 2 bơm điều hòa, phao LS2)`, P.M55);
+  logEv('M56', 'Có bơm quá 24 giờ chưa chạy (kiểm tra phao)', P.M56);
+  logEv('M58', 'PLC hết pin hoặc đồng hồ sai (M58)', P.M58);
+  logEv('M59', 'Máy thổi khí ngừng quá 30 phút (kiểm tra công tắc SA5, SA6)', P.M59);
 }
 
 /* ---------- PLC ảo: chạy đúng danh sách lệnh trong chuong-trinh-XD3-48R-E.txt ----------
-   Mô hình JS ở trên (plcScan) là bản viết lại để vẽ, PLC ảo chạy chính file nạp vào PLC.
    Ánh xạ: ngõ vào X từ thiết bị trên trang → PLC ảo; Y → lệnh contactor;
    ô cài đặt trên màn (S.plc.set) ↔ HD, HM; nút màn: Reset M100, Lấy giờ M103, Ghi giờ M102 (ô giờ D60–D66). */
-let ENG = 'il', V = null, vSync = null;
+let V = null, vSync = null;
 const SETMAP = () => {
   const st = S.plc.set, L = [
     ['HD0', () => st.alt1, v => { st.alt1 = v; }], ['HD1', () => st.alt2, v => { st.alt2 = v; }],
     ['HD2', () => st.p1max, v => { st.p1max = v; }], ['HD3', () => st.p4max, v => { st.p4max = v; }],
+    ['HD4', () => st.dhmax, v => { st.dhmax = v; }], ['HD5', () => st.nghi, v => { st.nghi = v; }],
     ['HD20', () => st.mx.h, v => { st.mx.h = v; }], ['HD21', () => st.mx.m, v => { st.mx.m = v; }],
     ['HD22', () => st.mx.every, v => { st.mx.every = v; }], ['HD23', () => st.mx.n, v => { st.mx.n = v; }], ['HD24', () => st.mx.d, v => { st.mx.d = v; }]
   ];
@@ -244,9 +185,9 @@ function vMap() {
     P.hr[m.id] = w('HD' + (100 + 2 * i)) + w('HD' + (101 + 2 * i)) / 60; P.starts[m.id] = w('HD' + (130 + i));
   });
   P.M0 = b('M0'); P.M20 = b('M20'); P.M21 = b('M21'); P.M30 = b('M30'); P.M31 = b('M31');
-  P.M52 = b('M52'); P.M53 = b('M53'); P.M54 = b('M54');
+  ['M50', 'M52', 'M53', 'M54', 'M55', 'M56', 'M57', 'M58', 'M59'].forEach(a => { P[a] = b(a); });
   P.R = { P2A: b('M40'), P2B: b('M41'), B1: b('M42'), B2: b('M43') };
-  P.t0 = w('C0') * 60; P.t1 = w('C1') * 60; P.c2 = w('C2') * 60; P.c3 = w('C3') * 60;
+  P.t0 = w('HD30') * 60; P.t1 = w('HD31') * 60; P.c2 = w('C2') * 60; P.c3 = w('C3') * 60;
 }
 function ilScan(dt) {
   const P = S.plc, X = S.X;
@@ -254,7 +195,7 @@ function ilScan(dt) {
     if (V.scans) V.powerOff();
     Object.keys(X).forEach(k => { X[k] = false; });
     MOT.forEach(m => { S.Y[m.id] = false; P.F[m.id] = false; P.ft[m.id] = 0; P.W[m.id] = false; P.wt[m.id] = 0; });
-    P.M0 = P.M52 = P.M53 = P.M54 = P.M30 = P.M31 = false; P.c2 = 0; P.c3 = 0; P.seen = {};
+    ['M0', 'M30', 'M31', 'M50', 'M52', 'M53', 'M54', 'M55', 'M56', 'M57', 'M58', 'M59'].forEach(a => { P[a] = false; }); P.c2 = 0; P.c3 = 0; P.seen = {};
     return;
   }
   IN.forEach(i => { X[i.a] = !!i.f(); V.put(i.a, X[i.a]); });
@@ -266,28 +207,15 @@ function ilScan(dt) {
 function vPress(bit) { if (!plcOn()) return; V.put(bit, 1); vPush(); V.scan(0); V.put(bit, 0); V.scan(0); vPull(); vMap(); }
 function resetFaults() {
   if (!plcOn() || !S.comm) return;
-  if (ENG === 'il' && vReady()) { vPress('M100'); S.plc.log.unshift({ t: tod(), msg: 'Bấm Reset trên màn hình (M100 → xung M101)', kind: 'rst' }); return; }
-  MOT.forEach(m => { S.plc.F[m.id] = false; S.plc.ft[m.id] = 0; S.plc.W[m.id] = false; S.plc.wt[m.id] = 0; });
-  if (!S.X.X3) S.plc.M54 = false;
-  S.plc.log.unshift({ t: tod(), msg: 'Bấm Reset trên màn hình (M100 → xung M101)', kind: 'rst' });
+  vReady(); vPress('M100'); S.plc.log.unshift({ t: tod(), msg: 'Bấm Reset trên màn hình (M100 → xung M101)', kind: 'rst' });
 }
-/* giới hạn từng ô cài đặt: [nhỏ nhất, lớn nhất, mặc định] · khớp nhóm A2 của chương trình */
-const LIM = { alt1: [1, 600, 20], alt2: [10, 1440, 120], p1max: [5, 600, 60], p4max: [5, 600, 60], h: [0, 23, null], m: [0, 59, 0], d: [1, 240, 20] };
-const LIMX = { h: [0, 23, 6], m: [0, 59, 0], every: [1, 12, 3], n: [1, 24, 6], d: [1, 120, 15] };
-const fix = (o, k, [a, b, d]) => { const v = o[k]; if (!(Number.isFinite(v) && v >= a && v <= b)) o[k] = d; };
-function checkSettings(st) {
-  ['alt1', 'alt2', 'p1max', 'p4max'].forEach(k => fix(st, k, LIM[k]));
-  st.p3.forEach((x, i) => { fix(x, 'h', [0, 23, P3H[i]]); fix(x, 'm', LIM.m); fix(x, 'd', LIM.d); });
-  Object.keys(LIMX).forEach(k => fix(st.mx, k, LIMX[k]));
-}
-
 /* ---------- phần cứng: tiếp điểm, contactor ---------- */
 function step(dt) {
   S.t += dt;
   if (S.stuck1 || S.hg >= 80) S.ls1 = true; else if (S.hg <= 25) S.ls1 = false;
   if (S.dh >= 70) S.ls2 = true; else if (S.dh <= 30) S.ls2 = false;
   if (S.stuck3 || S.kt >= 80) S.ls3 = true; else if (S.kt <= 25) S.ls3 = false;
-  if (ENG === 'il' && vReady()) ilScan(dt); else plcScan(dt);
+  if (vReady()) ilScan(dt);
   const c = ctrl(), K = S.K;
   const want = id => S.weld[id] || (c && !S.ol[id] && !S.coil[id] && ((S.sel[id] === 'auto' && S.Y[id] && plcOn()) || S.sel[id] === 'tay'));
   K.P1 = want('P1'); K.P3 = want('P3'); K.MX = want('MX'); K.D1 = want('D1'); K.D2 = want('D2'); K.P4A = want('P4A'); K.P4B = want('P4B');
@@ -759,57 +687,81 @@ ladder('dLad', [
 
 /* ---------- bản vẽ 5: chương trình PLC dạng thang ---------- */
 const P_ = () => S.plc;
+const vb = a => () => !!(V && plcOn() && V.bit(a));
 const xi = a => () => !!S.X[a];
 const yo = id => () => !!S.Y[id];
 const mot = id => byId(id);
 const sch = () => S.plc;
 const sl = i => S.plc.set.p3[i], sSt = i => sl(i).h * 3600 + sl(i).m * 60;
 const PROG = [
-  { title: 'A1 · Lần đầu chạy: ô cài đặt chưa có thì nạp giá trị mặc định (HM10 giữ khi mất điện)', ser: [NC('HM10', 'chưa khởi tạo', () => false)], end: [{ t: 'box', tag: 'MOV … HD0–HD3, HD20–HD24', terms: 'giá trị mặc định' }, { t: 'box', tag: 'SET HM10', terms: 'đã khởi tạo' }] },
+  { title: 'A1 · Lần đầu chạy: ô cài đặt chưa có thì nạp giá trị mặc định (HM10 giữ khi mất điện)', ser: [NC('HM10', 'chưa khởi tạo', () => false)], end: [{ t: 'box', tag: 'MOV … HD0–HD5, HD20–HD24', terms: 'giá trị mặc định' }, { t: 'box', tag: 'SET HM10', terms: 'đã khởi tạo' }] },
   { title: 'A1b · Lịch bơm bùn 20 lần chưa có thì nạp mặc định riêng (HM11), không đụng các cài đặt khác', ser: [NC('HM11', 'chưa nạp lịch bùn', () => false)], end: [{ t: 'box', tag: 'MOV … HD200–HD259', terms: 'giờ, phút, số phút' }, { t: 'box', tag: 'SET HM20, HM21', terms: 'bật lần 1, 2' }, { t: 'box', tag: 'ZRST HM22 HM39', terms: 'tắt lần 3–20' }, { t: 'box', tag: 'SET HM11', terms: 'đã nạp' }] },
-  { title: 'A2 · Kiểm tra giá trị cài đặt mỗi vòng quét (ví dụ HD0): ngoài 1–600 phút thì trả về mặc định 20', note: 'HD1–HD3, HD20–HD24, HD200–HD259 giống hệt, giới hạn và mặc định theo bảng địa chỉ bên dưới', ser: [PAR([NO('HD0<K1', 'nhỏ hơn 1', () => false)], [NO('HD0>K600', 'lớn hơn 600', () => false)])], end: [{ t: 'box', tag: 'MOV K20 HD0', terms: 'trả về mặc định' }] },
-  { title: 'B1 · Dừng khẩn: nhấn là chốt M54; nhả ra vẫn phải bấm Reset trên màn thì máy Tự động mới chạy lại', ser: [NO('X3', 'đang nhấn', xi('X3'))], end: [{ t: 'box', tag: 'SET M54', terms: 'chờ Reset', f: () => P_().M54 }] },
-  { title: 'B2 · Nút Reset trên màn (M100): tạo xung M101 một vòng quét, nút có kẹt cũng chỉ xóa một lần', ser: [NO('M100', 'nút Reset', () => false)], end: [{ t: 'box', tag: 'PLS M101', terms: 'xung Reset' }] },
-  { title: null, ser: [NO('M101', 'xung Reset', () => false)], end: [{ t: 'box', tag: 'ZRST M1 M11', terms: 'lỗi không hút' }, { t: 'box', tag: 'ZRST M61 M71', terms: 'lỗi dính' }] },
-  { title: null, ser: [NO('M101', 'xung Reset', () => false), NC('X3', 'đã nhả', () => !S.X.X3)], end: [{ t: 'box', tag: 'RST M54', terms: 'cho chạy lại' }] },
-  { title: 'B3 · Hệ thống sẵn sàng: pha tốt, không nhấn dừng khẩn, đã Reset sau dừng khẩn', ser: [NO('X2', 'pha tốt', xi('X2')), NC('X3', 'dừng khẩn', () => !S.X.X3), NC('M54', 'đã Reset', () => !P_().M54)], end: [{ t: 'coil', tag: 'M0', terms: 'hệ thống sẵn sàng', f: () => P_().M0 }] },
+  { title: 'A2 · Kiểm tra giá trị cài đặt mỗi vòng quét (ví dụ HD0): ngoài 1–600 phút thì trả về mặc định 20', note: 'HD1–HD5, HD20–HD24, HD200–HD259 giống hệt, giới hạn và mặc định theo bảng địa chỉ bên dưới', ser: [PAR([NO('HD0<K1', 'nhỏ hơn 1', () => false)], [NO('HD0>K600', 'lớn hơn 600', () => false)])], end: [{ t: 'box', tag: 'MOV K20 HD0', terms: 'trả về mặc định' }] },
+  { title: 'B1 · Dừng khẩn: nhấn là chốt HM154, giữ cả khi cúp điện; nhả nút hoặc có điện lại vẫn phải bấm Reset', ser: [NO('X3', 'đang nhấn', xi('X3'))], end: [{ t: 'box', tag: 'SET HM154', terms: 'chờ Reset', f: vb('HM154') }] },
+  { title: 'B1 · Nút Reset trên màn (M100): tạo xung M101 một vòng quét; PLC tự nhả M100 nên nút không kẹt', ser: [NO('M100', 'nút Reset', () => false)], end: [{ t: 'box', tag: 'PLS M101', terms: 'xung Reset' }] },
+  { title: null, ser: [NO('M101', 'xung Reset', () => false)], end: [{ t: 'box', tag: 'RST M100', terms: 'tự nhả nút' }, { t: 'box', tag: 'ZRST HM101 HM111', terms: 'lỗi không hút' }, { t: 'box', tag: 'ZRST HM161 HM171', terms: 'lỗi dính' }] },
+  { title: null, ser: [NO('M101', 'xung Reset', () => false), NC('X3', 'đã nhả', () => !S.X.X3)], end: [{ t: 'box', tag: 'RST HM154', terms: 'cho chạy lại' }] },
+  { title: null, ser: [NO('HM154', 'chờ Reset', vb('HM154'))], end: [{ t: 'coil', tag: 'M54', terms: 'báo trên màn', f: vb('M54') }] },
+  { title: 'B2 · Chờ điện ổn định: pha tốt, không dừng khẩn liền 10 giây', ser: [NO('X2', 'pha tốt', xi('X2')), NC('X3', 'dừng khẩn', () => !S.X.X3), NC('HM154', 'đã Reset', () => !vb('HM154')())], end: [{ t: 'box', tag: 'TMR T60 K100 K100', terms: 'chờ 10 s', f: () => !!(V && V.word('T60')) }] },
+  { title: 'B2 · Hệ thống sẵn sàng: mất pha hoặc dừng khẩn thì M0 tắt ngay, có lại thì chờ đủ 10 giây', ser: [NO('X2', 'pha tốt', xi('X2')), NC('X3', 'dừng khẩn', () => !S.X.X3), NC('HM154', 'đã Reset', () => !vb('HM154')()), NO('T60', 'đủ 10 s', vb('T60'))], end: [{ t: 'coil', tag: 'M0', terms: 'hệ thống sẵn sàng', f: () => P_().M0 }] },
+  { title: 'B2 · Báo mất pha sau 3 giây (rơ le KP cần khoảng 2 giây mới hút khi có điện lại)', ser: [NC('X2', 'mất pha', () => plcOn() && !S.X.X2)], end: [{ t: 'box', tag: 'TMR T67 K30 K100', terms: 'chờ 3 s', f: () => !!(V && V.word('T67')) }] },
+  { title: null, ser: [NO('T67', 'liền 3 s', vb('T67'))], end: [{ t: 'coil', tag: 'M50', terms: 'báo mất pha', f: vb('M50') }] },
+  { title: 'B3 · Khởi động lần lượt sau khi M0 bật: máy thổi khí ngay, các bơm vào cách nhau 3 giây', ser: [NO('M0', 'sẵn sàng', () => P_().M0)], end: [{ t: 'box', tag: 'TMR T61 K30 K100', terms: '3 s · bơm cột lọc', f: vb('T61') }, { t: 'box', tag: 'TMR T63 K90 K100', terms: '9 s · bơm điều hòa', f: vb('T63') }, { t: 'box', tag: 'TMR T64 K120 K100', terms: '12 s · bơm hố gom', f: vb('T64') }, { t: 'box', tag: 'TMR T65 K150 K100', terms: '15 s · bơm bùn', f: vb('T65') }, { t: 'box', tag: 'TMR T66 K180 K100', terms: '18 s · khuấy', f: vb('T66') }] },
+  { title: 'B4 · Lọc rung phao (ví dụ LS1): nổi liền 3 giây mới tính là cao', note: 'LS2: X1, M81, T72, T73 · LS3: X32, M82, T74, T75', ser: [NO('X0', 'phao LS1 nổi', xi('X0')), NC('M80', '', () => !vb('M80')())], end: [{ t: 'box', tag: 'TMR T70 K30 K100', terms: 'chờ 3 s', f: () => !!(V && V.word('T70')) }] },
+  { title: null, ser: [NO('T70', 'liền 3 s', vb('T70'))], end: [{ t: 'box', tag: 'SET M80', terms: 'hố gom cao', f: vb('M80') }] },
+  { title: null, ser: [NC('X0', 'phao LS1 chìm', () => plcOn() && !S.X.X0), NO('M80', '', vb('M80'))], end: [{ t: 'box', tag: 'TMR T71 K50 K100', terms: 'chờ 5 s', f: () => !!(V && V.word('T71')) }] },
+  { title: null, ser: [NO('T71', 'liền 5 s', vb('T71'))], end: [{ t: 'box', tag: 'RST M80', terms: 'hố gom thấp' }] },
   { title: 'C1 · Phát hiện lỗi: có lệnh chạy mà contactor không hút sau 3 s (ví dụ motor 1)', note: 'Motor 2–11 giống hệt, đổi địa chỉ theo bảng bên dưới · K30 × đơn vị K100 (100 ms) = 3 s', ser: [NO('Y0', 'lệnh K1', yo('P1')), NC('X15', 'K1 đã hút', () => !S.X.X15)], end: [{ t: 'box', tag: 'TMR T11 K30 K100', terms: 'chờ 3 s', f: () => P_().ft.P1 > 0 }] },
-  { title: null, ser: [NO('T11', 'hết 3 s', () => P_().ft.P1 >= 3 || P_().F.P1)], end: [{ t: 'box', tag: 'SET M1', terms: 'lỗi motor 1', f: () => P_().F.P1 }] },
+  { title: null, ser: [NO('T11', 'hết 3 s', () => P_().ft.P1 >= 3 || P_().F.P1)], end: [{ t: 'box', tag: 'SET HM101', terms: 'lỗi motor 1, giữ khi cúp điện', f: () => P_().F.P1 }] },
+  { title: null, ser: [NO('HM101', 'lỗi motor 1', () => P_().F.P1)], end: [{ t: 'coil', tag: 'M1', terms: 'chép cho màn hình', f: () => P_().F.P1 }] },
   { title: 'C2 · Contactor dính (ví dụ motor 1): đang Tự động, không có lệnh mà K1 vẫn hút sau 3 s', ser: [NO('X4', 'SA1 Tự động', xi('X4')), NC('Y0', 'không có lệnh', () => !S.Y.P1), NO('X15', 'K1 vẫn hút', xi('X15'))], end: [{ t: 'box', tag: 'TMR T31 K30 K100', terms: 'chờ 3 s', f: () => P_().wt.P1 > 0 }] },
-  { title: null, ser: [NO('T31', 'hết 3 s', () => P_().W.P1)], end: [{ t: 'box', tag: 'SET M61', terms: 'K1 dính', f: () => P_().W.P1 }] },
-  { title: 'D1 · Đọc đồng hồ PLC: SD015 giờ, SD014 phút (BCD) → D20, D21 → D22 = phút trong ngày', ser: [NO('SM000', 'luôn bật', () => plcOn())], end: [{ t: 'box', tag: 'BIN SD015 D20', terms: 'giờ' }, { t: 'box', tag: 'BIN SD014 D21', terms: 'phút' }, { t: 'box', tag: 'MUL D20 K60 D22', terms: '' }, { t: 'box', tag: 'ADD D22 D21 D22', terms: 'phút trong ngày' }] },
-  { title: 'D2 · Lịch bơm bùn 20 lần: lần nào đang bật và D22 nằm trong khung giờ của lần đó (D200–D239 tính từ HD200–HD259)', note: 'Vẽ lần 1–3; lần 4–20 giống hệt: bit HM(19+n), khung D(198+2n) đến D(199+2n)', ser: [PAR(
-      ...[0, 1, 2].map(i => [NO('HM' + (20 + i), `bật lần ${i + 1}`, () => sl(i).on), NO(`D22≥D${200 + 2 * i}`, 'tới giờ', () => tod() >= sSt(i)), NO(`D22<D${201 + 2 * i}`, 'chưa hết', () => tod() < sSt(i) + sl(i).d * 60)]),
-      [NO('HM23…HM39', 'lần 4–20', () => S.plc.set.p3.slice(3).some(x => x.on)), NO('D22 trong khung', 'D206…D239', () => S.plc.set.p3.slice(3).some((x, j) => x.on && tod() >= sSt(j + 3) && tod() < sSt(j + 3) + x.d * 60))]
-    )], end: [{ t: 'coil', tag: 'M30', terms: 'đến giờ bơm bùn', f: () => P_().M30 }] },
-  { title: 'D3 · Lịch khuấy: D46 = lần thứ mấy, D47 = phút dư (DIV số phút đã qua cho chu kỳ HD22 × 60)', ser: [NO('D22≥D40', 'qua giờ bắt đầu', () => { const c = sch().set.mx; return tod() >= c.h * 3600 + c.m * 60; }), NO('D46<HD23', 'chưa quá số lần', () => { const c = sch().set.mx, e = tod() - (c.h * 3600 + c.m * 60); return e >= 0 && Math.floor(e / (c.every * 3600)) < c.n; }), NO('D47<HD24', 'trong phút khuấy', () => { const c = sch().set.mx, e = tod() - (c.h * 3600 + c.m * 60); return e >= 0 && (e % (c.every * 3600)) < c.d * 60; })], end: [{ t: 'coil', tag: 'M31', terms: 'đến giờ khuấy', f: () => P_().M31 }] },
+  { title: null, ser: [NO('T31', 'hết 3 s', () => P_().W.P1)], end: [{ t: 'box', tag: 'SET HM161', terms: 'K1 dính, giữ khi cúp điện', f: () => P_().W.P1 }] },
+  { title: null, ser: [NO('HM161', 'K1 dính', () => P_().W.P1)], end: [{ t: 'coil', tag: 'M61', terms: 'chép cho màn hình', f: () => P_().W.P1 }] },
+  { title: 'C3 · Từ 3 motor trở lên cùng không hút mà không contactor nào đóng: nghi nổ cầu chì F8, F4', note: 'D30 = số motor đang lỗi, cộng dồn bằng ADD D30 K1 D30 theo từng bit M1–M11', ser: [NO('D30≥K3', 'từ 3 motor lỗi', () => !!(V && plcOn() && V.word('D30') >= 3)), NC('X15…X31', '11 contactor đều nhả', () => plcOn() && !MOT.some(m => S.X[m.xf]))], end: [{ t: 'coil', tag: 'M57', terms: 'kiểm tra F8, F4', f: vb('M57') }] },
+  { title: 'D1 · Đọc đồng hồ PLC: SD015 giờ, SD014 phút (BCD) → D20, D21 → D22 = phút trong ngày', ser: [NO('SM000', 'luôn bật', () => plcOn())], end: [{ t: 'box', tag: 'BIN SD015 D20', terms: 'giờ' }, { t: 'box', tag: 'BIN SD014 D21', terms: 'phút' }, { t: 'box', tag: 'BIN SD016 D24', terms: 'ngày' }, { t: 'box', tag: 'MUL D20 K60 D22', terms: '' }, { t: 'box', tag: 'ADD D22 D21 D22', terms: 'phút trong ngày' }] },
+  { title: 'D2a · Sang phút mới (ổn định 1 giây) thì xét lịch một lần: D25 = số phút đã qua từ lần xét trước (HD32, giữ khi cúp điện)', note: 'Bình thường D25 = 1 · cúp điện 70 phút thì D25 = 70 · cúp quá 24 giờ thì D25 = 1440 · chỉnh giờ lùi trên màn thì D25 = 0', ser: [NO('T76', 'đồng hồ ổn định', vb('T76')), NO('D22≠HD32', 'phút khác', () => !!(V && plcOn() && V.word('D22') !== V.word('HD32'))), NO('T78', 'liền 1 s', vb('T78'))], end: [{ t: 'coil', tag: 'M110', terms: 'xét lịch', f: vb('M110') }, { t: 'box', tag: 'SUB D22 HD32 D25', terms: 'số phút đã qua' }] },
+  { title: 'D2b · Lịch bơm bùn (ví dụ lần 1): giờ bắt đầu rơi vào khoảng vừa trôi qua thì nạp số phút chạy vào HD33', note: 'Lần 2–20 giống hệt: bit HM(19+n), D(199+2n) = số phút đã qua từ giờ bắt đầu, HD(199+3n) = số phút chạy', ser: [NO('M110', 'xét lịch', vb('M110')), NO('HM20', 'bật lần 1', () => sl(0).on), NO('D201<D25', 'vừa tới giờ', () => false), NO('HD202>HD33', 'dài hơn phần còn lại', () => !!(V && V.word('HD202') > V.word('HD33')))], end: [{ t: 'box', tag: 'MOV HD202 HD33', terms: 'số phút phải chạy' }, { t: 'box', tag: 'MOV K1 HD35', terms: 'đang chạy lần 1' }] },
+  { title: null, ser: [NO('HD35=K1', 'đang chạy lần 1', () => !!(V && plcOn() && V.word('HD35') === 1)), NC('HM20', 'bị tắt trên màn', () => !sl(0).on)], end: [{ t: 'box', tag: 'MOV K0 HD33', terms: 'dừng ngay' }] },
+  { title: 'D2b · Mỗi phút trừ 1, chỉ khi hệ thống sẵn sàng: cúp điện giữa chừng thì có điện lại chạy nốt', ser: [NO('M110', 'mỗi phút', vb('M110')), NO('M0', 'sẵn sàng', () => P_().M0), NO('HD33>K0', 'còn phút', () => !!(V && plcOn() && V.word('HD33') > 0))], end: [{ t: 'box', tag: 'SUB HD33 K1 HD33', terms: 'bớt 1 phút' }] },
+  { title: null, ser: [NO('HD33>K0', 'còn phút phải chạy', () => !!(V && plcOn() && V.word('HD33') > 0))], end: [{ t: 'coil', tag: 'M30', terms: 'đến giờ bơm bùn', f: () => P_().M30 }] },
+  { title: 'D3 · Lịch khuấy: D46 = lần thứ mấy, D47 = phút dư (DIV số phút đã qua cho chu kỳ HD22 × 60); qua 0 giờ thì cộng 1440', ser: [NO('D46<HD23', 'chưa quá số lần', () => !!(V && plcOn() && V.word('D46') < V.word('HD23'))), NO('D47<HD24', 'trong phút khuấy', () => !!(V && plcOn() && V.word('D47') < V.word('HD24')))], end: [{ t: 'coil', tag: 'M31', terms: 'đến giờ khuấy', f: () => P_().M31 }] },
   { title: 'D4 · Đồng hồ PLC: TRD đọc giờ ra D50–D56 cho màn hiển thị', ser: [NO('SM000', 'luôn bật', () => plcOn())], end: [{ t: 'box', tag: 'TRD D50', terms: 'năm … thứ' }] },
   { title: 'Nút "Lấy giờ hiện tại" trên màn (M103): chép D50–D56 sang ô nhập D60–D66', ser: [NO('M103', 'nút lấy giờ', () => false)], end: [{ t: 'box', tag: 'PLS M106', terms: '' }, { t: 'box', tag: 'BMOV D50 D60 K7', terms: 'chép 7 ô' }] },
   { title: 'Ô nhập giờ ngoài giới hạn thì bật M105, không cho ghi', note: 'Kiểm đủ 7 ô bằng LD<, OR>: năm 0–99, tháng 1–12, ngày 1–31, giờ 0–23, phút 0–59, giây 0–59, thứ 0–6', ser: [NO('D60…D66', 'có ô ngoài giới hạn', () => !!S.plc.set.clk && clkBad(S.plc.set.clk))], end: [{ t: 'coil', tag: 'M105', terms: 'ô nhập sai', f: () => !!S.plc.set.clk && clkBad(S.plc.set.clk) }] },
-  { title: 'Nút "Ghi vào PLC" (M102, hoặc bật từ laptop) qua PLS thành xung M104; ô nhập đúng thì TWR ghi vào đồng hồ', ser: [NO('M104', 'xung nút ghi', () => false), NC('M105', 'ô nhập đúng', () => !(S.plc.set.clk && clkBad(S.plc.set.clk)))], end: [{ t: 'box', tag: 'TWR D60', terms: 'ghi giờ mới' }] },
-  { title: 'E1 · Bơm hố gom: Tự động, không lỗi, phao LS1 nổi', ser: [NO('X4', 'SA1 Tự động', xi('X4')), NC('M1', 'lỗi M1', () => !P_().F.P1), NO('M0', 'sẵn sàng', () => P_().M0), NO('X0', 'phao LS1', xi('X0'))], end: [{ t: 'coil', tag: 'Y0', terms: 'K1 · bơm hố gom', f: yo('P1') }] },
+  { title: 'Nút "Ghi vào PLC" (M102, hoặc bật từ laptop) qua PLS thành xung M104; ô nhập đúng thì TWR ghi vào đồng hồ', ser: [NO('M104', 'xung nút ghi', () => false), NC('M105', 'ô nhập đúng', () => !(S.plc.set.clk && clkBad(S.plc.set.clk)))], end: [{ t: 'box', tag: 'TWR D60', terms: 'ghi giờ mới' }, { t: 'box', tag: 'SET M112', terms: 'vừa chỉnh giờ (2 s)' }] },
+  { title: 'D5 · PLC hết pin (SM005) hoặc năm trong đồng hồ nhỏ hơn 2026: báo thay pin, chỉnh giờ', ser: [PAR([NO('SM005', 'pin yếu', () => false)], [NO('SD018', 'năm < 2026', () => false)]), NO('T76', 'đồng hồ ổn định', vb('T76'))], end: [{ t: 'coil', tag: 'M58', terms: 'báo trên màn', f: vb('M58') }] },
+  { title: 'E1 · Bơm hố gom: Tự động, không lỗi, phao LS1 nổi', ser: [NO('X4', 'SA1 Tự động', xi('X4')), NC('M1', 'lỗi M1', () => !P_().F.P1), NO('M0', 'sẵn sàng', () => P_().M0), NO('T64', 'tới lượt', vb('T64')), NO('M80', 'phao LS1', vb('M80'))], end: [{ t: 'coil', tag: 'Y0', terms: 'K1 · bơm hố gom', f: yo('P1') }] },
   { title: 'E2 · Bơm điều hòa A, B sẵn sàng (Tự động, không lỗi)', ser: [NO('X5', 'SA2 Tự động', xi('X5')), NC('M2', 'lỗi A', () => !P_().F.P2A), NO('M0', 'sẵn sàng', () => P_().M0)], end: [{ t: 'coil', tag: 'M40', terms: 'A sẵn sàng', f: () => P_().R.P2A }] },
   { title: null, ser: [NO('X6', 'SA3 Tự động', xi('X6')), NC('M3', 'lỗi B', () => !P_().F.P2B), NO('M0', 'sẵn sàng', () => P_().M0)], end: [{ t: 'coil', tag: 'M41', terms: 'B sẵn sàng', f: () => P_().R.P2B }] },
-  { title: 'E2 · Luân phiên bơm điều hòa: C0 đếm số phút đã chạy (xung SM014 mỗi phút), đủ HD0 phút thì đổi phiên', ser: [NO('X1', 'phao LS2', xi('X1')), PAR([NO('X16', 'K2 hút', xi('X16'))], [NO('X17', 'K3 hút', xi('X17'))]), NO('SM014 ↑', 'xung 1 phút', () => plcOn())], end: [{ t: 'box', tag: 'CNT C0 HD0', terms: 'đếm phút', f: () => P_().t0 > 0 }] },
-  { title: null, ser: [NO('C0 ↑', 'đủ HD0 phút', () => false)], end: [{ t: 'box', tag: 'ALT M20', terms: 'tắt = A, bật = B', f: () => P_().M20 }, { t: 'box', tag: 'RST C0', terms: 'đếm lại' }] },
-  { title: 'E2 · Bơm A: phiên A, hoặc B không sẵn sàng thì A chạy thay · K3 đang hút (kể cả chạy Tay) thì không ra lệnh', ser: [NO('X1', 'phao LS2', xi('X1')), NO('M40', 'A sẵn sàng', () => P_().R.P2A), PAR([NC('M20', 'phiên A', () => !P_().M20)], [NC('M41', 'B không sẵn sàng', () => !P_().R.P2B)]), NC('X17', 'K3 không hút', () => !S.X.X17)], end: [{ t: 'coil', tag: 'Y1', terms: 'K2 · bơm điều hòa A', f: yo('P2A') }] },
-  { title: 'E2 · Bơm B: phiên B, hoặc A không sẵn sàng thì B chạy thay · khóa chéo với Y1 và K2', ser: [NO('X1', 'phao LS2', xi('X1')), NO('M41', 'B sẵn sàng', () => P_().R.P2B), PAR([NO('M20', 'phiên B', () => P_().M20)], [NC('M40', 'A không sẵn sàng', () => !P_().R.P2A)]), NC('Y1', 'khóa A', () => !S.Y.P2A), NC('X16', 'K2 không hút', () => !S.X.X16)], end: [{ t: 'coil', tag: 'Y2', terms: 'K3 · bơm điều hòa B', f: yo('P2B') }] },
+  { title: 'E2 · Luân phiên bơm điều hòa: HD30 đếm số phút đã chạy (xung SM014 mỗi phút, giữ khi cúp điện), đủ HD0 phút thì đổi phiên', ser: [NO('M81', 'phao LS2', vb('M81')), PAR([NO('X16', 'K2 hút', xi('X16'))], [NO('X17', 'K3 hút', xi('X17'))]), NO('SM014 ↑', 'xung 1 phút', () => plcOn())], end: [{ t: 'box', tag: 'INC HD30', terms: 'đếm phút', f: () => P_().t0 > 0 }] },
+  { title: null, ser: [NO('HD30≥HD0', 'đủ HD0 phút', () => false)], end: [{ t: 'box', tag: 'ALT HM120', terms: 'tắt = A, bật = B', f: () => P_().M20 }, { t: 'box', tag: 'MOV K0 HD30', terms: 'đếm lại' }] },
+  { title: null, ser: [NO('HM120', 'phiên', () => P_().M20)], end: [{ t: 'coil', tag: 'M20', terms: 'chép cho màn hình', f: () => P_().M20 }] },
+  { title: 'E2 · Bơm A: phiên A, hoặc B không sẵn sàng thì A chạy thay · K3 đang hút (kể cả chạy Tay) thì không ra lệnh', ser: [NO('M81', 'phao LS2', vb('M81')), NO('T63', 'tới lượt', vb('T63')), NO('M40', 'A sẵn sàng', () => P_().R.P2A), PAR([NC('M20', 'phiên A', () => !P_().M20)], [NC('M41', 'B không sẵn sàng', () => !P_().R.P2B)], [NO('M62', 'K2 bị báo dính', vb('M62'))]), NC('X17', 'K3 không hút', () => !S.X.X17)], end: [{ t: 'coil', tag: 'Y1', terms: 'K2 · bơm điều hòa A', f: yo('P2A') }] },
+  { title: 'E2 · Bơm B: phiên B, hoặc A không sẵn sàng thì B chạy thay · khóa chéo với Y1 và K2', ser: [NO('M81', 'phao LS2', vb('M81')), NO('T63', 'tới lượt', vb('T63')), NO('M41', 'B sẵn sàng', () => P_().R.P2B), PAR([NO('M20', 'phiên B', () => P_().M20)], [NC('M40', 'A không sẵn sàng', () => !P_().R.P2A)], [NO('M63', 'K3 bị báo dính', vb('M63'))]), NC('Y1', 'khóa A', () => !S.Y.P2A), NC('X16', 'K2 không hút', () => !S.X.X16)], end: [{ t: 'coil', tag: 'Y2', terms: 'K3 · bơm điều hòa B', f: yo('P2B') }] },
   { title: 'E3 · Bơm định lượng 1 (hóa chất 1 → anoxic), 2 (hóa chất 2 → khử trùng): chạy khi một bơm điều hòa đã hút', ser: [NO('X12', 'SA7 Tự động', xi('X12')), NC('M7', 'lỗi M7', () => !P_().F.D1), NO('M0', 'sẵn sàng', () => P_().M0), PAR([NO('X16', 'K2 hút', xi('X16'))], [NO('X17', 'K3 hút', xi('X17'))])], end: [{ t: 'coil', tag: 'Y6', terms: 'K7 · định lượng 1', f: yo('D1') }] },
   { title: null, ser: [NO('X13', 'SA8 Tự động', xi('X13')), NC('M8', 'lỗi M8', () => !P_().F.D2), NO('M0', 'sẵn sàng', () => P_().M0), PAR([NO('X16', 'K2 hút', xi('X16'))], [NO('X17', 'K3 hút', xi('X17'))])], end: [{ t: 'coil', tag: 'Y7', terms: 'K8 · định lượng 2', f: yo('D2') }] },
   { title: 'E4 · Máy thổi khí 1, 2 sẵn sàng', ser: [NO('X10', 'SA5 Tự động', xi('X10')), NC('M5', 'lỗi máy 1', () => !P_().F.B1), NO('M0', 'sẵn sàng', () => P_().M0)], end: [{ t: 'coil', tag: 'M42', terms: 'máy 1 sẵn sàng', f: () => P_().R.B1 }] },
   { title: null, ser: [NO('X11', 'SA6 Tự động', xi('X11')), NC('M6', 'lỗi máy 2', () => !P_().F.B2), NO('M0', 'sẵn sàng', () => P_().M0)], end: [{ t: 'coil', tag: 'M43', terms: 'máy 2 sẵn sàng', f: () => P_().R.B2 }] },
-  { title: 'E4 · Luân phiên máy thổi khí: C1 đếm phút đã chạy, đủ HD1 phút thì đổi máy', ser: [NO('M0', 'sẵn sàng', () => P_().M0), PAR([NO('X21', 'K5 hút', xi('X21'))], [NO('X22', 'K6 hút', xi('X22'))]), NO('SM014 ↑', 'xung 1 phút', () => plcOn())], end: [{ t: 'box', tag: 'CNT C1 HD1', terms: 'đếm phút', f: () => P_().t1 > 0 }] },
-  { title: null, ser: [NO('C1 ↑', 'đủ HD1 phút', () => false)], end: [{ t: 'box', tag: 'ALT M21', terms: 'tắt = máy 1, bật = máy 2', f: () => P_().M21 }, { t: 'box', tag: 'RST C1', terms: 'đếm lại' }] },
-  { title: 'E4 · Máy thổi khí 1 · K6 đang hút (kể cả chạy Tay) thì không ra lệnh', ser: [NO('M42', 'máy 1 sẵn sàng', () => P_().R.B1), PAR([NC('M21', 'phiên máy 1', () => !P_().M21)], [NC('M43', 'máy 2 không sẵn sàng', () => !P_().R.B2)]), NC('X22', 'K6 không hút', () => !S.X.X22)], end: [{ t: 'coil', tag: 'Y4', terms: 'K5 · máy thổi khí 1', f: yo('B1') }] },
-  { title: 'E4 · Máy thổi khí 2 · khóa chéo với Y4 và K5', ser: [NO('M43', 'máy 2 sẵn sàng', () => P_().R.B2), PAR([NO('M21', 'phiên máy 2', () => P_().M21)], [NC('M42', 'máy 1 không sẵn sàng', () => !P_().R.B1)]), NC('Y4', 'khóa máy 1', () => !S.Y.B1), NC('X21', 'K5 không hút', () => !S.X.X21)], end: [{ t: 'coil', tag: 'Y5', terms: 'K6 · máy thổi khí 2', f: yo('B2') }] },
-  { title: 'E5 · Bơm bùn tuần hoàn (bể lắng → bể aerotank) theo lịch M30', ser: [NO('X7', 'SA4 Tự động', xi('X7')), NC('M4', 'lỗi M4', () => !P_().F.P3), NO('M0', 'sẵn sàng', () => P_().M0), NO('M30', 'đến giờ', () => P_().M30)], end: [{ t: 'coil', tag: 'Y3', terms: 'K4 · bơm bùn', f: yo('P3') }] },
-  { title: 'E6 · Motor khuấy bồn hóa chất 2 theo lịch M31', ser: [NO('X14', 'SA9 Tự động', xi('X14')), NC('M9', 'lỗi M9', () => !P_().F.MX), NO('M0', 'sẵn sàng', () => P_().M0), NO('M31', 'đến giờ', () => P_().M31)], end: [{ t: 'coil', tag: 'Y10', terms: 'K9 · khuấy hóa chất', f: yo('MX') }] },
-  { title: 'E7 · Bơm cột lọc A, B chạy song song: Tự động, không lỗi, phao LS3 nổi', ser: [NO('X26', 'SA10 Tự động', xi('X26')), NC('M10', 'lỗi A', () => !P_().F.P4A), NO('M0', 'sẵn sàng', () => P_().M0), NO('X32', 'phao LS3', xi('X32'))], end: [{ t: 'coil', tag: 'Y11', terms: 'K10 · bơm cột lọc A', f: yo('P4A') }] },
-  { title: null, ser: [NO('X27', 'SA11 Tự động', xi('X27')), NC('M11', 'lỗi B', () => !P_().F.P4B), NO('M0', 'sẵn sàng', () => P_().M0), NO('X32', 'phao LS3', xi('X32'))], end: [{ t: 'coil', tag: 'Y12', terms: 'K11 · bơm cột lọc B', f: yo('P4B') }] },
+  { title: 'E4 · Luân phiên máy thổi khí: HD31 đếm phút đã chạy (giữ khi cúp điện), đủ HD1 phút thì đổi máy', ser: [NO('M0', 'sẵn sàng', () => P_().M0), PAR([NO('X21', 'K5 hút', xi('X21'))], [NO('X22', 'K6 hút', xi('X22'))]), NO('SM014 ↑', 'xung 1 phút', () => plcOn())], end: [{ t: 'box', tag: 'INC HD31', terms: 'đếm phút', f: () => P_().t1 > 0 }] },
+  { title: null, ser: [NO('HD31≥HD1', 'đủ HD1 phút', () => false)], end: [{ t: 'box', tag: 'ALT HM121', terms: 'tắt = máy 1, bật = máy 2', f: () => P_().M21 }, { t: 'box', tag: 'MOV K0 HD31', terms: 'đếm lại' }] },
+  { title: null, ser: [NO('HM121', 'phiên', () => P_().M21)], end: [{ t: 'coil', tag: 'M21', terms: 'chép cho màn hình', f: () => P_().M21 }] },
+  { title: 'E4 · Máy thổi khí 1 · K6 đang hút (kể cả chạy Tay) thì không ra lệnh', ser: [NO('M42', 'máy 1 sẵn sàng', () => P_().R.B1), PAR([NC('M21', 'phiên máy 1', () => !P_().M21)], [NC('M43', 'máy 2 không sẵn sàng', () => !P_().R.B2)], [NO('M65', 'K5 bị báo dính', vb('M65'))]), NC('X22', 'K6 không hút', () => !S.X.X22)], end: [{ t: 'coil', tag: 'Y4', terms: 'K5 · máy thổi khí 1', f: yo('B1') }] },
+  { title: 'E4 · Máy thổi khí 2 · khóa chéo với Y4 và K5', ser: [NO('M43', 'máy 2 sẵn sàng', () => P_().R.B2), PAR([NO('M21', 'phiên máy 2', () => P_().M21)], [NC('M42', 'máy 1 không sẵn sàng', () => !P_().R.B1)], [NO('M66', 'K6 bị báo dính', vb('M66'))]), NC('Y4', 'khóa máy 1', () => !S.Y.B1), NC('X21', 'K5 không hút', () => !S.X.X21)], end: [{ t: 'coil', tag: 'Y5', terms: 'K6 · máy thổi khí 2', f: yo('B2') }] },
+  { title: 'E5 · Bơm bùn tuần hoàn (bể lắng → bể aerotank) theo lịch M30', ser: [NO('X7', 'SA4 Tự động', xi('X7')), NC('M4', 'lỗi M4', () => !P_().F.P3), NO('M0', 'sẵn sàng', () => P_().M0), NO('T65', 'tới lượt', vb('T65')), NO('M30', 'đến giờ', () => P_().M30)], end: [{ t: 'coil', tag: 'Y3', terms: 'K4 · bơm bùn', f: yo('P3') }] },
+  { title: 'E6 · Motor khuấy bồn hóa chất 2 theo lịch M31', ser: [NO('X14', 'SA9 Tự động', xi('X14')), NC('M9', 'lỗi M9', () => !P_().F.MX), NO('M0', 'sẵn sàng', () => P_().M0), NO('T66', 'tới lượt', vb('T66')), NO('M31', 'đến giờ', () => P_().M31)], end: [{ t: 'coil', tag: 'Y10', terms: 'K9 · khuấy hóa chất', f: yo('MX') }] },
+  { title: 'E7 · Bơm cột lọc A, B chạy song song theo phao LS3; bơm B vào sau bơm A 3 giây', ser: [NO('X26', 'SA10 Tự động', xi('X26')), NC('M10', 'lỗi A', () => !P_().F.P4A), NO('M0', 'sẵn sàng', () => P_().M0), NO('T61', 'tới lượt', vb('T61')), NO('M82', 'phao LS3', vb('M82'))], end: [{ t: 'coil', tag: 'Y11', terms: 'K10 · bơm cột lọc A', f: yo('P4A') }] },
+  { title: null, ser: [NO('M82', 'phao LS3', vb('M82')), NO('T61', 'tới lượt', vb('T61'))], end: [{ t: 'box', tag: 'TMR T69 K30 K100', terms: 'chờ 3 s', f: () => !!(V && V.word('T69')) }] },
+  { title: null, ser: [NO('X27', 'SA11 Tự động', xi('X27')), NC('M11', 'lỗi B', () => !P_().F.P4B), NO('M0', 'sẵn sàng', () => P_().M0), NO('M82', 'phao LS3', vb('M82')), NO('T69', 'sau bơm A 3 s', vb('T69'))], end: [{ t: 'coil', tag: 'Y12', terms: 'K11 · bơm cột lọc B', f: yo('P4B') }] },
   { title: 'F1 · Cảnh báo bơm hố gom chạy liền quá HD2 phút (phao kẹt): C2 đếm phút, K1 nhả thì đếm lại', ser: [NO('X15', 'K1 hút', xi('X15')), NO('SM014 ↑', 'xung 1 phút', () => plcOn())], end: [{ t: 'box', tag: 'CNT C2 HD2', terms: 'đếm phút', f: () => P_().c2 > 0 }] },
   { title: null, ser: [NO('C2', 'đủ HD2 phút', () => P_().M52)], end: [{ t: 'coil', tag: 'M52', terms: 'cảnh báo trên màn', f: () => P_().M52 }] },
   { title: 'F2 · Cảnh báo bể khử trùng ở mức cao liền quá HD3 phút: C3 đếm phút phao LS3 nổi, phao chìm thì đếm lại', ser: [NO('X32', 'phao LS3', xi('X32')), NO('SM014 ↑', 'xung 1 phút', () => plcOn())], end: [{ t: 'box', tag: 'CNT C3 HD3', terms: 'đếm phút', f: () => P_().c3 > 0 }] },
   { title: null, ser: [NO('C3', 'đủ HD3 phút', () => P_().M53)], end: [{ t: 'coil', tag: 'M53', terms: 'cảnh báo trên màn', f: () => P_().M53 }] },
+  { title: 'F3 · Cảnh báo bể điều hòa ở mức cao liền quá HD4 phút (bơm không lên nước, phao kẹt cao)', ser: [NO('X1', 'phao LS2', xi('X1')), NO('SM014 ↑', 'xung 1 phút', () => plcOn())], end: [{ t: 'box', tag: 'CNT C4 HD4', terms: 'đếm phút', f: () => !!(V && V.word('C4')) }] },
+  { title: null, ser: [NO('C4', 'đủ HD4 phút', vb('C4'))], end: [{ t: 'coil', tag: 'M55', terms: 'cảnh báo trên màn', f: vb('M55') }] },
+  { title: 'F4 · Bơm theo phao quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây (ví dụ bơm hố gom)', note: 'C6: bơm điều hòa (X16, X17) · C7: bơm cột lọc (X30, X31) · bơm chạy 1 lần thì đếm lại', ser: [NO('M0', 'sẵn sàng', () => P_().M0), NC('X15', 'K1 không hút', () => plcOn() && !S.X.X15), NO('SM014 ↑', 'xung 1 phút', () => plcOn())], end: [{ t: 'box', tag: 'CNT C5 HD5', terms: 'đếm phút', f: () => !!(V && V.word('C5')) }] },
+  { title: null, ser: [PAR([NO('C5', 'hố gom', vb('C5'))], [NO('C6', 'điều hòa', vb('C6'))], [NO('C7', 'cột lọc', vb('C7'))])], end: [{ t: 'coil', tag: 'M56', terms: 'kiểm tra phao', f: vb('M56') }] },
+  { title: 'F5 · Không máy thổi khí nào chạy quá 30 phút (quên gạt công tắc, 2 máy cùng lỗi)', ser: [NO('M0', 'sẵn sàng', () => P_().M0), NC('X21', 'K5 nhả', () => plcOn() && !S.X.X21), NC('X22', 'K6 nhả', () => plcOn() && !S.X.X22), NO('SM014 ↑', 'xung 1 phút', () => plcOn())], end: [{ t: 'box', tag: 'CNT C8 K30', terms: 'đếm phút', f: () => !!(V && V.word('C8')) }] },
+  { title: null, ser: [NO('C8', 'đủ 30 phút', vb('C8'))], end: [{ t: 'coil', tag: 'M59', terms: 'cảnh báo trên màn', f: vb('M59') }] },
   { title: 'G · Đếm giờ chạy (ví dụ motor 1): mỗi phút K1 hút cộng 1 vào HD101, đủ 60 thì cộng 1 giờ vào HD100', note: 'Motor 2–11: HD102/HD103 … HD120/HD121 · số lần chạy HD130–HD140 (LDP X15 → INC HD130)', ser: [NO('X15', 'K1 hút', xi('X15')), NO('SM014 ↑', 'mỗi phút', () => false)], end: [{ t: 'box', tag: 'INC HD101', terms: 'phút' }] }
 ];
 
@@ -976,7 +928,7 @@ function frame2(t) {
   if (acc >= 0.05) { acc = 0; render(); }
   requestAnimationFrame(frame2);
 }
-window.SIM = { get S() { return S; }, get eng() { return ENG; }, set eng(v) { ENG = v === 'js' ? 'js' : 'il'; if (ENG === 'il') { vReady(); vSync = null; } }, get vplc() { return vReady(); }, newPlc: () => { V = null; return vReady(); }, WIRES, run, render, syncInputs, ctrl, phOK, plcOn, fanOn, f6On, thermo, TH_ON, TH_OFF, tod, clockArr, clockGet, clockSet, clkBad, MOT, IN, OUT, XALL, YALL, byId, schP3, schMX, resetFaults, checkSettings,
+window.SIM = { get S() { return S; }, get vplc() { return vReady(); }, newPlc: () => { V = null; return vReady(); }, WIRES, run, render, syncInputs, ctrl, phOK, plcOn, fanOn, f6On, thermo, TH_ON, TH_OFF, tod, clockArr, clockGet, clockSet, clkBad, MOT, IN, OUT, XALL, YALL, byId, schP3, schMX, resetFaults,
   hooks: HOOKS, onReset: HOOKS_RESET, h: { mk, R, TX, G, LN, hms, hm, clamp, esc } };
 step(0); syncInputs(); render();
 requestAnimationFrame(frame2);

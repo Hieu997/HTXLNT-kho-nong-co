@@ -1,27 +1,40 @@
-CHƯƠNG TRÌNH PLC XINJE XD3-48R-E - BẢN MỚI NHẤT 16/12/2026
+CHƯƠNG TRÌNH PLC XINJE XD3-48R-E - BẢN MỚI NHẤT 29/12/2026
 Tủ điều khiển trạm xử lý nước thải 50 m3/ngày (11 motor, màn TG765)
 
 ĐỢT LẮP NÀY (20/12/2026): TRẠM ĐO AT-01 LẮP SAU
 - Chưa lắp 3 module XD-E4AD và tủ đo: nạp thư mục 1-chuong-trinh-chinh.
 - Không nạp bản 2 khi chưa có module: PLC đọc dưới 4 mA và báo lỗi cảm biến liên tục.
 - Bản vẽ 20/12 thêm cầu chì F8 (chung ngõ ra), F10 (lắp sau), dây FG, sửa nhóm chân COM ngõ ra:
-  chương trình không phải sửa (phao vẫn nối thẳng X0, X1, X32).
+  địa chỉ X, Y không đổi (phao vẫn nối thẳng X0, X1, X32).
 
 CHỌN THƯ MỤC NÀO
 1-chuong-trinh-chinh            : nạp ngay, chưa cần module cảm biến.
-                                  812 dòng lệnh + END (dòng 0 đến 812 trong XDPPro).
+                                  1217 dòng lệnh + END (dòng 0 đến 1217 trong XDPPro).
 2-ban-gop-chinh-va-cam-bien     : chỉ nạp khi đã lắp 3 module XD-E4AD bên phải PLC
-                                  và cài 5 kênh đang dùng (AI-01..AI-05) 4-20 mA trong XDPPro.
-                                  962 dòng lệnh + END.
+                                  và cài các kênh 0-20 mA trong XDPPro (không chọn 4-20 mA,
+                                  đoạn chương trình tự quy đổi 4-20 mA).
+                                  1367 dòng lệnh + END.
 3-doan-bo-sung-cam-bien         : nếu đã nạp bản 1 rồi, sau này lắp module thì chỉ dán
                                   đoạn này vào ngay trước END (bỏ các dòng bắt đầu bằng ;).
 
-KHÁC BẢN 13/12/2026 (bản đã gõ vào XDPPro trước đó)
-Chỉ 4 dòng, đổi AND SM014 thành ANDP SM014 (sườn lên xung 1 phút trước lệnh đếm CNT):
-   dòng 624, 671, 711, 718 trong XDPPro (đếm từ dòng 0).
-Lỗi cũ: luân phiên bơm/máy thổi đổi sớm 1 phút; đặt HD0 = 1 thì bơm đổi qua lại mỗi 2 giây.
-Đã chạy thử trên PLC ảo: 30 giờ, 16 tình huống, kết quả khớp mô hình.
-Nếu chương trình cũ đã nằm trong XDPPro: chỉ cần sửa 4 dòng trên, không phải gõ lại.
+BẢN 29/12/2026 KHÁC BẢN 16/12 THẾ NÀO
+Đổi nhiều chỗ, không sửa lẻ từng dòng được: tạo dự án mới trong XDPPro rồi gõ lại bằng file .ahk (5-6 phút).
+Địa chỉ dùng trên màn TG765 giữ nguyên, trang đã làm trong TouchWin không phải sửa; thêm 5 câu báo M55-M59.
+- Có điện lại: chờ điện ổn định 10 giây rồi khởi động lần lượt cách nhau 3 giây (bản cũ đóng cùng lúc).
+- Đang chờ Reset sau dừng khẩn mà cúp điện: có điện lại vẫn đứng yên chờ Reset (bản cũ tự chạy).
+- Lỗi motor, contactor dính, phiên luân phiên, lượt bơm bùn đang chạy: giữ khi cúp điện (HM, HD).
+- Cúp trùm giờ bơm bùn: có điện lại chạy bù, tối đa 1 lượt. Lịch bùn và lịch khuấy chạy vắt qua 0 giờ được.
+- Lọc rung 3 phao: nổi liền 3 giây mới chạy, chìm liền 5 giây mới dừng.
+- Contactor nào bị báo dính thì PLC cho đúng máy đó chạy, bể vẫn có bơm, có khí.
+- Báo mới: M55 bể điều hòa cao quá HD4 phút (240), M56 bơm quá HD5 phút chưa chạy (1440), M57 nhiều motor
+  cùng không hút (kiểm F8, F4), M58 PLC hết pin hoặc sai giờ, M59 máy thổi khí ngừng quá 30 phút.
+Đã thử trên PLC ảo và tủ ảo: 44/44 tình huống đạt (bản 16/12 đạt 20/44). CHƯA thử trên PLC thật.
+
+RƠ LE BẢO VỆ PHA KP (RM22TR33) PHẢI CHỈNH
+Sụt áp -15%, quá áp +15%, trễ 1 giây. Trễ phải nhỏ hơn 3 giây, không thì sụt áp là PLC khóa lỗi oan.
+
+AN TOÀN
+Có điện lại máy tự chạy sau hơn 10 giây; motor để Tay chạy ngay. Trước khi sửa: công tắc về 0 và cắt CB tổng.
 
 CÁCH NẠP BẰNG FILE .ahk (gõ tự động từng dòng)
 1. Cài AutoHotkey v2. Để file .ahk cùng thư mục với file chuong-trinh-XD3-48R-E.txt.

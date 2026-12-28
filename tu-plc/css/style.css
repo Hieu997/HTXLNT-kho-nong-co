@@ -480,11 +480,6 @@ svg.focus .rw.hl{opacity:1;stroke-width:1.5}
 .iot td.bad{color:#c92a2a;font-weight:700}
 
 /* PLC ảo */
-.eng{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mute)}
-.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.seg button{min-height:44px;border:0;background:var(--card);color:var(--ink);font:600 14px Barlow,sans-serif;cursor:pointer;padding:0 8px}
-.seg button+button{border-left:1px solid var(--line)}
-.seg button[aria-pressed=true]{background:#1b1e21;color:#fff}
 #vpInfo b{color:var(--ink)}
 #vpInfo .bad{color:var(--halt);font-weight:700}
 .vpadd{display:flex;gap:8px}
@@ -520,3 +515,7 @@ svg.focus .rw.hl{opacity:1;stroke-width:1.5}
 .dd-why{flex-basis:100%;font:600 14px Barlow,sans-serif;color:#c92a2a}
 .pa .pat{table-layout:fixed;width:100%}.pa .pat td{vertical-align:top;font-size:15px}.pa .pat td:first-child{font-weight:600}.pa .pat th:nth-child(1){width:31%}.pa .pat th:nth-child(2){width:38%}.pa h3{margin:22px 0 8px}
 .rt-dev.later{fill:none;stroke:#868e96;stroke-width:.7;stroke-dasharray:4 3}.rt-tag.later,.rt-tag2.later{fill:#868e96}
+
+/* bảng tình huống cúp điện, sự cố */
+.scb td:first-child{min-width:260px}.scb td:nth-child(2),.scb td:nth-child(3){min-width:220px}
+.scb .sc-hong{color:#c92a2a;font-weight:600}.scb .grp th{background:#eef1ea;text-align:left}
