@@ -68,11 +68,15 @@ MOT.forEach(m => L.push([`LD ${m.y}`, `lệnh chạy K${m.n} · ${m.name}`], [`A
 L = sec('C', 'C2 · Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây (contactor dính hoặc tiếp điểm ngõ ra Y dính)', 'Chỉ báo lỗi: PLC không tắt được contactor dính, phải cắt CB hoặc dừng khẩn rồi thay.', 'X4–X14, X26, X27, Y0–Y12, X15–X25, X30, X31, T31–T41, HM161–HM171, M61–M71');
 MOT.forEach(m => L.push([`LD ${m.xa}`, `SA${m.n} Tự động`], [`ANI ${m.y}`, 'không có lệnh'], [`AND ${m.xf}`, `K${m.n} vẫn hút`], [`TMR ${m.tw} K30 K100`, 'chờ 3 s'], [`LD ${m.tw}`, ''], [`SET HM${160 + m.n}`, `K${m.n} dính · ${m.name}`], [`LD HM${160 + m.n}`, ''], [`OUT ${m.mw}`, 'chép cho màn hình']));
 
-L = sec('C', 'C3 · Nhiều motor cùng không hút: nghi mất nguồn cuộn hút (nổ F8, F4)', 'Đếm số motor đang có lỗi không hút vào D30. Từ 3 motor trở lên mà không contactor nào đang hút thì báo M57, để thợ kiểm cầu chì trước, khỏi dò từng motor. Chỉ báo, không dừng thêm gì.', 'M1–M11, X15–X25, X30, X31, D30, M57');
+L = sec('C', 'C3 · Nhiều motor cùng không hút: nghi mất nguồn cuộn hút (nổ F8, F4)', 'Đếm số motor đang có lỗi không hút vào D30. Từ 3 motor trở lên mà không contactor nào đang hút thì báo M57, để thợ kiểm cầu chì trước, khỏi dò từng motor. Chỉ báo, không dừng thêm gì.', 'M1–M11, X15–X25, X30, X31, D30, M83, M57');
 L.push(['LD SM000', ''], ['MOV K0 D30', '']);
 MOT.forEach(m => L.push([`LD ${m.mf}`, ''], ['ADD D30 K1 D30', '']));
 L.push(['LD>= D30 K3', 'từ 3 motor lỗi']);
-MOT.forEach(m => L.push([`ANI ${m.xf}`, m.n === 1 ? 'không contactor nào đang hút' : '']));
+// XDPPro chỉ cho tối đa 12 phần tử trên một hàng thang, nên tách làm 2 mạch qua bit nhớ M83
+MOT.forEach(m => {
+  L.push([`ANI ${m.xf}`, m.n === 1 ? 'không contactor nào đang hút' : '']);
+  if (m.n === 6) L.push(['OUT M83', 'nhớ tạm, tách hàng vì quá 12 phần tử'], ['LD M83', '']);
+});
 L.push(['OUT M57', 'M57: kiểm tra F8, F4']);
 
 /* ================= D · ĐỒNG HỒ VÀ LỊCH ================= */
@@ -194,7 +198,7 @@ SM.OUT.forEach(o => ad(o.a, 'Ra', `${o.dev} · dây ${o.w} → SA${o.m.n}:33`));
 ad('M0', 'B', 'Hệ thống sẵn sàng');
 MOT.forEach(m => ad(m.mf, 'C1', `Lỗi không hút · ${m.name}`));
 ad('M20', 'E2', 'Phiên bơm điều hòa: tắt = A, bật = B (chép từ HM120)'); ad('M21', 'E4', 'Phiên máy thổi khí: tắt = máy 1, bật = máy 2 (chép từ HM121)');
-ad('M80', 'B4', 'Phao LS1 cao, đã lọc rung'); ad('M81', 'B4', 'Phao LS2 cao, đã lọc rung'); ad('M82', 'B4', 'Phao LS3 cao, đã lọc rung');
+ad('M80', 'B4', 'Phao LS1 cao, đã lọc rung'); ad('M81', 'B4', 'Phao LS2 cao, đã lọc rung'); ad('M82', 'B4', 'Phao LS3 cao, đã lọc rung'); ad('M83', 'C3', 'Nhớ tạm của mạch M57, tách hàng cho đủ 12 phần tử');
 ad('M30', 'D2b', 'Đến giờ bơm bùn'); ad('M31', 'D3', 'Đến giờ khuấy');
 ad('M40', 'E2', 'Bơm điều hòa A sẵn sàng'); ad('M41', 'E2', 'Bơm điều hòa B sẵn sàng'); ad('M42', 'E4', 'Máy thổi khí 1 sẵn sàng'); ad('M43', 'E4', 'Máy thổi khí 2 sẵn sàng');
 ad('M50', 'B', 'Báo mất pha'); ad('M51', 'B', 'Báo đang dừng khẩn'); ad('M52', 'F1', 'Cảnh báo bơm hố gom chạy liền'); ad('M53', 'F2', 'Cảnh báo bể khử trùng cao liền'); ad('M54', 'B1', 'Chờ Reset sau dừng khẩn (chép từ HM154)');

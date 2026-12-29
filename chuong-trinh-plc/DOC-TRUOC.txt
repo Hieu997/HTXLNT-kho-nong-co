@@ -9,11 +9,11 @@ Tủ điều khiển trạm xử lý nước thải 50 m3/ngày (11 motor, màn 
 
 CHỌN THƯ MỤC NÀO
 1-chuong-trinh-chinh            : nạp ngay, chưa cần module cảm biến.
-                                  1217 dòng lệnh + END (dòng 0 đến 1217 trong XDPPro).
+                                  1219 dòng lệnh + END (dòng 0 đến 1219 trong XDPPro).
 2-ban-gop-chinh-va-cam-bien     : chỉ nạp khi đã lắp 3 module XD-E4AD bên phải PLC
                                   và cài các kênh 0-20 mA trong XDPPro (không chọn 4-20 mA,
                                   đoạn chương trình tự quy đổi 4-20 mA).
-                                  1367 dòng lệnh + END.
+                                  1369 dòng lệnh + END.
 3-doan-bo-sung-cam-bien         : nếu đã nạp bản 1 rồi, sau này lắp module thì chỉ dán
                                   đoạn này vào ngay trước END (bỏ các dòng bắt đầu bằng ;).
 
@@ -28,6 +28,8 @@ BẢN 29/12/2026 KHÁC BẢN 16/12 THẾ NÀO
 - Contactor nào bị báo dính thì PLC cho đúng máy đó chạy, bể vẫn có bơm, có khí.
 - Báo mới: M55 bể điều hòa cao quá HD4 phút (240), M56 bơm quá HD5 phút chưa chạy (1440), M57 nhiều motor
   cùng không hút (kiểm F8, F4), M58 PLC hết pin hoặc sai giờ, M59 máy thổi khí ngừng quá 30 phút.
+File tải trước 9 giờ ngày 29/12 có 1217 dòng, XDPPro báo "Ladder Node Cannot large than 12 in one row":
+chèn OUT M83 và LD M83 vào giữa ANI X22 và ANI X23 của mạch M57 (dòng 555, 556). Bản này đã sửa sẵn.
 Đã thử trên PLC ảo và tủ ảo: 44/44 tình huống đạt (bản 16/12 đạt 20/44). CHƯA thử trên PLC thật.
 
 RƠ LE BẢO VỆ PHA KP (RM22TR33) PHẢI CHỈNH
@@ -38,7 +40,7 @@ Có điện lại máy tự chạy sau hơn 10 giây; motor để Tay chạy nga
 
 CÁCH NẠP BẰNG FILE .ahk (gõ tự động từng dòng)
 1. Cài AutoHotkey v2. Để file .ahk cùng thư mục với file chuong-trinh-XD3-48R-E.txt.
-2. XDPPro: tạo dự án mới, chọn XD3-48R-E, bấm nút IL, bấm vào ô Instruction dòng 0.
+2. XDPPro: tạo dự án mới, chọn nhánh XD3, model XD3-48 (không chọn XD3E), bấm nút IL, bấm vào ô Instruction dòng 0.
 3. Bấm đúp file .ahk. F7 gõ thử 10 dòng, đúng thì F9 gõ hết. Esc dừng, F10 thoát.
 4. Gõ xong: kiểm tra lỗi (Grammar Check), xem dòng cuối là END, rồi nạp xuống PLC.
 5. Cài lại khóa chương trình và mật khẩu như hướng dẫn tổng hợp.

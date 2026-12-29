@@ -19,7 +19,7 @@ Mở `index.html` (trang chính) để vào mọi phần: trang tủ PLC, tủ r
 | `nap-plc/` | Hướng dẫn nạp chương trình PLC và màn TG765, mật khẩu, màn tắt sau 1 phút; ảnh chụp XDPPro và video |
 | `ban-ve/` | Bản vẽ PDF A3/A1 |
 | `tai-lieu/` | Hướng dẫn (Word), mua đầu dò AT-01 (Word), dự toán (Excel) |
-| `chuong-trinh-plc/` | Chương trình PLC 29/12/2026 (1217 dòng), đọc `DOC-TRUOC.txt` trước |
+| `chuong-trinh-plc/` | Chương trình PLC 29/12/2026 (1219 dòng), đọc `DOC-TRUOC.txt` trước |
 | `css/` | Giao diện trang chính |
 
 Mỗi trang web tách `index.html`, `css/`, `js/` để sửa.

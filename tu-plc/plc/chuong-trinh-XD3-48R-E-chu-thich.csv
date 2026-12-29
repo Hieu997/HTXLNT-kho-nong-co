@@ -554,666 +554,668 @@ C,"C3 · Nhiều motor cùng không hút: nghi mất nguồn cuộn hút (nổ F
 C,"C3 · Nhiều motor cùng không hút: nghi mất nguồn cuộn hút (nổ F8, F4)",552,ANI X20,
 C,"C3 · Nhiều motor cùng không hút: nghi mất nguồn cuộn hút (nổ F8, F4)",553,ANI X21,
 C,"C3 · Nhiều motor cùng không hút: nghi mất nguồn cuộn hút (nổ F8, F4)",554,ANI X22,
-C,"C3 · Nhiều motor cùng không hút: nghi mất nguồn cuộn hút (nổ F8, F4)",555,ANI X23,
-C,"C3 · Nhiều motor cùng không hút: nghi mất nguồn cuộn hút (nổ F8, F4)",556,ANI X24,
-C,"C3 · Nhiều motor cùng không hút: nghi mất nguồn cuộn hút (nổ F8, F4)",557,ANI X25,
-C,"C3 · Nhiều motor cùng không hút: nghi mất nguồn cuộn hút (nổ F8, F4)",558,ANI X30,
-C,"C3 · Nhiều motor cùng không hút: nghi mất nguồn cuộn hút (nổ F8, F4)",559,ANI X31,
-C,"C3 · Nhiều motor cùng không hút: nghi mất nguồn cuộn hút (nổ F8, F4)",560,OUT M57,"M57: kiểm tra F8, F4"
-D,D1 · Đọc đồng hồ PLC,561,LD SM000,luôn bật
-D,D1 · Đọc đồng hồ PLC,562,BIN SD015 D20,D20 = giờ
-D,D1 · Đọc đồng hồ PLC,563,BIN SD014 D21,D21 = phút
-D,D1 · Đọc đồng hồ PLC,564,BIN SD016 D24,D24 = ngày trong tháng
-D,D1 · Đọc đồng hồ PLC,565,MUL D20 K60 D22,D22 = giờ × 60
-D,D1 · Đọc đồng hồ PLC,566,ADD D22 D21 D22,D22 = phút trong ngày
-D,D1 · Đọc đồng hồ PLC,567,LD SM000,
-D,D1 · Đọc đồng hồ PLC,568,TMR T76 K20 K100,đồng hồ đọc ổn định
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,569,LD T76,
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,570,ANI HM12,lần đầu chạy
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,571,MOV D22 HD32,
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,572,MOV K0 HD33,
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,573,MOV D24 HD34,
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,574,SET HM12,
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,575,LD T76,
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,576,AND<> D22 HD32,đã sang phút khác
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,577,TMR T78 K10 K100,"liền 1 s, bỏ qua lúc giờ và phút đổi lệch nhau"
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,578,LD T78,
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,579,OUT M110,M110: xét lịch trong vòng quét này
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,580,LD M110,
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,581,SUB D22 HD32 D25,số phút đã qua
+C,"C3 · Nhiều motor cùng không hút: nghi mất nguồn cuộn hút (nổ F8, F4)",555,OUT M83,"nhớ tạm, tách hàng vì quá 12 phần tử"
+C,"C3 · Nhiều motor cùng không hút: nghi mất nguồn cuộn hút (nổ F8, F4)",556,LD M83,
+C,"C3 · Nhiều motor cùng không hút: nghi mất nguồn cuộn hút (nổ F8, F4)",557,ANI X23,
+C,"C3 · Nhiều motor cùng không hút: nghi mất nguồn cuộn hút (nổ F8, F4)",558,ANI X24,
+C,"C3 · Nhiều motor cùng không hút: nghi mất nguồn cuộn hút (nổ F8, F4)",559,ANI X25,
+C,"C3 · Nhiều motor cùng không hút: nghi mất nguồn cuộn hút (nổ F8, F4)",560,ANI X30,
+C,"C3 · Nhiều motor cùng không hút: nghi mất nguồn cuộn hút (nổ F8, F4)",561,ANI X31,
+C,"C3 · Nhiều motor cùng không hút: nghi mất nguồn cuộn hút (nổ F8, F4)",562,OUT M57,"M57: kiểm tra F8, F4"
+D,D1 · Đọc đồng hồ PLC,563,LD SM000,luôn bật
+D,D1 · Đọc đồng hồ PLC,564,BIN SD015 D20,D20 = giờ
+D,D1 · Đọc đồng hồ PLC,565,BIN SD014 D21,D21 = phút
+D,D1 · Đọc đồng hồ PLC,566,BIN SD016 D24,D24 = ngày trong tháng
+D,D1 · Đọc đồng hồ PLC,567,MUL D20 K60 D22,D22 = giờ × 60
+D,D1 · Đọc đồng hồ PLC,568,ADD D22 D21 D22,D22 = phút trong ngày
+D,D1 · Đọc đồng hồ PLC,569,LD SM000,
+D,D1 · Đọc đồng hồ PLC,570,TMR T76 K20 K100,đồng hồ đọc ổn định
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,571,LD T76,
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,572,ANI HM12,lần đầu chạy
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,573,MOV D22 HD32,
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,574,MOV K0 HD33,
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,575,MOV D24 HD34,
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,576,SET HM12,
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,577,LD T76,
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,578,AND<> D22 HD32,đã sang phút khác
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,579,TMR T78 K10 K100,"liền 1 s, bỏ qua lúc giờ và phút đổi lệch nhau"
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,580,LD T78,
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,581,OUT M110,M110: xét lịch trong vòng quét này
 D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,582,LD M110,
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,583,AND< D25 K0,qua 0 giờ
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,584,ADD D25 K1440 D25,
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,585,LD M110,
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,586,AND<> D24 HD34,khác ngày
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,587,AND>= D22 HD32,mà giờ không nhỏ hơn: cúp quá 24 giờ
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,588,MOV K1440 D25,
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,589,LD M110,
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,590,SUB D24 HD34 D26,cách mấy ngày
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,583,SUB D22 HD32 D25,số phút đã qua
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,584,LD M110,
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,585,AND< D25 K0,qua 0 giờ
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,586,ADD D25 K1440 D25,
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,587,LD M110,
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,588,AND<> D24 HD34,khác ngày
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,589,AND>= D22 HD32,mà giờ không nhỏ hơn: cúp quá 24 giờ
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,590,MOV K1440 D25,
 D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,591,LD M110,
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,592,AND< D22 HD32,giờ nhỏ hơn: có qua 0 giờ
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,593,AND<> D26 K1,mà không phải ngày liền sau
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,594,AND<> D24 K1,và không phải mùng 1
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,595,MOV K1440 D25,cúp quá 24 giờ
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,596,LD M110,
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,597,AND M112,vừa chỉnh giờ trên màn
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,598,SUB D22 HD32 D25,
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,599,LD M110,
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,600,AND M112,
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,601,AND< D25 K0,chỉnh lùi
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,602,MOV K0 D25,không tính là qua ngày
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,603,LD M112,
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,604,TMR T77 K20 K100,
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,605,LD T77,
-D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,606,RST M112,hết 2 s chỉnh giờ
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,607,LD M110,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,608,AND M0,chỉ trừ khi hệ thống sẵn sàng
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,609,AND> HD33 K0,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,610,SUB HD33 K1 HD33,bớt 1 phút
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,611,LD SM000,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,612,MUL HD200 K60 D200,"giờ × 60 (MUL ghi 32 bit, ô sau bị ghi đè ngay)"
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,613,ADD D200 HD201 D200,D200 = phút bắt đầu lần 1
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,614,SUB D22 D200 D201,D201 = số phút đã qua từ giờ bắt đầu
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,615,MUL HD203 K60 D202,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,616,ADD D202 HD204 D202,D202 = phút bắt đầu lần 2
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,617,SUB D22 D202 D203,D203 = số phút đã qua từ giờ bắt đầu
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,618,MUL HD206 K60 D204,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,619,ADD D204 HD207 D204,D204 = phút bắt đầu lần 3
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,620,SUB D22 D204 D205,D205 = số phút đã qua từ giờ bắt đầu
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,621,MUL HD209 K60 D206,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,622,ADD D206 HD210 D206,D206 = phút bắt đầu lần 4
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,623,SUB D22 D206 D207,D207 = số phút đã qua từ giờ bắt đầu
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,624,MUL HD212 K60 D208,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,625,ADD D208 HD213 D208,D208 = phút bắt đầu lần 5
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,626,SUB D22 D208 D209,D209 = số phút đã qua từ giờ bắt đầu
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,627,MUL HD215 K60 D210,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,628,ADD D210 HD216 D210,D210 = phút bắt đầu lần 6
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,629,SUB D22 D210 D211,D211 = số phút đã qua từ giờ bắt đầu
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,630,MUL HD218 K60 D212,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,631,ADD D212 HD219 D212,D212 = phút bắt đầu lần 7
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,632,SUB D22 D212 D213,D213 = số phút đã qua từ giờ bắt đầu
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,633,MUL HD221 K60 D214,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,634,ADD D214 HD222 D214,D214 = phút bắt đầu lần 8
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,635,SUB D22 D214 D215,D215 = số phút đã qua từ giờ bắt đầu
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,636,MUL HD224 K60 D216,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,637,ADD D216 HD225 D216,D216 = phút bắt đầu lần 9
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,638,SUB D22 D216 D217,D217 = số phút đã qua từ giờ bắt đầu
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,639,MUL HD227 K60 D218,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,640,ADD D218 HD228 D218,D218 = phút bắt đầu lần 10
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,641,SUB D22 D218 D219,D219 = số phút đã qua từ giờ bắt đầu
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,642,MUL HD230 K60 D220,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,643,ADD D220 HD231 D220,D220 = phút bắt đầu lần 11
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,644,SUB D22 D220 D221,D221 = số phút đã qua từ giờ bắt đầu
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,645,MUL HD233 K60 D222,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,646,ADD D222 HD234 D222,D222 = phút bắt đầu lần 12
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,647,SUB D22 D222 D223,D223 = số phút đã qua từ giờ bắt đầu
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,648,MUL HD236 K60 D224,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,649,ADD D224 HD237 D224,D224 = phút bắt đầu lần 13
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,650,SUB D22 D224 D225,D225 = số phút đã qua từ giờ bắt đầu
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,651,MUL HD239 K60 D226,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,652,ADD D226 HD240 D226,D226 = phút bắt đầu lần 14
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,653,SUB D22 D226 D227,D227 = số phút đã qua từ giờ bắt đầu
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,654,MUL HD242 K60 D228,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,655,ADD D228 HD243 D228,D228 = phút bắt đầu lần 15
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,656,SUB D22 D228 D229,D229 = số phút đã qua từ giờ bắt đầu
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,657,MUL HD245 K60 D230,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,658,ADD D230 HD246 D230,D230 = phút bắt đầu lần 16
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,659,SUB D22 D230 D231,D231 = số phút đã qua từ giờ bắt đầu
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,660,MUL HD248 K60 D232,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,661,ADD D232 HD249 D232,D232 = phút bắt đầu lần 17
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,662,SUB D22 D232 D233,D233 = số phút đã qua từ giờ bắt đầu
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,663,MUL HD251 K60 D234,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,664,ADD D234 HD252 D234,D234 = phút bắt đầu lần 18
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,665,SUB D22 D234 D235,D235 = số phút đã qua từ giờ bắt đầu
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,666,MUL HD254 K60 D236,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,667,ADD D236 HD255 D236,D236 = phút bắt đầu lần 19
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,668,SUB D22 D236 D237,D237 = số phút đã qua từ giờ bắt đầu
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,669,MUL HD257 K60 D238,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,670,ADD D238 HD258 D238,D238 = phút bắt đầu lần 20
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,671,SUB D22 D238 D239,D239 = số phút đã qua từ giờ bắt đầu
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,672,LD< D201 K0,chưa tới giờ hôm nay: tính từ hôm qua
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,673,ADD D201 K1440 D201,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,674,LD M110,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,675,AND HM20,lần 1 bật
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,676,AND< D201 D25,giờ bắt đầu nằm trong khoảng vừa trôi qua
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,677,AND> HD202 HD33,dài hơn phần đang còn
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,678,MOV HD202 HD33,nạp số phút chạy
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,679,MOV K1 HD35,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,680,LD= HD35 K1,đang chạy lượt này
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,681,ANI HM20,mà bị tắt trên màn
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,682,MOV K0 HD33,dừng ngay
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,683,LD< D203 K0,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,684,ADD D203 K1440 D203,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,685,LD M110,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,686,AND HM21,lần 2 bật
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,687,AND< D203 D25,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,688,AND> HD205 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,689,MOV HD205 HD33,nạp số phút chạy
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,690,MOV K2 HD35,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,691,LD= HD35 K2,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,692,ANI HM21,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,693,MOV K0 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,694,LD< D205 K0,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,695,ADD D205 K1440 D205,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,696,LD M110,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,697,AND HM22,lần 3 bật
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,698,AND< D205 D25,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,699,AND> HD208 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,700,MOV HD208 HD33,nạp số phút chạy
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,701,MOV K3 HD35,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,702,LD= HD35 K3,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,703,ANI HM22,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,704,MOV K0 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,705,LD< D207 K0,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,706,ADD D207 K1440 D207,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,707,LD M110,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,708,AND HM23,lần 4 bật
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,709,AND< D207 D25,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,710,AND> HD211 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,711,MOV HD211 HD33,nạp số phút chạy
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,712,MOV K4 HD35,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,713,LD= HD35 K4,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,714,ANI HM23,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,715,MOV K0 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,716,LD< D209 K0,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,717,ADD D209 K1440 D209,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,718,LD M110,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,719,AND HM24,lần 5 bật
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,720,AND< D209 D25,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,721,AND> HD214 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,722,MOV HD214 HD33,nạp số phút chạy
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,723,MOV K5 HD35,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,724,LD= HD35 K5,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,725,ANI HM24,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,726,MOV K0 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,727,LD< D211 K0,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,728,ADD D211 K1440 D211,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,729,LD M110,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,730,AND HM25,lần 6 bật
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,731,AND< D211 D25,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,732,AND> HD217 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,733,MOV HD217 HD33,nạp số phút chạy
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,734,MOV K6 HD35,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,735,LD= HD35 K6,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,736,ANI HM25,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,737,MOV K0 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,738,LD< D213 K0,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,739,ADD D213 K1440 D213,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,740,LD M110,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,741,AND HM26,lần 7 bật
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,742,AND< D213 D25,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,743,AND> HD220 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,744,MOV HD220 HD33,nạp số phút chạy
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,745,MOV K7 HD35,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,746,LD= HD35 K7,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,747,ANI HM26,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,748,MOV K0 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,749,LD< D215 K0,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,750,ADD D215 K1440 D215,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,751,LD M110,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,752,AND HM27,lần 8 bật
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,753,AND< D215 D25,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,754,AND> HD223 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,755,MOV HD223 HD33,nạp số phút chạy
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,756,MOV K8 HD35,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,757,LD= HD35 K8,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,758,ANI HM27,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,759,MOV K0 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,760,LD< D217 K0,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,761,ADD D217 K1440 D217,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,762,LD M110,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,763,AND HM28,lần 9 bật
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,764,AND< D217 D25,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,765,AND> HD226 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,766,MOV HD226 HD33,nạp số phút chạy
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,767,MOV K9 HD35,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,768,LD= HD35 K9,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,769,ANI HM28,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,770,MOV K0 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,771,LD< D219 K0,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,772,ADD D219 K1440 D219,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,773,LD M110,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,774,AND HM29,lần 10 bật
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,775,AND< D219 D25,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,776,AND> HD229 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,777,MOV HD229 HD33,nạp số phút chạy
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,778,MOV K10 HD35,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,779,LD= HD35 K10,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,780,ANI HM29,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,781,MOV K0 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,782,LD< D221 K0,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,783,ADD D221 K1440 D221,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,784,LD M110,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,785,AND HM30,lần 11 bật
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,786,AND< D221 D25,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,787,AND> HD232 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,788,MOV HD232 HD33,nạp số phút chạy
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,789,MOV K11 HD35,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,790,LD= HD35 K11,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,791,ANI HM30,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,792,MOV K0 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,793,LD< D223 K0,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,794,ADD D223 K1440 D223,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,795,LD M110,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,796,AND HM31,lần 12 bật
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,797,AND< D223 D25,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,798,AND> HD235 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,799,MOV HD235 HD33,nạp số phút chạy
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,800,MOV K12 HD35,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,801,LD= HD35 K12,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,802,ANI HM31,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,803,MOV K0 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,804,LD< D225 K0,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,805,ADD D225 K1440 D225,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,806,LD M110,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,807,AND HM32,lần 13 bật
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,808,AND< D225 D25,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,809,AND> HD238 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,810,MOV HD238 HD33,nạp số phút chạy
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,811,MOV K13 HD35,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,812,LD= HD35 K13,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,813,ANI HM32,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,814,MOV K0 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,815,LD< D227 K0,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,816,ADD D227 K1440 D227,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,817,LD M110,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,818,AND HM33,lần 14 bật
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,819,AND< D227 D25,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,820,AND> HD241 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,821,MOV HD241 HD33,nạp số phút chạy
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,822,MOV K14 HD35,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,823,LD= HD35 K14,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,824,ANI HM33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,825,MOV K0 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,826,LD< D229 K0,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,827,ADD D229 K1440 D229,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,828,LD M110,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,829,AND HM34,lần 15 bật
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,830,AND< D229 D25,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,831,AND> HD244 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,832,MOV HD244 HD33,nạp số phút chạy
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,833,MOV K15 HD35,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,834,LD= HD35 K15,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,835,ANI HM34,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,836,MOV K0 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,837,LD< D231 K0,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,838,ADD D231 K1440 D231,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,839,LD M110,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,840,AND HM35,lần 16 bật
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,841,AND< D231 D25,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,842,AND> HD247 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,843,MOV HD247 HD33,nạp số phút chạy
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,844,MOV K16 HD35,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,845,LD= HD35 K16,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,846,ANI HM35,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,847,MOV K0 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,848,LD< D233 K0,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,849,ADD D233 K1440 D233,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,850,LD M110,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,851,AND HM36,lần 17 bật
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,852,AND< D233 D25,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,853,AND> HD250 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,854,MOV HD250 HD33,nạp số phút chạy
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,855,MOV K17 HD35,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,856,LD= HD35 K17,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,857,ANI HM36,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,858,MOV K0 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,859,LD< D235 K0,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,860,ADD D235 K1440 D235,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,861,LD M110,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,862,AND HM37,lần 18 bật
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,863,AND< D235 D25,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,864,AND> HD253 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,865,MOV HD253 HD33,nạp số phút chạy
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,866,MOV K18 HD35,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,867,LD= HD35 K18,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,868,ANI HM37,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,869,MOV K0 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,870,LD< D237 K0,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,871,ADD D237 K1440 D237,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,872,LD M110,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,873,AND HM38,lần 19 bật
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,874,AND< D237 D25,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,875,AND> HD256 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,876,MOV HD256 HD33,nạp số phút chạy
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,877,MOV K19 HD35,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,878,LD= HD35 K19,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,879,ANI HM38,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,880,MOV K0 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,881,LD< D239 K0,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,882,ADD D239 K1440 D239,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,883,LD M110,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,884,AND HM39,lần 20 bật
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,885,AND< D239 D25,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,886,AND> HD259 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,887,MOV HD259 HD33,nạp số phút chạy
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,888,MOV K20 HD35,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,889,LD= HD35 K20,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,890,ANI HM39,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,891,MOV K0 HD33,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,892,LD M110,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,893,MOV D22 HD32,nhớ phút vừa xét
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,894,LD T76,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,895,AND= D22 HD32,đã xét lịch của phút này
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,896,MOV D24 HD34,mới nhớ ngày
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,897,LD> HD33 K0,
-D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,898,OUT M30,M30: đến giờ bơm bùn
-D,D3 · Lịch khuấy bồn hóa chất 2 → M31,899,LD SM000,
-D,D3 · Lịch khuấy bồn hóa chất 2 → M31,900,MUL HD20 K60 D40,
-D,D3 · Lịch khuấy bồn hóa chất 2 → M31,901,ADD D40 HD21 D40,D40 = phút bắt đầu
-D,D3 · Lịch khuấy bồn hóa chất 2 → M31,902,MUL HD22 K60 D44,D44 = chu kỳ (phút)
-D,D3 · Lịch khuấy bồn hóa chất 2 → M31,903,SUB HD32 D40 D42,D42 = số phút đã qua (HD32: phút đã đọc ổn định)
-D,D3 · Lịch khuấy bồn hóa chất 2 → M31,904,LD< D42 K0,chưa tới giờ hôm nay
-D,D3 · Lịch khuấy bồn hóa chất 2 → M31,905,ADD D42 K1440 D42,tính tiếp từ hôm qua
-D,D3 · Lịch khuấy bồn hóa chất 2 → M31,906,LD> D44 K0,chu kỳ khác 0
-D,D3 · Lịch khuấy bồn hóa chất 2 → M31,907,DIV D42 D44 D46,"D46 = lần thứ mấy, D47 = phút dư"
-D,D3 · Lịch khuấy bồn hóa chất 2 → M31,908,LD> D44 K0,
-D,D3 · Lịch khuấy bồn hóa chất 2 → M31,909,AND< D46 HD23,chưa quá số lần
-D,D3 · Lịch khuấy bồn hóa chất 2 → M31,910,AND< D47 HD24,đang trong phút khuấy
-D,D3 · Lịch khuấy bồn hóa chất 2 → M31,911,OUT M31,M31: đến giờ khuấy
-D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,912,LD SM000,luôn bật
-D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,913,TRD D50,"D50–D56 = năm, tháng, ngày, giờ, phút, giây, thứ"
-D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,914,LD M103,"nút ""Lấy giờ hiện tại"" trên màn"
-D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,915,PLS M106,xung 1 vòng quét
-D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,916,LD M106,
-D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,917,BMOV D50 D60 K7,chép giờ hiện tại sang ô nhập D60–D66
-D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,918,LD< D60 K0,năm nhỏ hơn 0
-D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,919,OR> D60 K99,năm lớn hơn 99
-D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,920,OR< D61 K1,tháng
-D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,921,OR> D61 K12,
-D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,922,OR< D62 K1,ngày
-D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,923,OR> D62 K31,
-D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,924,OR< D63 K0,giờ
-D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,925,OR> D63 K23,
-D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,926,OR< D64 K0,phút
-D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,927,OR> D64 K59,
-D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,928,OR< D65 K0,giây
-D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,929,OR> D65 K59,
-D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,930,OR< D66 K0,thứ
-D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,931,OR> D66 K6,
-D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,932,OUT M105,"M105: ô nhập giờ sai, màn báo đỏ, không ghi"
-D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,933,LD M102,"nút ""Ghi vào PLC"" trên màn hoặc bật từ laptop"
-D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,934,PLS M104,xung 1 vòng quét
-D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,935,LD M104,
-D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,936,ANI M105,các ô nhập đều đúng
-D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,937,TWR D60,ghi giờ mới vào đồng hồ PLC
-D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,938,SET M112,báo cho phần xét lịch biết vừa chỉnh giờ
-D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,939,LD M104,
-D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,940,RST M102,tự nhả nút Ghi
-D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,941,LD M106,
-D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,942,RST M103,tự nhả nút Lấy giờ
-D,D5 · Đồng hồ sai hoặc PLC hết pin,943,LD SM005,pin yếu
-D,D5 · Đồng hồ sai hoặc PLC hết pin,944,OR< SD018 K26,năm 00–19: đồng hồ chưa chỉnh
-D,D5 · Đồng hồ sai hoặc PLC hết pin,945,LD>= SD018 K32,năm 20–25 (BCD 2 số)
-D,D5 · Đồng hồ sai hoặc PLC hết pin,946,AND< SD018 K38,
-D,D5 · Đồng hồ sai hoặc PLC hết pin,947,ORB,
-D,D5 · Đồng hồ sai hoặc PLC hết pin,948,LD>= SD018 K8192,năm 2000–2025 (BCD 4 số)
-D,D5 · Đồng hồ sai hoặc PLC hết pin,949,AND< SD018 K8230,
-D,D5 · Đồng hồ sai hoặc PLC hết pin,950,ORB,
-D,D5 · Đồng hồ sai hoặc PLC hết pin,951,AND T76,
-D,D5 · Đồng hồ sai hoặc PLC hết pin,952,OUT M58,"M58: thay pin CR2032, chỉnh giờ"
-E,E1 · Bơm hố gom (Y0 · K1),953,LD X4,SA1 Tự động
-E,E1 · Bơm hố gom (Y0 · K1),954,ANI M1,không lỗi
-E,E1 · Bơm hố gom (Y0 · K1),955,AND M0,hệ thống sẵn sàng
-E,E1 · Bơm hố gom (Y0 · K1),956,AND T64,tới lượt khởi động
-E,E1 · Bơm hố gom (Y0 · K1),957,AND M80,phao LS1 nổi
-E,E1 · Bơm hố gom (Y0 · K1),958,OUT Y0,K1 bơm hố gom
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",959,LD X5,SA2 Tự động
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",960,ANI M2,A không lỗi
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",961,AND M0,
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",962,OUT M40,M40: bơm A sẵn sàng
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",963,LD X6,SA3 Tự động
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",964,ANI M3,B không lỗi
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",965,AND M0,
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",966,OUT M41,M41: bơm B sẵn sàng
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",967,LD M81,phao LS2 nổi
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",968,LD X16,K2 đã hút
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",969,OR X17,hoặc K3 đã hút
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",970,ANB,
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",971,ANDP SM014,sườn lên xung 1 phút: chỉ đếm đúng mốc phút
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",972,INC HD30,đếm phút chạy
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",973,LD>= HD30 HD0,đủ HD0 phút
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",974,ALT HM120,"đổi phiên: tắt = A, bật = B"
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",975,MOV K0 HD30,đếm lại từ 0
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",976,LD HM120,
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",977,OUT M20,"M20: phiên bơm, cho màn hình"
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",978,LD M81,phao LS2 nổi
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",979,AND T63,tới lượt khởi động
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",980,AND M40,A sẵn sàng
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",981,LDI M20,đang phiên A
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",982,ORI M41,hoặc B không sẵn sàng
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",983,OR M62,hoặc K2 bị báo dính
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",984,ANB,
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",985,ANI X17,K3 không hút
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",986,OUT Y1,K2 bơm điều hòa A
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",987,LD M81,
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",988,AND T63,
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",989,AND M41,B sẵn sàng
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",990,LD M20,đang phiên B
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",991,ORI M40,hoặc A không sẵn sàng
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",992,OR M63,hoặc K3 bị báo dính
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",993,ANB,
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",994,ANI Y1,khóa chéo với lệnh A
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",995,ANI X16,K2 không hút
-E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",996,OUT Y2,K3 bơm điều hòa B
-E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",997,LD X12,SA7 Tự động
-E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",998,ANI M7,
-E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",999,AND M0,
-E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",1000,LD X16,K2 đã hút
-E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",1001,OR X17,hoặc K3 đã hút
-E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",1002,ANB,
-E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",1003,OUT Y6,K7 định lượng 1 · hóa chất 1
-E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",1004,LD X13,SA8 Tự động
-E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",1005,ANI M8,
-E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",1006,AND M0,
-E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",1007,LD X16,K2 đã hút
-E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",1008,OR X17,hoặc K3 đã hút
-E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",1009,ANB,
-E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",1010,OUT Y7,K8 định lượng 2 · hóa chất 2
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1011,LD X10,SA5 Tự động
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1012,ANI M5,
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1013,AND M0,
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1014,OUT M42,M42: máy 1 sẵn sàng
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1015,LD X11,SA6 Tự động
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1016,ANI M6,
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1017,AND M0,
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1018,OUT M43,M43: máy 2 sẵn sàng
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1019,LD M0,
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1020,LD X21,K5 đã hút
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1021,OR X22,hoặc K6 đã hút
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1022,ANB,
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1023,ANDP SM014,sườn lên xung 1 phút: chỉ đếm đúng mốc phút
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1024,INC HD31,đếm phút chạy
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1025,LD>= HD31 HD1,đủ HD1 phút
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1026,ALT HM121,"đổi máy: tắt = máy 1, bật = máy 2"
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1027,MOV K0 HD31,đếm lại từ 0
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1028,LD HM121,
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1029,OUT M21,"M21: phiên máy, cho màn hình"
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1030,LD M42,
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1031,LDI M21,phiên máy 1
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1032,ORI M43,hoặc máy 2 không sẵn sàng
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1033,OR M65,hoặc K5 bị báo dính
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1034,ANB,
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1035,ANI X22,K6 không hút
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1036,OUT Y4,K5 máy thổi khí 1
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1037,LD M43,
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1038,LD M21,phiên máy 2
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1039,ORI M42,hoặc máy 1 không sẵn sàng
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1040,OR M66,hoặc K6 bị báo dính
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1041,ANB,
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1042,ANI Y4,khóa chéo với lệnh máy 1
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1043,ANI X21,K5 không hút
-E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1044,OUT Y5,K6 máy thổi khí 2
-E,E5 · Bơm bùn tuần hoàn bể lắng → bể aerotank (Y3 · K4),1045,LD X7,SA4 Tự động
-E,E5 · Bơm bùn tuần hoàn bể lắng → bể aerotank (Y3 · K4),1046,ANI M4,
-E,E5 · Bơm bùn tuần hoàn bể lắng → bể aerotank (Y3 · K4),1047,AND M0,
-E,E5 · Bơm bùn tuần hoàn bể lắng → bể aerotank (Y3 · K4),1048,AND T65,tới lượt khởi động
-E,E5 · Bơm bùn tuần hoàn bể lắng → bể aerotank (Y3 · K4),1049,AND M30,đến giờ
-E,E5 · Bơm bùn tuần hoàn bể lắng → bể aerotank (Y3 · K4),1050,OUT Y3,K4 bơm bùn
-E,E6 · Motor khuấy bồn hóa chất 2 (Y10 · K9),1051,LD X14,SA9 Tự động
-E,E6 · Motor khuấy bồn hóa chất 2 (Y10 · K9),1052,ANI M9,
-E,E6 · Motor khuấy bồn hóa chất 2 (Y10 · K9),1053,AND M0,
-E,E6 · Motor khuấy bồn hóa chất 2 (Y10 · K9),1054,AND T66,tới lượt khởi động
-E,E6 · Motor khuấy bồn hóa chất 2 (Y10 · K9),1055,AND M31,đến giờ
-E,E6 · Motor khuấy bồn hóa chất 2 (Y10 · K9),1056,OUT Y10,K9 khuấy hóa chất
-E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",1057,LD X26,SA10 Tự động
-E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",1058,ANI M10,bơm A không lỗi
-E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",1059,AND M0,
-E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",1060,AND T61,tới lượt khởi động
-E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",1061,AND M82,phao LS3 nổi
-E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",1062,OUT Y11,K10 bơm cột lọc A
-E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",1063,LD M82,phao LS3 nổi
-E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",1064,AND T61,
-E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",1065,TMR T69 K30 K100,bơm B vào sau 3 s
-E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",1066,LD X27,SA11 Tự động
-E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",1067,ANI M11,bơm B không lỗi
-E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",1068,AND M0,
-E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",1069,AND M82,phao LS3 nổi
-E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",1070,AND T69,sau bơm A 3 s
-E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",1071,OUT Y12,K11 bơm cột lọc B
-F,"F1 · Bơm hố gom chạy liền quá HD2 phút (phao kẹt, bơm không lên nước)",1072,LD X15,K1 đang hút
-F,"F1 · Bơm hố gom chạy liền quá HD2 phút (phao kẹt, bơm không lên nước)",1073,ANDP SM014,sườn lên xung 1 phút: chỉ đếm đúng mốc phút
-F,"F1 · Bơm hố gom chạy liền quá HD2 phút (phao kẹt, bơm không lên nước)",1074,CNT C2 HD2,đếm phút chạy liền
-F,"F1 · Bơm hố gom chạy liền quá HD2 phút (phao kẹt, bơm không lên nước)",1075,LDI X15,K1 nhả
-F,"F1 · Bơm hố gom chạy liền quá HD2 phút (phao kẹt, bơm không lên nước)",1076,RST C2,đếm lại
-F,"F1 · Bơm hố gom chạy liền quá HD2 phút (phao kẹt, bơm không lên nước)",1077,LD C2,đủ HD2 phút
-F,"F1 · Bơm hố gom chạy liền quá HD2 phút (phao kẹt, bơm không lên nước)",1078,OUT M52,M52: cảnh báo trên màn
-F,"F2 · Bể khử trùng ở mức cao liền quá HD3 phút (bơm cột lọc không bơm được, cột lọc tắc, phao LS3 kẹt)",1079,LD X32,phao LS3 nổi
-F,"F2 · Bể khử trùng ở mức cao liền quá HD3 phút (bơm cột lọc không bơm được, cột lọc tắc, phao LS3 kẹt)",1080,ANDP SM014,sườn lên xung 1 phút: chỉ đếm đúng mốc phút
-F,"F2 · Bể khử trùng ở mức cao liền quá HD3 phút (bơm cột lọc không bơm được, cột lọc tắc, phao LS3 kẹt)",1081,CNT C3 HD3,đếm phút mức cao
-F,"F2 · Bể khử trùng ở mức cao liền quá HD3 phút (bơm cột lọc không bơm được, cột lọc tắc, phao LS3 kẹt)",1082,LDI X32,phao LS3 chìm
-F,"F2 · Bể khử trùng ở mức cao liền quá HD3 phút (bơm cột lọc không bơm được, cột lọc tắc, phao LS3 kẹt)",1083,RST C3,đếm lại
-F,"F2 · Bể khử trùng ở mức cao liền quá HD3 phút (bơm cột lọc không bơm được, cột lọc tắc, phao LS3 kẹt)",1084,LD C3,đủ HD3 phút
-F,"F2 · Bể khử trùng ở mức cao liền quá HD3 phút (bơm cột lọc không bơm được, cột lọc tắc, phao LS3 kẹt)",1085,OUT M53,M53: cảnh báo trên màn
-F,"F3 · Bể điều hòa ở mức cao liền quá HD4 phút (bơm không lên nước, phao LS2 kẹt cao)",1086,LD X1,phao LS2 nổi
-F,"F3 · Bể điều hòa ở mức cao liền quá HD4 phút (bơm không lên nước, phao LS2 kẹt cao)",1087,ANDP SM014,mỗi phút
-F,"F3 · Bể điều hòa ở mức cao liền quá HD4 phút (bơm không lên nước, phao LS2 kẹt cao)",1088,CNT C4 HD4,đếm phút mức cao
-F,"F3 · Bể điều hòa ở mức cao liền quá HD4 phút (bơm không lên nước, phao LS2 kẹt cao)",1089,LDI X1,phao LS2 chìm
-F,"F3 · Bể điều hòa ở mức cao liền quá HD4 phút (bơm không lên nước, phao LS2 kẹt cao)",1090,RST C4,đếm lại
-F,"F3 · Bể điều hòa ở mức cao liền quá HD4 phút (bơm không lên nước, phao LS2 kẹt cao)",1091,LD C4,đủ HD4 phút
-F,"F3 · Bể điều hòa ở mức cao liền quá HD4 phút (bơm không lên nước, phao LS2 kẹt cao)",1092,OUT M55,M55: cảnh báo trên màn
-F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1093,LD M0,
-F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1094,ANI X15,bơm hố gom không chạy
-F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1095,ANDP SM014,mỗi phút
-F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1096,CNT C5 HD5,
-F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1097,LD X15,bơm vừa chạy
-F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1098,RST C5,đếm lại
-F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1099,LD M0,
-F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1100,ANI X16,bơm điều hòa không chạy
-F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1101,ANI X17,bơm điều hòa không chạy
-F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1102,ANDP SM014,mỗi phút
-F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1103,CNT C6 HD5,
-F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1104,LD X16,bơm vừa chạy
-F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1105,OR X17,
-F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1106,RST C6,đếm lại
-F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1107,LD M0,
-F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1108,ANI X30,bơm cột lọc không chạy
-F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1109,ANI X31,bơm cột lọc không chạy
-F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1110,ANDP SM014,mỗi phút
-F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1111,CNT C7 HD5,
-F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1112,LD X30,bơm vừa chạy
-F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1113,OR X31,
-F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1114,RST C7,đếm lại
-F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1115,LD C5,
-F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1116,OR C6,
-F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1117,OR C7,
-F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1118,OUT M56,M56: kiểm tra phao
-F,F5 · Không có máy thổi khí nào chạy quá 30 phút,1119,LD M0,
-F,F5 · Không có máy thổi khí nào chạy quá 30 phút,1120,ANI X21,
-F,F5 · Không có máy thổi khí nào chạy quá 30 phút,1121,ANI X22,cả 2 máy đều nghỉ
-F,F5 · Không có máy thổi khí nào chạy quá 30 phút,1122,ANDP SM014,mỗi phút
-F,F5 · Không có máy thổi khí nào chạy quá 30 phút,1123,CNT C8 K30,30 phút
-F,F5 · Không có máy thổi khí nào chạy quá 30 phút,1124,LD X21,
-F,F5 · Không có máy thổi khí nào chạy quá 30 phút,1125,OR X22,có máy chạy
-F,F5 · Không có máy thổi khí nào chạy quá 30 phút,1126,RST C8,đếm lại
-F,F5 · Không có máy thổi khí nào chạy quá 30 phút,1127,LD C8,
-F,F5 · Không có máy thổi khí nào chạy quá 30 phút,1128,OUT M59,M59: máy thổi khí ngừng quá 30 phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1129,LD X15,K1 đang hút · Bơm hố gom
-G,G · Đếm giờ chạy và số lần chạy từng motor,1130,ANDP SM014,mỗi phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1131,INC HD101,cộng 1 phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1132,LD>= HD101 K60,đủ 60 phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1133,INC HD100,cộng 1 giờ
-G,G · Đếm giờ chạy và số lần chạy từng motor,1134,MOV K0 HD101,
-G,G · Đếm giờ chạy và số lần chạy từng motor,1135,LDP X15,K vừa hút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1136,INC HD130,cộng 1 lần chạy
-G,G · Đếm giờ chạy và số lần chạy từng motor,1137,LD X16,K2 đang hút · Bơm điều hòa A
-G,G · Đếm giờ chạy và số lần chạy từng motor,1138,ANDP SM014,mỗi phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1139,INC HD103,cộng 1 phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1140,LD>= HD103 K60,đủ 60 phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1141,INC HD102,cộng 1 giờ
-G,G · Đếm giờ chạy và số lần chạy từng motor,1142,MOV K0 HD103,
-G,G · Đếm giờ chạy và số lần chạy từng motor,1143,LDP X16,K vừa hút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1144,INC HD131,cộng 1 lần chạy
-G,G · Đếm giờ chạy và số lần chạy từng motor,1145,LD X17,K3 đang hút · Bơm điều hòa B
-G,G · Đếm giờ chạy và số lần chạy từng motor,1146,ANDP SM014,mỗi phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1147,INC HD105,cộng 1 phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1148,LD>= HD105 K60,đủ 60 phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1149,INC HD104,cộng 1 giờ
-G,G · Đếm giờ chạy và số lần chạy từng motor,1150,MOV K0 HD105,
-G,G · Đếm giờ chạy và số lần chạy từng motor,1151,LDP X17,K vừa hút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1152,INC HD132,cộng 1 lần chạy
-G,G · Đếm giờ chạy và số lần chạy từng motor,1153,LD X20,K4 đang hút · Bơm bùn
-G,G · Đếm giờ chạy và số lần chạy từng motor,1154,ANDP SM014,mỗi phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1155,INC HD107,cộng 1 phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1156,LD>= HD107 K60,đủ 60 phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1157,INC HD106,cộng 1 giờ
-G,G · Đếm giờ chạy và số lần chạy từng motor,1158,MOV K0 HD107,
-G,G · Đếm giờ chạy và số lần chạy từng motor,1159,LDP X20,K vừa hút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1160,INC HD133,cộng 1 lần chạy
-G,G · Đếm giờ chạy và số lần chạy từng motor,1161,LD X21,K5 đang hút · Máy thổi khí 1
-G,G · Đếm giờ chạy và số lần chạy từng motor,1162,ANDP SM014,mỗi phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1163,INC HD109,cộng 1 phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1164,LD>= HD109 K60,đủ 60 phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1165,INC HD108,cộng 1 giờ
-G,G · Đếm giờ chạy và số lần chạy từng motor,1166,MOV K0 HD109,
-G,G · Đếm giờ chạy và số lần chạy từng motor,1167,LDP X21,K vừa hút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1168,INC HD134,cộng 1 lần chạy
-G,G · Đếm giờ chạy và số lần chạy từng motor,1169,LD X22,K6 đang hút · Máy thổi khí 2
-G,G · Đếm giờ chạy và số lần chạy từng motor,1170,ANDP SM014,mỗi phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1171,INC HD111,cộng 1 phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1172,LD>= HD111 K60,đủ 60 phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1173,INC HD110,cộng 1 giờ
-G,G · Đếm giờ chạy và số lần chạy từng motor,1174,MOV K0 HD111,
-G,G · Đếm giờ chạy và số lần chạy từng motor,1175,LDP X22,K vừa hút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1176,INC HD135,cộng 1 lần chạy
-G,G · Đếm giờ chạy và số lần chạy từng motor,1177,LD X23,K7 đang hút · Định lượng 1
-G,G · Đếm giờ chạy và số lần chạy từng motor,1178,ANDP SM014,mỗi phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1179,INC HD113,cộng 1 phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1180,LD>= HD113 K60,đủ 60 phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1181,INC HD112,cộng 1 giờ
-G,G · Đếm giờ chạy và số lần chạy từng motor,1182,MOV K0 HD113,
-G,G · Đếm giờ chạy và số lần chạy từng motor,1183,LDP X23,K vừa hút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1184,INC HD136,cộng 1 lần chạy
-G,G · Đếm giờ chạy và số lần chạy từng motor,1185,LD X24,K8 đang hút · Định lượng 2
-G,G · Đếm giờ chạy và số lần chạy từng motor,1186,ANDP SM014,mỗi phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1187,INC HD115,cộng 1 phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1188,LD>= HD115 K60,đủ 60 phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1189,INC HD114,cộng 1 giờ
-G,G · Đếm giờ chạy và số lần chạy từng motor,1190,MOV K0 HD115,
-G,G · Đếm giờ chạy và số lần chạy từng motor,1191,LDP X24,K vừa hút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1192,INC HD137,cộng 1 lần chạy
-G,G · Đếm giờ chạy và số lần chạy từng motor,1193,LD X25,K9 đang hút · Khuấy hóa chất
-G,G · Đếm giờ chạy và số lần chạy từng motor,1194,ANDP SM014,mỗi phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1195,INC HD117,cộng 1 phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1196,LD>= HD117 K60,đủ 60 phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1197,INC HD116,cộng 1 giờ
-G,G · Đếm giờ chạy và số lần chạy từng motor,1198,MOV K0 HD117,
-G,G · Đếm giờ chạy và số lần chạy từng motor,1199,LDP X25,K vừa hút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1200,INC HD138,cộng 1 lần chạy
-G,G · Đếm giờ chạy và số lần chạy từng motor,1201,LD X30,K10 đang hút · Bơm cột lọc A
-G,G · Đếm giờ chạy và số lần chạy từng motor,1202,ANDP SM014,mỗi phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1203,INC HD119,cộng 1 phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1204,LD>= HD119 K60,đủ 60 phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1205,INC HD118,cộng 1 giờ
-G,G · Đếm giờ chạy và số lần chạy từng motor,1206,MOV K0 HD119,
-G,G · Đếm giờ chạy và số lần chạy từng motor,1207,LDP X30,K vừa hút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1208,INC HD139,cộng 1 lần chạy
-G,G · Đếm giờ chạy và số lần chạy từng motor,1209,LD X31,K11 đang hút · Bơm cột lọc B
-G,G · Đếm giờ chạy và số lần chạy từng motor,1210,ANDP SM014,mỗi phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1211,INC HD121,cộng 1 phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1212,LD>= HD121 K60,đủ 60 phút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1213,INC HD120,cộng 1 giờ
-G,G · Đếm giờ chạy và số lần chạy từng motor,1214,MOV K0 HD121,
-G,G · Đếm giờ chạy và số lần chạy từng motor,1215,LDP X31,K vừa hút
-G,G · Đếm giờ chạy và số lần chạy từng motor,1216,INC HD140,cộng 1 lần chạy
-,Kết thúc,1217,END,
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,592,SUB D24 HD34 D26,cách mấy ngày
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,593,LD M110,
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,594,AND< D22 HD32,giờ nhỏ hơn: có qua 0 giờ
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,595,AND<> D26 K1,mà không phải ngày liền sau
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,596,AND<> D24 K1,và không phải mùng 1
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,597,MOV K1440 D25,cúp quá 24 giờ
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,598,LD M110,
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,599,AND M112,vừa chỉnh giờ trên màn
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,600,SUB D22 HD32 D25,
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,601,LD M110,
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,602,AND M112,
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,603,AND< D25 K0,chỉnh lùi
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,604,MOV K0 D25,không tính là qua ngày
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,605,LD M112,
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,606,TMR T77 K20 K100,
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,607,LD T77,
+D,D2a · Tính số phút đã trôi qua từ lần xét lịch trước → D25,608,RST M112,hết 2 s chỉnh giờ
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,609,LD M110,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,610,AND M0,chỉ trừ khi hệ thống sẵn sàng
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,611,AND> HD33 K0,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,612,SUB HD33 K1 HD33,bớt 1 phút
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,613,LD SM000,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,614,MUL HD200 K60 D200,"giờ × 60 (MUL ghi 32 bit, ô sau bị ghi đè ngay)"
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,615,ADD D200 HD201 D200,D200 = phút bắt đầu lần 1
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,616,SUB D22 D200 D201,D201 = số phút đã qua từ giờ bắt đầu
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,617,MUL HD203 K60 D202,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,618,ADD D202 HD204 D202,D202 = phút bắt đầu lần 2
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,619,SUB D22 D202 D203,D203 = số phút đã qua từ giờ bắt đầu
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,620,MUL HD206 K60 D204,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,621,ADD D204 HD207 D204,D204 = phút bắt đầu lần 3
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,622,SUB D22 D204 D205,D205 = số phút đã qua từ giờ bắt đầu
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,623,MUL HD209 K60 D206,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,624,ADD D206 HD210 D206,D206 = phút bắt đầu lần 4
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,625,SUB D22 D206 D207,D207 = số phút đã qua từ giờ bắt đầu
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,626,MUL HD212 K60 D208,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,627,ADD D208 HD213 D208,D208 = phút bắt đầu lần 5
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,628,SUB D22 D208 D209,D209 = số phút đã qua từ giờ bắt đầu
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,629,MUL HD215 K60 D210,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,630,ADD D210 HD216 D210,D210 = phút bắt đầu lần 6
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,631,SUB D22 D210 D211,D211 = số phút đã qua từ giờ bắt đầu
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,632,MUL HD218 K60 D212,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,633,ADD D212 HD219 D212,D212 = phút bắt đầu lần 7
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,634,SUB D22 D212 D213,D213 = số phút đã qua từ giờ bắt đầu
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,635,MUL HD221 K60 D214,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,636,ADD D214 HD222 D214,D214 = phút bắt đầu lần 8
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,637,SUB D22 D214 D215,D215 = số phút đã qua từ giờ bắt đầu
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,638,MUL HD224 K60 D216,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,639,ADD D216 HD225 D216,D216 = phút bắt đầu lần 9
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,640,SUB D22 D216 D217,D217 = số phút đã qua từ giờ bắt đầu
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,641,MUL HD227 K60 D218,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,642,ADD D218 HD228 D218,D218 = phút bắt đầu lần 10
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,643,SUB D22 D218 D219,D219 = số phút đã qua từ giờ bắt đầu
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,644,MUL HD230 K60 D220,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,645,ADD D220 HD231 D220,D220 = phút bắt đầu lần 11
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,646,SUB D22 D220 D221,D221 = số phút đã qua từ giờ bắt đầu
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,647,MUL HD233 K60 D222,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,648,ADD D222 HD234 D222,D222 = phút bắt đầu lần 12
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,649,SUB D22 D222 D223,D223 = số phút đã qua từ giờ bắt đầu
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,650,MUL HD236 K60 D224,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,651,ADD D224 HD237 D224,D224 = phút bắt đầu lần 13
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,652,SUB D22 D224 D225,D225 = số phút đã qua từ giờ bắt đầu
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,653,MUL HD239 K60 D226,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,654,ADD D226 HD240 D226,D226 = phút bắt đầu lần 14
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,655,SUB D22 D226 D227,D227 = số phút đã qua từ giờ bắt đầu
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,656,MUL HD242 K60 D228,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,657,ADD D228 HD243 D228,D228 = phút bắt đầu lần 15
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,658,SUB D22 D228 D229,D229 = số phút đã qua từ giờ bắt đầu
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,659,MUL HD245 K60 D230,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,660,ADD D230 HD246 D230,D230 = phút bắt đầu lần 16
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,661,SUB D22 D230 D231,D231 = số phút đã qua từ giờ bắt đầu
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,662,MUL HD248 K60 D232,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,663,ADD D232 HD249 D232,D232 = phút bắt đầu lần 17
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,664,SUB D22 D232 D233,D233 = số phút đã qua từ giờ bắt đầu
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,665,MUL HD251 K60 D234,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,666,ADD D234 HD252 D234,D234 = phút bắt đầu lần 18
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,667,SUB D22 D234 D235,D235 = số phút đã qua từ giờ bắt đầu
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,668,MUL HD254 K60 D236,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,669,ADD D236 HD255 D236,D236 = phút bắt đầu lần 19
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,670,SUB D22 D236 D237,D237 = số phút đã qua từ giờ bắt đầu
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,671,MUL HD257 K60 D238,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,672,ADD D238 HD258 D238,D238 = phút bắt đầu lần 20
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,673,SUB D22 D238 D239,D239 = số phút đã qua từ giờ bắt đầu
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,674,LD< D201 K0,chưa tới giờ hôm nay: tính từ hôm qua
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,675,ADD D201 K1440 D201,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,676,LD M110,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,677,AND HM20,lần 1 bật
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,678,AND< D201 D25,giờ bắt đầu nằm trong khoảng vừa trôi qua
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,679,AND> HD202 HD33,dài hơn phần đang còn
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,680,MOV HD202 HD33,nạp số phút chạy
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,681,MOV K1 HD35,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,682,LD= HD35 K1,đang chạy lượt này
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,683,ANI HM20,mà bị tắt trên màn
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,684,MOV K0 HD33,dừng ngay
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,685,LD< D203 K0,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,686,ADD D203 K1440 D203,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,687,LD M110,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,688,AND HM21,lần 2 bật
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,689,AND< D203 D25,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,690,AND> HD205 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,691,MOV HD205 HD33,nạp số phút chạy
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,692,MOV K2 HD35,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,693,LD= HD35 K2,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,694,ANI HM21,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,695,MOV K0 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,696,LD< D205 K0,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,697,ADD D205 K1440 D205,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,698,LD M110,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,699,AND HM22,lần 3 bật
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,700,AND< D205 D25,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,701,AND> HD208 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,702,MOV HD208 HD33,nạp số phút chạy
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,703,MOV K3 HD35,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,704,LD= HD35 K3,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,705,ANI HM22,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,706,MOV K0 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,707,LD< D207 K0,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,708,ADD D207 K1440 D207,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,709,LD M110,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,710,AND HM23,lần 4 bật
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,711,AND< D207 D25,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,712,AND> HD211 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,713,MOV HD211 HD33,nạp số phút chạy
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,714,MOV K4 HD35,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,715,LD= HD35 K4,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,716,ANI HM23,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,717,MOV K0 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,718,LD< D209 K0,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,719,ADD D209 K1440 D209,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,720,LD M110,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,721,AND HM24,lần 5 bật
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,722,AND< D209 D25,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,723,AND> HD214 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,724,MOV HD214 HD33,nạp số phút chạy
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,725,MOV K5 HD35,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,726,LD= HD35 K5,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,727,ANI HM24,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,728,MOV K0 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,729,LD< D211 K0,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,730,ADD D211 K1440 D211,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,731,LD M110,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,732,AND HM25,lần 6 bật
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,733,AND< D211 D25,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,734,AND> HD217 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,735,MOV HD217 HD33,nạp số phút chạy
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,736,MOV K6 HD35,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,737,LD= HD35 K6,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,738,ANI HM25,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,739,MOV K0 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,740,LD< D213 K0,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,741,ADD D213 K1440 D213,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,742,LD M110,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,743,AND HM26,lần 7 bật
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,744,AND< D213 D25,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,745,AND> HD220 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,746,MOV HD220 HD33,nạp số phút chạy
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,747,MOV K7 HD35,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,748,LD= HD35 K7,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,749,ANI HM26,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,750,MOV K0 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,751,LD< D215 K0,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,752,ADD D215 K1440 D215,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,753,LD M110,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,754,AND HM27,lần 8 bật
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,755,AND< D215 D25,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,756,AND> HD223 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,757,MOV HD223 HD33,nạp số phút chạy
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,758,MOV K8 HD35,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,759,LD= HD35 K8,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,760,ANI HM27,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,761,MOV K0 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,762,LD< D217 K0,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,763,ADD D217 K1440 D217,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,764,LD M110,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,765,AND HM28,lần 9 bật
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,766,AND< D217 D25,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,767,AND> HD226 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,768,MOV HD226 HD33,nạp số phút chạy
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,769,MOV K9 HD35,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,770,LD= HD35 K9,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,771,ANI HM28,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,772,MOV K0 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,773,LD< D219 K0,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,774,ADD D219 K1440 D219,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,775,LD M110,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,776,AND HM29,lần 10 bật
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,777,AND< D219 D25,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,778,AND> HD229 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,779,MOV HD229 HD33,nạp số phút chạy
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,780,MOV K10 HD35,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,781,LD= HD35 K10,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,782,ANI HM29,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,783,MOV K0 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,784,LD< D221 K0,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,785,ADD D221 K1440 D221,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,786,LD M110,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,787,AND HM30,lần 11 bật
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,788,AND< D221 D25,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,789,AND> HD232 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,790,MOV HD232 HD33,nạp số phút chạy
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,791,MOV K11 HD35,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,792,LD= HD35 K11,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,793,ANI HM30,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,794,MOV K0 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,795,LD< D223 K0,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,796,ADD D223 K1440 D223,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,797,LD M110,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,798,AND HM31,lần 12 bật
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,799,AND< D223 D25,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,800,AND> HD235 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,801,MOV HD235 HD33,nạp số phút chạy
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,802,MOV K12 HD35,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,803,LD= HD35 K12,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,804,ANI HM31,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,805,MOV K0 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,806,LD< D225 K0,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,807,ADD D225 K1440 D225,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,808,LD M110,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,809,AND HM32,lần 13 bật
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,810,AND< D225 D25,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,811,AND> HD238 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,812,MOV HD238 HD33,nạp số phút chạy
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,813,MOV K13 HD35,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,814,LD= HD35 K13,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,815,ANI HM32,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,816,MOV K0 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,817,LD< D227 K0,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,818,ADD D227 K1440 D227,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,819,LD M110,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,820,AND HM33,lần 14 bật
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,821,AND< D227 D25,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,822,AND> HD241 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,823,MOV HD241 HD33,nạp số phút chạy
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,824,MOV K14 HD35,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,825,LD= HD35 K14,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,826,ANI HM33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,827,MOV K0 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,828,LD< D229 K0,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,829,ADD D229 K1440 D229,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,830,LD M110,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,831,AND HM34,lần 15 bật
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,832,AND< D229 D25,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,833,AND> HD244 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,834,MOV HD244 HD33,nạp số phút chạy
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,835,MOV K15 HD35,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,836,LD= HD35 K15,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,837,ANI HM34,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,838,MOV K0 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,839,LD< D231 K0,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,840,ADD D231 K1440 D231,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,841,LD M110,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,842,AND HM35,lần 16 bật
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,843,AND< D231 D25,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,844,AND> HD247 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,845,MOV HD247 HD33,nạp số phút chạy
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,846,MOV K16 HD35,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,847,LD= HD35 K16,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,848,ANI HM35,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,849,MOV K0 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,850,LD< D233 K0,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,851,ADD D233 K1440 D233,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,852,LD M110,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,853,AND HM36,lần 17 bật
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,854,AND< D233 D25,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,855,AND> HD250 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,856,MOV HD250 HD33,nạp số phút chạy
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,857,MOV K17 HD35,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,858,LD= HD35 K17,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,859,ANI HM36,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,860,MOV K0 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,861,LD< D235 K0,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,862,ADD D235 K1440 D235,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,863,LD M110,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,864,AND HM37,lần 18 bật
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,865,AND< D235 D25,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,866,AND> HD253 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,867,MOV HD253 HD33,nạp số phút chạy
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,868,MOV K18 HD35,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,869,LD= HD35 K18,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,870,ANI HM37,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,871,MOV K0 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,872,LD< D237 K0,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,873,ADD D237 K1440 D237,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,874,LD M110,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,875,AND HM38,lần 19 bật
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,876,AND< D237 D25,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,877,AND> HD256 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,878,MOV HD256 HD33,nạp số phút chạy
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,879,MOV K19 HD35,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,880,LD= HD35 K19,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,881,ANI HM38,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,882,MOV K0 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,883,LD< D239 K0,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,884,ADD D239 K1440 D239,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,885,LD M110,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,886,AND HM39,lần 20 bật
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,887,AND< D239 D25,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,888,AND> HD259 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,889,MOV HD259 HD33,nạp số phút chạy
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,890,MOV K20 HD35,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,891,LD= HD35 K20,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,892,ANI HM39,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,893,MOV K0 HD33,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,894,LD M110,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,895,MOV D22 HD32,nhớ phút vừa xét
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,896,LD T76,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,897,AND= D22 HD32,đã xét lịch của phút này
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,898,MOV D24 HD34,mới nhớ ngày
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,899,LD> HD33 K0,
+D,D2b · Lịch bơm bùn tuần hoàn 20 lần → M30,900,OUT M30,M30: đến giờ bơm bùn
+D,D3 · Lịch khuấy bồn hóa chất 2 → M31,901,LD SM000,
+D,D3 · Lịch khuấy bồn hóa chất 2 → M31,902,MUL HD20 K60 D40,
+D,D3 · Lịch khuấy bồn hóa chất 2 → M31,903,ADD D40 HD21 D40,D40 = phút bắt đầu
+D,D3 · Lịch khuấy bồn hóa chất 2 → M31,904,MUL HD22 K60 D44,D44 = chu kỳ (phút)
+D,D3 · Lịch khuấy bồn hóa chất 2 → M31,905,SUB HD32 D40 D42,D42 = số phút đã qua (HD32: phút đã đọc ổn định)
+D,D3 · Lịch khuấy bồn hóa chất 2 → M31,906,LD< D42 K0,chưa tới giờ hôm nay
+D,D3 · Lịch khuấy bồn hóa chất 2 → M31,907,ADD D42 K1440 D42,tính tiếp từ hôm qua
+D,D3 · Lịch khuấy bồn hóa chất 2 → M31,908,LD> D44 K0,chu kỳ khác 0
+D,D3 · Lịch khuấy bồn hóa chất 2 → M31,909,DIV D42 D44 D46,"D46 = lần thứ mấy, D47 = phút dư"
+D,D3 · Lịch khuấy bồn hóa chất 2 → M31,910,LD> D44 K0,
+D,D3 · Lịch khuấy bồn hóa chất 2 → M31,911,AND< D46 HD23,chưa quá số lần
+D,D3 · Lịch khuấy bồn hóa chất 2 → M31,912,AND< D47 HD24,đang trong phút khuấy
+D,D3 · Lịch khuấy bồn hóa chất 2 → M31,913,OUT M31,M31: đến giờ khuấy
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,914,LD SM000,luôn bật
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,915,TRD D50,"D50–D56 = năm, tháng, ngày, giờ, phút, giây, thứ"
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,916,LD M103,"nút ""Lấy giờ hiện tại"" trên màn"
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,917,PLS M106,xung 1 vòng quét
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,918,LD M106,
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,919,BMOV D50 D60 K7,chép giờ hiện tại sang ô nhập D60–D66
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,920,LD< D60 K0,năm nhỏ hơn 0
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,921,OR> D60 K99,năm lớn hơn 99
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,922,OR< D61 K1,tháng
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,923,OR> D61 K12,
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,924,OR< D62 K1,ngày
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,925,OR> D62 K31,
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,926,OR< D63 K0,giờ
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,927,OR> D63 K23,
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,928,OR< D64 K0,phút
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,929,OR> D64 K59,
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,930,OR< D65 K0,giây
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,931,OR> D65 K59,
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,932,OR< D66 K0,thứ
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,933,OR> D66 K6,
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,934,OUT M105,"M105: ô nhập giờ sai, màn báo đỏ, không ghi"
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,935,LD M102,"nút ""Ghi vào PLC"" trên màn hoặc bật từ laptop"
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,936,PLS M104,xung 1 vòng quét
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,937,LD M104,
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,938,ANI M105,các ô nhập đều đúng
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,939,TWR D60,ghi giờ mới vào đồng hồ PLC
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,940,SET M112,báo cho phần xét lịch biết vừa chỉnh giờ
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,941,LD M104,
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,942,RST M102,tự nhả nút Ghi
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,943,LD M106,
+D,D4 · Chỉnh đồng hồ PLC tại tủ (màn) hoặc bằng laptop,944,RST M103,tự nhả nút Lấy giờ
+D,D5 · Đồng hồ sai hoặc PLC hết pin,945,LD SM005,pin yếu
+D,D5 · Đồng hồ sai hoặc PLC hết pin,946,OR< SD018 K26,năm 00–19: đồng hồ chưa chỉnh
+D,D5 · Đồng hồ sai hoặc PLC hết pin,947,LD>= SD018 K32,năm 20–25 (BCD 2 số)
+D,D5 · Đồng hồ sai hoặc PLC hết pin,948,AND< SD018 K38,
+D,D5 · Đồng hồ sai hoặc PLC hết pin,949,ORB,
+D,D5 · Đồng hồ sai hoặc PLC hết pin,950,LD>= SD018 K8192,năm 2000–2025 (BCD 4 số)
+D,D5 · Đồng hồ sai hoặc PLC hết pin,951,AND< SD018 K8230,
+D,D5 · Đồng hồ sai hoặc PLC hết pin,952,ORB,
+D,D5 · Đồng hồ sai hoặc PLC hết pin,953,AND T76,
+D,D5 · Đồng hồ sai hoặc PLC hết pin,954,OUT M58,"M58: thay pin CR2032, chỉnh giờ"
+E,E1 · Bơm hố gom (Y0 · K1),955,LD X4,SA1 Tự động
+E,E1 · Bơm hố gom (Y0 · K1),956,ANI M1,không lỗi
+E,E1 · Bơm hố gom (Y0 · K1),957,AND M0,hệ thống sẵn sàng
+E,E1 · Bơm hố gom (Y0 · K1),958,AND T64,tới lượt khởi động
+E,E1 · Bơm hố gom (Y0 · K1),959,AND M80,phao LS1 nổi
+E,E1 · Bơm hố gom (Y0 · K1),960,OUT Y0,K1 bơm hố gom
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",961,LD X5,SA2 Tự động
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",962,ANI M2,A không lỗi
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",963,AND M0,
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",964,OUT M40,M40: bơm A sẵn sàng
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",965,LD X6,SA3 Tự động
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",966,ANI M3,B không lỗi
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",967,AND M0,
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",968,OUT M41,M41: bơm B sẵn sàng
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",969,LD M81,phao LS2 nổi
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",970,LD X16,K2 đã hút
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",971,OR X17,hoặc K3 đã hút
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",972,ANB,
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",973,ANDP SM014,sườn lên xung 1 phút: chỉ đếm đúng mốc phút
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",974,INC HD30,đếm phút chạy
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",975,LD>= HD30 HD0,đủ HD0 phút
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",976,ALT HM120,"đổi phiên: tắt = A, bật = B"
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",977,MOV K0 HD30,đếm lại từ 0
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",978,LD HM120,
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",979,OUT M20,"M20: phiên bơm, cho màn hình"
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",980,LD M81,phao LS2 nổi
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",981,AND T63,tới lượt khởi động
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",982,AND M40,A sẵn sàng
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",983,LDI M20,đang phiên A
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",984,ORI M41,hoặc B không sẵn sàng
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",985,OR M62,hoặc K2 bị báo dính
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",986,ANB,
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",987,ANI X17,K3 không hút
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",988,OUT Y1,K2 bơm điều hòa A
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",989,LD M81,
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",990,AND T63,
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",991,AND M41,B sẵn sàng
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",992,LD M20,đang phiên B
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",993,ORI M40,hoặc A không sẵn sàng
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",994,OR M63,hoặc K3 bị báo dính
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",995,ANB,
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",996,ANI Y1,khóa chéo với lệnh A
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",997,ANI X16,K2 không hút
+E,"E2 · 2 bơm điều hòa luân phiên, bơm này lỗi thì bơm kia chạy (Y1 · K2, Y2 · K3)",998,OUT Y2,K3 bơm điều hòa B
+E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",999,LD X12,SA7 Tự động
+E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",1000,ANI M7,
+E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",1001,AND M0,
+E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",1002,LD X16,K2 đã hút
+E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",1003,OR X17,hoặc K3 đã hút
+E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",1004,ANB,
+E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",1005,OUT Y6,K7 định lượng 1 · hóa chất 1
+E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",1006,LD X13,SA8 Tự động
+E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",1007,ANI M8,
+E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",1008,AND M0,
+E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",1009,LD X16,K2 đã hút
+E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",1010,OR X17,hoặc K3 đã hút
+E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",1011,ANB,
+E,"E3 · 2 bơm định lượng: hóa chất 1 → bể anoxic (Y6 · K7), hóa chất 2 → bể khử trùng (Y7 · K8)",1012,OUT Y7,K8 định lượng 2 · hóa chất 2
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1013,LD X10,SA5 Tự động
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1014,ANI M5,
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1015,AND M0,
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1016,OUT M42,M42: máy 1 sẵn sàng
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1017,LD X11,SA6 Tự động
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1018,ANI M6,
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1019,AND M0,
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1020,OUT M43,M43: máy 2 sẵn sàng
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1021,LD M0,
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1022,LD X21,K5 đã hút
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1023,OR X22,hoặc K6 đã hút
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1024,ANB,
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1025,ANDP SM014,sườn lên xung 1 phút: chỉ đếm đúng mốc phút
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1026,INC HD31,đếm phút chạy
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1027,LD>= HD31 HD1,đủ HD1 phút
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1028,ALT HM121,"đổi máy: tắt = máy 1, bật = máy 2"
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1029,MOV K0 HD31,đếm lại từ 0
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1030,LD HM121,
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1031,OUT M21,"M21: phiên máy, cho màn hình"
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1032,LD M42,
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1033,LDI M21,phiên máy 1
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1034,ORI M43,hoặc máy 2 không sẵn sàng
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1035,OR M65,hoặc K5 bị báo dính
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1036,ANB,
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1037,ANI X22,K6 không hút
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1038,OUT Y4,K5 máy thổi khí 1
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1039,LD M43,
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1040,LD M21,phiên máy 2
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1041,ORI M42,hoặc máy 1 không sẵn sàng
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1042,OR M66,hoặc K6 bị báo dính
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1043,ANB,
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1044,ANI Y4,khóa chéo với lệnh máy 1
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1045,ANI X21,K5 không hút
+E,"E4 · 2 máy thổi khí luân phiên, máy này lỗi thì máy kia chạy (Y4 · K5, Y5 · K6)",1046,OUT Y5,K6 máy thổi khí 2
+E,E5 · Bơm bùn tuần hoàn bể lắng → bể aerotank (Y3 · K4),1047,LD X7,SA4 Tự động
+E,E5 · Bơm bùn tuần hoàn bể lắng → bể aerotank (Y3 · K4),1048,ANI M4,
+E,E5 · Bơm bùn tuần hoàn bể lắng → bể aerotank (Y3 · K4),1049,AND M0,
+E,E5 · Bơm bùn tuần hoàn bể lắng → bể aerotank (Y3 · K4),1050,AND T65,tới lượt khởi động
+E,E5 · Bơm bùn tuần hoàn bể lắng → bể aerotank (Y3 · K4),1051,AND M30,đến giờ
+E,E5 · Bơm bùn tuần hoàn bể lắng → bể aerotank (Y3 · K4),1052,OUT Y3,K4 bơm bùn
+E,E6 · Motor khuấy bồn hóa chất 2 (Y10 · K9),1053,LD X14,SA9 Tự động
+E,E6 · Motor khuấy bồn hóa chất 2 (Y10 · K9),1054,ANI M9,
+E,E6 · Motor khuấy bồn hóa chất 2 (Y10 · K9),1055,AND M0,
+E,E6 · Motor khuấy bồn hóa chất 2 (Y10 · K9),1056,AND T66,tới lượt khởi động
+E,E6 · Motor khuấy bồn hóa chất 2 (Y10 · K9),1057,AND M31,đến giờ
+E,E6 · Motor khuấy bồn hóa chất 2 (Y10 · K9),1058,OUT Y10,K9 khuấy hóa chất
+E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",1059,LD X26,SA10 Tự động
+E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",1060,ANI M10,bơm A không lỗi
+E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",1061,AND M0,
+E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",1062,AND T61,tới lượt khởi động
+E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",1063,AND M82,phao LS3 nổi
+E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",1064,OUT Y11,K10 bơm cột lọc A
+E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",1065,LD M82,phao LS3 nổi
+E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",1066,AND T61,
+E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",1067,TMR T69 K30 K100,bơm B vào sau 3 s
+E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",1068,LD X27,SA11 Tự động
+E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",1069,ANI M11,bơm B không lỗi
+E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",1070,AND M0,
+E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",1071,AND M82,phao LS3 nổi
+E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",1072,AND T69,sau bơm A 3 s
+E,"E7 · 2 bơm cột lọc sau bể khử trùng chạy song song theo phao LS3 (Y11 · K10, Y12 · K11)",1073,OUT Y12,K11 bơm cột lọc B
+F,"F1 · Bơm hố gom chạy liền quá HD2 phút (phao kẹt, bơm không lên nước)",1074,LD X15,K1 đang hút
+F,"F1 · Bơm hố gom chạy liền quá HD2 phút (phao kẹt, bơm không lên nước)",1075,ANDP SM014,sườn lên xung 1 phút: chỉ đếm đúng mốc phút
+F,"F1 · Bơm hố gom chạy liền quá HD2 phút (phao kẹt, bơm không lên nước)",1076,CNT C2 HD2,đếm phút chạy liền
+F,"F1 · Bơm hố gom chạy liền quá HD2 phút (phao kẹt, bơm không lên nước)",1077,LDI X15,K1 nhả
+F,"F1 · Bơm hố gom chạy liền quá HD2 phút (phao kẹt, bơm không lên nước)",1078,RST C2,đếm lại
+F,"F1 · Bơm hố gom chạy liền quá HD2 phút (phao kẹt, bơm không lên nước)",1079,LD C2,đủ HD2 phút
+F,"F1 · Bơm hố gom chạy liền quá HD2 phút (phao kẹt, bơm không lên nước)",1080,OUT M52,M52: cảnh báo trên màn
+F,"F2 · Bể khử trùng ở mức cao liền quá HD3 phút (bơm cột lọc không bơm được, cột lọc tắc, phao LS3 kẹt)",1081,LD X32,phao LS3 nổi
+F,"F2 · Bể khử trùng ở mức cao liền quá HD3 phút (bơm cột lọc không bơm được, cột lọc tắc, phao LS3 kẹt)",1082,ANDP SM014,sườn lên xung 1 phút: chỉ đếm đúng mốc phút
+F,"F2 · Bể khử trùng ở mức cao liền quá HD3 phút (bơm cột lọc không bơm được, cột lọc tắc, phao LS3 kẹt)",1083,CNT C3 HD3,đếm phút mức cao
+F,"F2 · Bể khử trùng ở mức cao liền quá HD3 phút (bơm cột lọc không bơm được, cột lọc tắc, phao LS3 kẹt)",1084,LDI X32,phao LS3 chìm
+F,"F2 · Bể khử trùng ở mức cao liền quá HD3 phút (bơm cột lọc không bơm được, cột lọc tắc, phao LS3 kẹt)",1085,RST C3,đếm lại
+F,"F2 · Bể khử trùng ở mức cao liền quá HD3 phút (bơm cột lọc không bơm được, cột lọc tắc, phao LS3 kẹt)",1086,LD C3,đủ HD3 phút
+F,"F2 · Bể khử trùng ở mức cao liền quá HD3 phút (bơm cột lọc không bơm được, cột lọc tắc, phao LS3 kẹt)",1087,OUT M53,M53: cảnh báo trên màn
+F,"F3 · Bể điều hòa ở mức cao liền quá HD4 phút (bơm không lên nước, phao LS2 kẹt cao)",1088,LD X1,phao LS2 nổi
+F,"F3 · Bể điều hòa ở mức cao liền quá HD4 phút (bơm không lên nước, phao LS2 kẹt cao)",1089,ANDP SM014,mỗi phút
+F,"F3 · Bể điều hòa ở mức cao liền quá HD4 phút (bơm không lên nước, phao LS2 kẹt cao)",1090,CNT C4 HD4,đếm phút mức cao
+F,"F3 · Bể điều hòa ở mức cao liền quá HD4 phút (bơm không lên nước, phao LS2 kẹt cao)",1091,LDI X1,phao LS2 chìm
+F,"F3 · Bể điều hòa ở mức cao liền quá HD4 phút (bơm không lên nước, phao LS2 kẹt cao)",1092,RST C4,đếm lại
+F,"F3 · Bể điều hòa ở mức cao liền quá HD4 phút (bơm không lên nước, phao LS2 kẹt cao)",1093,LD C4,đủ HD4 phút
+F,"F3 · Bể điều hòa ở mức cao liền quá HD4 phút (bơm không lên nước, phao LS2 kẹt cao)",1094,OUT M55,M55: cảnh báo trên màn
+F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1095,LD M0,
+F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1096,ANI X15,bơm hố gom không chạy
+F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1097,ANDP SM014,mỗi phút
+F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1098,CNT C5 HD5,
+F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1099,LD X15,bơm vừa chạy
+F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1100,RST C5,đếm lại
+F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1101,LD M0,
+F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1102,ANI X16,bơm điều hòa không chạy
+F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1103,ANI X17,bơm điều hòa không chạy
+F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1104,ANDP SM014,mỗi phút
+F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1105,CNT C6 HD5,
+F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1106,LD X16,bơm vừa chạy
+F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1107,OR X17,
+F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1108,RST C6,đếm lại
+F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1109,LD M0,
+F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1110,ANI X30,bơm cột lọc không chạy
+F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1111,ANI X31,bơm cột lọc không chạy
+F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1112,ANDP SM014,mỗi phút
+F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1113,CNT C7 HD5,
+F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1114,LD X30,bơm vừa chạy
+F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1115,OR X31,
+F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1116,RST C7,đếm lại
+F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1117,LD C5,
+F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1118,OR C6,
+F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1119,OR C7,
+F,"F4 · Bơm chạy theo phao mà quá HD5 phút (24 giờ) không chạy lần nào: nghi phao đứt dây, kẹt thấp",1120,OUT M56,M56: kiểm tra phao
+F,F5 · Không có máy thổi khí nào chạy quá 30 phút,1121,LD M0,
+F,F5 · Không có máy thổi khí nào chạy quá 30 phút,1122,ANI X21,
+F,F5 · Không có máy thổi khí nào chạy quá 30 phút,1123,ANI X22,cả 2 máy đều nghỉ
+F,F5 · Không có máy thổi khí nào chạy quá 30 phút,1124,ANDP SM014,mỗi phút
+F,F5 · Không có máy thổi khí nào chạy quá 30 phút,1125,CNT C8 K30,30 phút
+F,F5 · Không có máy thổi khí nào chạy quá 30 phút,1126,LD X21,
+F,F5 · Không có máy thổi khí nào chạy quá 30 phút,1127,OR X22,có máy chạy
+F,F5 · Không có máy thổi khí nào chạy quá 30 phút,1128,RST C8,đếm lại
+F,F5 · Không có máy thổi khí nào chạy quá 30 phút,1129,LD C8,
+F,F5 · Không có máy thổi khí nào chạy quá 30 phút,1130,OUT M59,M59: máy thổi khí ngừng quá 30 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1131,LD X15,K1 đang hút · Bơm hố gom
+G,G · Đếm giờ chạy và số lần chạy từng motor,1132,ANDP SM014,mỗi phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1133,INC HD101,cộng 1 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1134,LD>= HD101 K60,đủ 60 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1135,INC HD100,cộng 1 giờ
+G,G · Đếm giờ chạy và số lần chạy từng motor,1136,MOV K0 HD101,
+G,G · Đếm giờ chạy và số lần chạy từng motor,1137,LDP X15,K vừa hút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1138,INC HD130,cộng 1 lần chạy
+G,G · Đếm giờ chạy và số lần chạy từng motor,1139,LD X16,K2 đang hút · Bơm điều hòa A
+G,G · Đếm giờ chạy và số lần chạy từng motor,1140,ANDP SM014,mỗi phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1141,INC HD103,cộng 1 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1142,LD>= HD103 K60,đủ 60 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1143,INC HD102,cộng 1 giờ
+G,G · Đếm giờ chạy và số lần chạy từng motor,1144,MOV K0 HD103,
+G,G · Đếm giờ chạy và số lần chạy từng motor,1145,LDP X16,K vừa hút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1146,INC HD131,cộng 1 lần chạy
+G,G · Đếm giờ chạy và số lần chạy từng motor,1147,LD X17,K3 đang hút · Bơm điều hòa B
+G,G · Đếm giờ chạy và số lần chạy từng motor,1148,ANDP SM014,mỗi phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1149,INC HD105,cộng 1 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1150,LD>= HD105 K60,đủ 60 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1151,INC HD104,cộng 1 giờ
+G,G · Đếm giờ chạy và số lần chạy từng motor,1152,MOV K0 HD105,
+G,G · Đếm giờ chạy và số lần chạy từng motor,1153,LDP X17,K vừa hút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1154,INC HD132,cộng 1 lần chạy
+G,G · Đếm giờ chạy và số lần chạy từng motor,1155,LD X20,K4 đang hút · Bơm bùn
+G,G · Đếm giờ chạy và số lần chạy từng motor,1156,ANDP SM014,mỗi phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1157,INC HD107,cộng 1 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1158,LD>= HD107 K60,đủ 60 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1159,INC HD106,cộng 1 giờ
+G,G · Đếm giờ chạy và số lần chạy từng motor,1160,MOV K0 HD107,
+G,G · Đếm giờ chạy và số lần chạy từng motor,1161,LDP X20,K vừa hút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1162,INC HD133,cộng 1 lần chạy
+G,G · Đếm giờ chạy và số lần chạy từng motor,1163,LD X21,K5 đang hút · Máy thổi khí 1
+G,G · Đếm giờ chạy và số lần chạy từng motor,1164,ANDP SM014,mỗi phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1165,INC HD109,cộng 1 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1166,LD>= HD109 K60,đủ 60 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1167,INC HD108,cộng 1 giờ
+G,G · Đếm giờ chạy và số lần chạy từng motor,1168,MOV K0 HD109,
+G,G · Đếm giờ chạy và số lần chạy từng motor,1169,LDP X21,K vừa hút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1170,INC HD134,cộng 1 lần chạy
+G,G · Đếm giờ chạy và số lần chạy từng motor,1171,LD X22,K6 đang hút · Máy thổi khí 2
+G,G · Đếm giờ chạy và số lần chạy từng motor,1172,ANDP SM014,mỗi phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1173,INC HD111,cộng 1 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1174,LD>= HD111 K60,đủ 60 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1175,INC HD110,cộng 1 giờ
+G,G · Đếm giờ chạy và số lần chạy từng motor,1176,MOV K0 HD111,
+G,G · Đếm giờ chạy và số lần chạy từng motor,1177,LDP X22,K vừa hút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1178,INC HD135,cộng 1 lần chạy
+G,G · Đếm giờ chạy và số lần chạy từng motor,1179,LD X23,K7 đang hút · Định lượng 1
+G,G · Đếm giờ chạy và số lần chạy từng motor,1180,ANDP SM014,mỗi phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1181,INC HD113,cộng 1 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1182,LD>= HD113 K60,đủ 60 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1183,INC HD112,cộng 1 giờ
+G,G · Đếm giờ chạy và số lần chạy từng motor,1184,MOV K0 HD113,
+G,G · Đếm giờ chạy và số lần chạy từng motor,1185,LDP X23,K vừa hút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1186,INC HD136,cộng 1 lần chạy
+G,G · Đếm giờ chạy và số lần chạy từng motor,1187,LD X24,K8 đang hút · Định lượng 2
+G,G · Đếm giờ chạy và số lần chạy từng motor,1188,ANDP SM014,mỗi phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1189,INC HD115,cộng 1 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1190,LD>= HD115 K60,đủ 60 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1191,INC HD114,cộng 1 giờ
+G,G · Đếm giờ chạy và số lần chạy từng motor,1192,MOV K0 HD115,
+G,G · Đếm giờ chạy và số lần chạy từng motor,1193,LDP X24,K vừa hút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1194,INC HD137,cộng 1 lần chạy
+G,G · Đếm giờ chạy và số lần chạy từng motor,1195,LD X25,K9 đang hút · Khuấy hóa chất
+G,G · Đếm giờ chạy và số lần chạy từng motor,1196,ANDP SM014,mỗi phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1197,INC HD117,cộng 1 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1198,LD>= HD117 K60,đủ 60 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1199,INC HD116,cộng 1 giờ
+G,G · Đếm giờ chạy và số lần chạy từng motor,1200,MOV K0 HD117,
+G,G · Đếm giờ chạy và số lần chạy từng motor,1201,LDP X25,K vừa hút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1202,INC HD138,cộng 1 lần chạy
+G,G · Đếm giờ chạy và số lần chạy từng motor,1203,LD X30,K10 đang hút · Bơm cột lọc A
+G,G · Đếm giờ chạy và số lần chạy từng motor,1204,ANDP SM014,mỗi phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1205,INC HD119,cộng 1 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1206,LD>= HD119 K60,đủ 60 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1207,INC HD118,cộng 1 giờ
+G,G · Đếm giờ chạy và số lần chạy từng motor,1208,MOV K0 HD119,
+G,G · Đếm giờ chạy và số lần chạy từng motor,1209,LDP X30,K vừa hút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1210,INC HD139,cộng 1 lần chạy
+G,G · Đếm giờ chạy và số lần chạy từng motor,1211,LD X31,K11 đang hút · Bơm cột lọc B
+G,G · Đếm giờ chạy và số lần chạy từng motor,1212,ANDP SM014,mỗi phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1213,INC HD121,cộng 1 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1214,LD>= HD121 K60,đủ 60 phút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1215,INC HD120,cộng 1 giờ
+G,G · Đếm giờ chạy và số lần chạy từng motor,1216,MOV K0 HD121,
+G,G · Đếm giờ chạy và số lần chạy từng motor,1217,LDP X31,K vừa hút
+G,G · Đếm giờ chạy và số lần chạy từng motor,1218,INC HD140,cộng 1 lần chạy
+,Kết thúc,1219,END,
