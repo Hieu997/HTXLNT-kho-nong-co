@@ -27,6 +27,7 @@ main,.top,.foot{max-width:1180px;margin:0 auto}
 .card.guide{--c:#e03131;grid-column:1/-1}
 .card.guide.sw{--c:#7048e8}
 .card.guide.hmi{--c:#1c7ed6}
+.card.guide.sd{--c:#0b7285}
 .card.plc{--c:var(--plc)}.card.rl{--c:var(--rl)}.card.sc{--c:var(--sc)}.card.vt{--c:var(--vt)}
 .tag{align-self:flex-start;font:700 12px Barlow,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--c);padding:2px 8px;border-radius:999px}
 .card h3{font-size:24px}

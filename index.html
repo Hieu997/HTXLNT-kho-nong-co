@@ -12,7 +12,7 @@
 <body>
 
 <header class="band top">
-  <p class="kicker">Trạm 50 m³/ngày · 11 motor · bản 29/12/2026</p>
+  <p class="kicker">Trạm 50 m³/ngày · 11 motor · bản 30/12/2026</p>
   <h1>Tủ điều khiển trạm xử lý nước thải</h1>
   <p class="lead">Hai phương án tủ: rơ le đấu cứng và PLC Xinje XD3-48R-E + màn TG765. Kèm trang SCADA chỉ tiêu nước thải đầu ra, bản vẽ in A3/A1, tài liệu và chương trình PLC.</p>
 </header>
@@ -45,6 +45,12 @@
       <p>Tủ ngoài trời 2 lớp cánh. Bản PLC xếp 5 hàng ray trong vỏ 1200 × 600 × 350 đã mua; bản rơ le 1000 × 800 × 400.</p>
       <span class="go">Mở trang →</span>
     </a>
+    <a class="card guide sd" href="so-do/">
+      <span class="tag">Sơ đồ đấu dây · 13 tờ</span>
+      <h3>Sơ đồ đấu dây từng thiết bị, tủ PLC</h3>
+      <p>Mỗi thiết bị một tờ hình màu: PLC, CB tổng và cầu chì, rơ le pha, dừng khẩn, công tắc, contactor, khóa chéo, đèn, nguồn màn, phao, quạt, cầu đấu, motor. Xem được trên điện thoại.</p>
+      <span class="go">Xem sơ đồ →</span>
+    </a>
     <a class="card guide hmi" href="man-hmi/">
       <span class="tag">Hướng dẫn · bản vẽ đánh số</span>
       <h3>Dựng màn HMI TG765-MT trong TouchWin</h3>
@@ -73,6 +79,7 @@
   <table>
     <thead><tr><th>Bản vẽ</th><th>Khổ</th><th>Số tờ</th><th>Dung lượng</th></tr></thead>
     <tbody>
+      <tr><td><a href="ban-ve/A3-so-do-dau-day-tung-thiet-bi-13-to.pdf">Sơ đồ đấu dây từng thiết bị, tủ PLC</a><small>Hình màu, mỗi thiết bị một tờ, có ô đánh dấu đã đấu</small></td><td>A3</td><td>13</td><td>5,0 MB</td></tr>
       <tr><td><a href="ban-ve/A3-tu-PLC-80-to.pdf">Bộ bản vẽ tủ PLC</a><small>Vỏ 1200 × 600 × 350 đã mua · tờ 3 kiểm tra an toàn · tờ 4 đấu dây PLC an toàn (từng chân PLC, cầu chì F8, thứ tự cấp điện lần đầu)</small></td><td>A3</td><td>80</td><td>12,0 MB</td></tr>
       <tr><td><a href="ban-ve/A3-tu-ro-le-59-to.pdf">Bộ bản vẽ tủ rơ le</a><small>Tờ 3 (vỏ tủ) gửi xưởng báo giá</small></td><td>A3</td><td>59</td><td>10,8 MB</td></tr>
       <tr><td><a href="ban-ve/A1-dau-day-PLC-XD3-48R-E.pdf">Bản vẽ riêng PLC XD3-48R-E</a><small>Từng chân: số dây, cỡ, màu, đầu kia, đường đi, dài cắt · bảng kiểm đã đấu, đã đo · mạch mẫu · an toàn</small></td><td>A1</td><td>1</td><td>0,3 MB</td></tr>
@@ -106,6 +113,10 @@
 </section>
 
 <section class="band">
+  <h2>Cập nhật 30/12/2026</h2>
+  <ul class="log">
+    <li>Bộ mới <a href="so-do/">Sơ đồ đấu dây từng thiết bị</a>, 13 tờ A3, vẽ theo bảng đi dây 296 sợi của tủ PLC. Cách đấu không đổi so với bản trước.</li>
+  </ul>
   <h2>Cập nhật 29/12/2026</h2>
   <ul class="log">
     <li><b>Chương trình PLC mới, 1219 dòng:</b> giả lập 44 tình huống cúp điện, mất pha, nổ cầu chì, hỏng contactor, hỏng phao, sai giờ; bản cũ đạt 20, bản này đạt 44. Đã gõ bản cũ vào XDPPro thì phải gõ lại. Xem mục <a href="tu-plc/index.html#su-co">Cúp điện và sự cố</a>.</li>
