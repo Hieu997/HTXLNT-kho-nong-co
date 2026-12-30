@@ -14,7 +14,7 @@ Mở `index.html` (trang chính) để vào mọi phần: trang tủ PLC, tủ r
 | `tu-ro-le/` | Trang tủ rơ le đấu cứng |
 | `scada/` | Trang SCADA chỉ tiêu nước thải đầu ra, bản vẽ trạm đo AT-01 (lắp sau, đợt 20/12/2026 chưa lắp), file Node-RED/Firebase |
 | `vo-tu/` | Trang kích thước vỏ tủ ngoài trời 2 lớp |
-| `so-do/` | Sơ đồ đấu dây từng thiết bị của tủ PLC, 13 tờ, xem trên điện thoại; ảnh trong `img/`, bản in là `ban-ve/A3-so-do-dau-day-tung-thiet-bi-13-to.pdf` |
+| `so-do/` | Sơ đồ đấu dây hình màu của tủ PLC: 1 tờ A1 tổng quát và 13 tờ A3 từng thiết bị, xem trên điện thoại; ảnh trong `img/`, bản in là `ban-ve/A1-tong-quat-dau-day-tu-PLC.pdf` và `ban-ve/A3-so-do-dau-day-tung-thiet-bi-13-to.pdf` |
 | `man-hmi/` | Dựng màn HMI TG765-MT trong TouchWin: ảnh nền 800×480, bản vẽ đánh số, cài từng loại đối tượng, báo lỗi |
 | `phan-mem/` | Cài driver, XDPPro, TouchWin và cách dùng TouchWin; hình minh họa và video |
 | `nap-plc/` | Hướng dẫn nạp chương trình PLC và màn TG765, mật khẩu, màn tắt sau 1 phút; ảnh chụp XDPPro và video |
