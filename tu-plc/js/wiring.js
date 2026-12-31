@@ -300,18 +300,18 @@ function layoutAT01() {
   [['AD1', 'pH, nhiệt độ, clo dư, màu'], ['AD2', 'TSS · 3 kênh dự phòng'], ['AD3', '4 kênh dự phòng']].forEach(([id, u], i) => Object.assign(add(fE4AD(id, 'b', u)), { x: 287 + i * 256, y: Y1a }));
   const TA = add(fTA()); Object.assign(TA, { x: 186, y: Y2a });
   const at = add(fAT01()); Object.assign(at, { x: 186, y: Y3a });
-  const offs = [['ON', 'thanh N', '← NB:N'], ['OPE', 'thanh PE', '→ PEB'], ['OSH', 'lưới chống nhiễu', '→ PEB (1 đầu)']].map(([id, a, b], i) => { const d = add(fOff(id, a, b)); Object.assign(d, { x: 640 + i * 110, y: Y2a }); return d; });
+  const offs = [['ON', 'N', '← TN 4'], ['OPE', 'PE', '→ ray H3'], ['OSH', 'lưới chống nhiễu', '→ thanh PE']].map(([id, a, b], i) => { const d = add(fOff(id, a, b)); Object.assign(d, { x: 640 + i * 110, y: Y2a }); return d; });
   w('L1', 'TB', 'F6:vào');
   w('106', 'F6:ra', 'TA:1@t'); w('N', 'TA:2@t', 'ON:x'); w('PE', 'TA:3@t', 'OPE:x'); w('SH', 'TA:SH@t', 'OSH:x');
   const sig = [['AD1', 'AI0'], ['AD1', 'C0'], ['AD1', 'AI1'], ['AD1', 'C1'], ['AD1', 'AI2'], ['AD1', 'C2'], ['AD1', 'AI3'], ['AD1', 'C3'], ['AD2', 'AI0'], ['AD2', 'C0']];
   sig.forEach(([ad, t], i) => w('AT' + (Math.floor(i / 2) + 1) + (i % 2 ? '-' : '+'), `TA:${i + 4}@t`, `${ad}:${t}`));
-  w('24P', 'PLC:24V', 'F10:vào'); w('24A', 'F10:ra', 'AD1:24V+'); w('24A', 'AD1:24V+', 'AD2:24V+'); w('24A', 'AD2:24V+', 'AD3:24V+');
+  w('24P', 'PLC:24V', 'F10:vào'); w('24A', 'F10:ra', 'AD3:24V+'); w('24A', 'AD1:24V+', 'AD2:24V+'); w('24A', 'AD2:24V+', 'AD3:24V+');
   w('24M', 'PLC:0V', 'AD1:24V-'); w('24M', 'AD1:24V-', 'AD2:24V-'); w('24M', 'AD2:24V-', 'AD3:24V-');
   ATP.forEach(([pin, net], i) => w(net, `TA:${TAN[i]}@b`, `AT01:${pin}`, { direct: 1, cable: i < 3 ? 'cáp W1 AT-01' : 'cáp W2 AT-01' }));
-  Object.assign(add(fFuse('F10', 'F0,5A')), { x: 1080, y: Y1a });
-  const L = { D, W, key: 'at01', title: AT01_LATER ? 'Sơ đồ đấu dây · Trạm đo AT-01 (F6, TA, 3 × XD-E4AD) · LẮP SAU, đợt này chưa đấu' : 'Sơ đồ đấu dây · Trạm đo AT-01 (F6, TA, 3 × XD-E4AD)', H: 820,
+  Object.assign(add({ id: 'F10', kind: 'strip', tag: 'F10 · F0,5A', w: 84, h: 110, T: [tm('ra', 'b', 24, { net: '24A' }), tm('vào', 'b', 58, { net: '24P' })] }), { x: 1066, y: Y1a });
+  const L = { D, W, key: 'at01', title: AT01_LATER ? 'Sơ đồ đấu dây · Trạm đo AT-01 · LẮP SAU, chưa đấu' : 'Sơ đồ đấu dây · Trạm đo AT-01 (F6, TA, 3 × XD-E4AD)', H: 820,
     CH: [{ y0: Y0 + 46, y1: Y1a }, { y0: Y1a + 110, y1: Y2a }] };
-  finish(L, 'TB', 'TB · pha L1 sau QF0');
+  finish(L, 'TB', 'Từ F5 vào · pha L1, nối tắt F4 → F5 → F6 → F7');
   return L;
 }
 function placeRow(devs, x0, y, avoid) {
@@ -982,7 +982,7 @@ function layoutAll() {
   w('106', 'F6:ra', 'TA:1@t'); w('N', 'NB:N@b', 'TA:2@t'); w('PE', 'PEB:PE@b', 'TA:3@t'); w('SH', 'TA:SH@t', 'PEB:PE@b');
   [['AD1', 'AI0'], ['AD1', 'C0'], ['AD1', 'AI1'], ['AD1', 'C1'], ['AD1', 'AI2'], ['AD1', 'C2'], ['AD1', 'AI3'], ['AD1', 'C3'], ['AD2', 'AI0'], ['AD2', 'C0']]
     .forEach(([ad, t], i) => w('AT' + (Math.floor(i / 2) + 1) + (i % 2 ? '-' : '+'), `TA:${i + 4}@t`, `${ad}:${t}`));
-  w('24P', 'PLC:24V', 'F10:vào'); w('24A', 'F10:ra', 'AD1:24V+'); w('24A', 'AD1:24V+', 'AD2:24V+'); w('24A', 'AD2:24V+', 'AD3:24V+');
+  w('24P', 'PLC:24V', 'F10:vào'); w('24A', 'F10:ra', 'AD3:24V+'); w('24A', 'AD1:24V+', 'AD2:24V+'); w('24A', 'AD2:24V+', 'AD3:24V+');
   w('24M', 'PLC:0V', 'AD1:24V-'); w('24M', 'AD1:24V-', 'AD2:24V-'); w('24M', 'AD2:24V-', 'AD3:24V-');
   ATP.forEach(([pin, net], i) => w(net, `TA:${TAN[i]}@b`, `AT01:${pin}`, { direct: 1, cable: i < 3 ? 'cáp W1 AT-01' : 'cáp W2 AT-01' }));
   }

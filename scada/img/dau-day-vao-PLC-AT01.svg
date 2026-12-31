@@ -280,7 +280,7 @@
 <text x="1212" y="654" class="s" text-anchor="start">dưới 2621 (3,2 mA): lỗi, D430 bit 4</text>
 <rect x="14" y="718" width="520" height="268" rx="6" fill="#fbfbf8" stroke="#5c636a" stroke-width="1" stroke-dasharray="6 4"/>
 <text x="26" y="740" class="ch" text-anchor="start">NGUỒN 220 V CHO TỦ ĐO (W1)</text>
-<text x="30" y="778" class="tm" text-anchor="start">QF0:2/T1 (L1)</text>
+<text x="30" y="778" class="tm" text-anchor="start">F5 vào (L1)</text>
 <path d="M150 774 L214 774" fill="none" stroke="#e03131" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="214" y="765" width="34" height="18" rx="2" fill="#fff" stroke="#0e1012" stroke-width="1.3"/>
 <path d="M220 774 L242 774" fill="none" stroke="#0e1012" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
@@ -291,14 +291,14 @@
 <text x="340" y="778" class="tm" text-anchor="middle">1</text>
 <path d="M350 774 L440 774" fill="none" stroke="#e03131" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="446" y="778" class="cab" text-anchor="start">W1 → XT1</text>
-<text x="30" y="812" class="tm" text-anchor="start">thanh N (NB)</text>
+<text x="30" y="812" class="tm" text-anchor="start">TN 4</text>
 <path d="M150 808 L330 808" fill="none" stroke="#212529" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="290" y="803" class="wn" text-anchor="middle">N</text>
 <rect x="330" y="798" width="20" height="20" rx="2" fill="#fff" stroke="#0e1012" stroke-width="1.1"/>
 <text x="340" y="812" class="tm" text-anchor="middle">2</text>
 <path d="M350 808 L440 808" fill="none" stroke="#212529" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="446" y="812" class="cab" text-anchor="start">W1 → XT2</text>
-<text x="30" y="846" class="tm" text-anchor="start">thanh PE (PEB)</text>
+<text x="30" y="846" class="tm" text-anchor="start">ray H3, PE</text>
 <path d="M150 842 L330 842" fill="none" stroke="#2f9e44" stroke-width="2.2" stroke-dasharray="7 4" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="290" y="837" class="wn" text-anchor="middle">PE</text>
 <rect x="330" y="832" width="20" height="20" rx="2" fill="#fff" stroke="#0e1012" stroke-width="1.1"/>
