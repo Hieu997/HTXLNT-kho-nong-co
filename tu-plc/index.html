@@ -105,12 +105,13 @@
   </tbody></table></div>
   <h3>Từng chân PLC được nối gì, không được nối gì</h3>
   <div class="scroll plain"><table class="iot pat"><thead><tr><th>Chân PLC</th><th>Chỉ được nối</th><th>Tuyệt đối không</th></tr></thead><tbody>
-    <tr><td>L, N (hàng trên, trái)</td><td>Dây 105 sau F5 2A, N từ thanh N</td><td>Pha L2, L3; dây sau dừng khẩn</td></tr>
+    <tr><td>L, N (hàng trên, trái)</td><td>Dây 105 sau F5 4A, N từ thanh N</td><td>Pha L2, L3; dây sau dừng khẩn</td></tr>
     <tr><td>FG (cạnh N)</td><td>Dây vàng–xanh 2,5 mm² về thanh PE</td><td>Nối vào N hoặc 0V</td></tr>
     <tr><td>COM (2 chân hàng trên, 0V nội của PLC)</td><td>Dây trắng 0,5 mm² ra: TF 1, 3, 5 (dây chung phao), KP 21, SB0 13, SA 13, K 13</td><td>0V của PS1, PE, N, bất kỳ nguồn ngoài</td></tr>
     <tr><td>X0, X1, X32</td><td>TF:2, TF:4, TF:6 (dây đóng khi phao nổi)</td><td>Dây chìm (đóng khi phao chìm) của phao; nguồn 24V ngoài</td></tr>
-    <tr><td>X2, X3, X4–X14, X26, X27, X15–X25, X30, X31</td><td>Chân 14 / 24 của tiếp điểm KP, SB0, SA (khối 13-14), K (khối 13-14)</td><td>Khối 23-24, 33-34 của SA; khối 95-96, 97-98 của rơ le nhiệt (đó là 220V)</td></tr>
+    <tr><td>X2, X3, X4–X14, X26, X27, X15–X25, X30, X31</td><td>Chân 14 / 24 / 44 của tiếp điểm KP, SB0, SA (khối 13-14), K (khối 43-44)</td><td>Khối 23-24, 33-34 của SA; khối 95-96, 97-98 của rơ le nhiệt (đó là 220V)</td></tr>
     <tr><td>24V, 0V (hàng dưới, trái)</td><td>Đợt này để trống. Khi lắp trạm đo: 24V → F10 → 24V+ module; 0V → 24V− module</td><td>Màn, phao, cảm biến ngoài tủ; cấp 24V ngoài vào</td></tr>
+    <tr><td>A, B (hàng dưới, giữa 0V và COM0)</td><td>Cổng RS485, đợt này để trống</td><td>220V, 24V: đưa vào là cháy cổng. Đếm chân theo nhãn in, không đếm vị trí trên hình</td></tr>
     <tr><td>COM0–COM6 (hàng dưới)</td><td>Dây 3Y sau F8, nối tiếp từ chân này sang chân kia (cos đôi)</td><td>Dây 3 lấy thẳng không qua F8; pha khác; 24V</td></tr>
     <tr><td>Y0–Y12</td><td>Mỗi Y một dây ..0 tới SA khối 33 của đúng motor đó</td><td>Nối thẳng motor; 2 Y chung 1 dây</td></tr>
     <tr><td>Y13–Y23, COM7, COM8, X33</td><td>Để trống, đầu ốc vặn chặt</td><td>Đấu thử, dùng làm cầu nối</td></tr>
@@ -119,7 +120,7 @@
   <h3>Các thiết bị có cả 24V và 220V · dán nhãn trước khi đi dây</h3>
   <ul class="steps">
     <li><b>Công tắc SA1–SA11:</b> khối 13-14 là <b>24V</b> (COM → X tự động). Khối 23-24 và 33-34 là <b>220V</b>. Dán nhãn xanh lên khối 13-14 trước khi lắp lên cánh.</li>
-    <li><b>Contactor K1–K11:</b> tiếp điểm phụ 13-14 là <b>24V</b> (COM → X phản hồi). A1, A2, 21-22 và rơ le nhiệt 95-96, 97-98 là <b>220V</b>.</li>
+    <li><b>Contactor K1–K11:</b> tiếp điểm phụ 43-44 là <b>24V</b> (COM → X phản hồi). A1, A2, 31-32 và rơ le nhiệt 95-96, 97-98 là <b>220V</b>.</li>
     <li><b>Rơ le bảo vệ pha KP:</b> 11-14 là <b>220V</b> (dây 1 → 2). 21-24 là <b>24V</b> (COM → X2).</li>
     <li><b>Dừng khẩn SB0:</b> 11-12 là <b>220V</b> (dây 2 → 3). 13-14 là <b>24V</b> (COM → X3).</li>
   </ul>
@@ -426,18 +427,18 @@
   <h3>Trình tự đi dây</h3>
   <ol class="rt-steps" id="rtSteps">
     <li><b>Cắt và đánh số trước.</b> Cắt từng sợi theo cột "Dài cắt" trong bảng đi dây bên dưới, xỏ ống lồng số dây vào cả 2 đầu, bó theo mạch.</li>
-    <li><b>Lắp phần cứng.</b> Gắn ray, máng, thiết bị, cầu đấu theo tờ tấm gắn. Lắp cầu nối răng lược cho các nhóm TB (L1 L2 L3), TN (N), TC (dây 3, COM) đúng số cầu đấu trong bảng cầu đấu. Ray có cầu đấu PE bắt chặt vào tấm gắn, nối về thanh PE.</li>
+    <li><b>Lắp phần cứng.</b> Gắn ray, máng, thiết bị, cầu đấu theo tờ tấm gắn. Lắp cầu nối răng lược cho các nhóm TB (L1 L2 L3, <b>mỗi pha cắt 2 đoạn: 3 chân và 4 chân</b>), TN (N), TC (dây 3, COM) đúng số cầu đấu trong bảng cầu đấu. Ray có cầu đấu PE bắt chặt vào tấm gắn, nối về thanh PE.</li>
     <li><b>Cáp nguồn.</b> Luồn cáp nguồn qua ốc siết M25, lõi L1 L2 L3 lên máng đứng trái, máng trên, vào đầu trên QF0; lõi N vào đầu dưới cầu đấu đầu nhóm N (đổi cái này sang loại 6 mm², thêm 1 cái so với bảng vật tư); lõi PE thẳng vào thanh PE.</li>
-    <li><b>Dây động lực 2,5 mm² trước.</b> QF0 xuống nhóm L1 L2 L3, nhóm lên từng contactor và cầu chì; rơ le nhiệt xuống cầu đấu TM. Dây động lực nằm sát đáy máng.</li>
+    <li><b>Dây động lực 2,5 mm² trước.</b> Mỗi pha đi <b>2 dây</b> từ QF0 xuống TB, mỗi dây nuôi một nửa (TB:1–3 và TB:4–7, tương tự L2, L3): 1 dây 2,5 mm² không gánh nổi 17–19 A của cả tủ. Mỗi ốc QF0 kẹp 2 đầu cos. Từ TB lên từng contactor và cầu chì; rơ le nhiệt xuống cầu đấu TM. Dây động lực nằm sát đáy máng.</li>
     <li><b>Dây điều khiển 1,0 mm².</b> Đi dây 3 và N trước, rồi từng mạch motor. Mỗi lỗ chân thiết bị tối đa 2 dây; 2 dây chung 1 lỗ cầu đấu thì bấm cos pin đôi. Dây 24V 0,5 mm² đi sau cùng, gom về 1 phía máng, cách xa dây 220V.</li>
     <li><b>Bó dây sang cánh trong.</b> Các dây ra cửa đi lên máng đứng trái tới điểm ra cửa, luồn ống ruột gà, chừa vòng đủ mở cánh hết cỡ, kẹp chặt 2 đầu ống. Trên cánh, dây 3, N, COM nối tiếp từ công tắc, đèn này sang cái kế như hình, chỉ 1 sợi mỗi số đi qua bản lề.</li>
     <li><b>Dừng khẩn trên cánh ngoài.</b> Dây SB0 đi ống mềm riêng qua bản lề cánh ngoài.</li>
-    <li><b>Nối tắt đầu vào cầu chì.</b> F4, F5, F6, F7 cùng pha L1, đặt sát nhau: nối tắt đầu vào bằng dây 2,5 mm² đỏ (mỗi đầu tối đa 2 dây), chỉ F4 về nhóm TB. Lõi N 6 mm² của cáp nguồn vào cầu đấu 6 mm² riêng TN:0, nối sang TN:1 bằng 1 dây 2,5 mm² đen (thanh nối răng lược không nối được 2 cỡ cầu đấu khác nhau).</li>
+    <li><b>Nối tắt đầu vào cầu chì.</b> F1, F4, F5, F6, F7 cùng pha L1: nối tắt đầu vào bằng dây 2,5 mm² đỏ theo thứ tự F1 → F4 → F5 → F6 → F7 (mỗi đầu tối đa 2 dây), chỉ F1 về nhóm TB. Lõi N 6 mm² của cáp nguồn vào cầu đấu 6 mm² riêng TN:0, nối sang TN:1 bằng 1 dây 2,5 mm² đen (thanh nối răng lược không nối được 2 cỡ cầu đấu khác nhau).</li>
     <li><b>Cáp hiện trường.</b> Cáp motor CVV 4×2,5 vào đầu dưới cầu đấu TM, lõi PE vào cầu đấu PE kế bên. Cáp phao lên máng đứng trái, vào đầu dưới cầu đấu TF, đi ống riêng cách cáp bơm, chỗ nối cáp phao trong hộp kín IP67 trên miệng bể. Khi lắp trạm đo (đợt sau): hai cáp tủ đo AT-01 (W1 nguồn, W2 tín hiệu có lưới) vào ốc siết đáy bên phải (đợt này bịt nút), đi riêng máng đứng phải lên đầu dưới cầu đấu TA; lưới W2 vào TA:SH, đầu phía tủ đo cắt bỏ.</li>
     <li><b>Dây tín hiệu analog (lắp sau cùng trạm đo).</b> TA:4–13 lên AD1, AD2 bằng dây xoắn đôi 0,5 mm² (+ xanh dương, − xám), đi đoạn ngắn trong máng MN2 ở mép phải, buộc thành bó riêng, không bó chung dây 220V. 24V cho 3 module lấy từ chân 24V của PLC qua F10, 0V từ chân 0V, nối tiếp AD1 → AD2 → AD3.</li>
     <li><b>Quạt và thermostat.</b> Dây 107 từ F7 vào TH1:1, TH1:2 (dây 105A) sang quạt hông phải; N từ nhóm TN, PE quạt về thanh PE. Vặn núm TH1 về 35 °C.</li>
     <li><b>Chống xung, rơ le nhiệt.</b> Gắn bộ RC 220VAC song song cuộn A1–A2 của cả 11 contactor. Gạt nút reset của 11 rơ le nhiệt MT-32 sang chế độ tay (H), chỉnh núm dòng theo nhãn motor.</li>
-    <li><b>Ốc siết cáp.</b> Đo đường kính cáp thật, chọn ốc siết có dải kẹp chứa đường kính đó: cáp motor CVV 4×2,5 (khoảng 12–14 mm) dùng M20 loại kẹp 10–14 mm, không dùng loại 6–12 mm; cáp nguồn 4×6 dùng M25 kẹp 13–18 mm.</li>
+    <li><b>Ốc siết cáp.</b> Đo đường kính cáp thật, chọn ốc siết có dải kẹp chứa đường kính đó: cáp motor CVV 4×2,5 (khoảng 12–14 mm) dùng M20 loại kẹp 10–14 mm, không dùng loại 6–12 mm; cáp nguồn 5×6 dùng M25 kẹp 13–18 mm.</li>
     <li><b>Kiểm trước khi đóng điện.</b> Đo thông từng dây theo bảng đi dây, kéo nhẹ từng đầu cos, siết lại cầu đấu động lực. Đo cách điện mạch động lực bằng megger 500 V sau khi tháo dây PLC, nguồn 24V, rơ le bảo vệ pha. Đóng nắp máng rồi mới đóng điện.</li>
   </ol>
   <div class="rt-grid">
@@ -462,7 +463,7 @@
       <li><b>Có điện lại:</b> motor Tự động tự chạy sau khoảng 12 giây, lần lượt từng nhóm cách nhau 3 giây; motor để Tay chạy ngay. Chi tiết ở mục <a href="#su-co">Cúp điện và sự cố</a>.</li>
       <li><b>PLC và màn hình</b> lấy nguồn sau F5, trước dừng khẩn: nhấn dừng khẩn thì PLC vẫn chạy, màn hình báo lỗi. Màn TG765 dùng 24VDC từ bộ nguồn PS1, nối PLC bằng cáp truyền thông. <b>Quạt</b> có cầu chì riêng F7, chạy qua thermostat TH1 (đóng khi tủ ≥ 35 °C). <b>Tủ đo AT-01</b> (lắp sau) có cầu chì riêng F6, đợt này để trống. Quạt hay tủ đo chập chỉ đứt cầu chì của nó, PLC vẫn chạy.</li>
       <li><b>Mỗi motor:</b> ngõ ra Y của PLC → công tắc SA khối 33-34 (đóng ở Tự động) song song khối 23-24 (Tay) → khóa chéo nếu có → OL 95-96 → cuộn contactor. Gạt về 0 là cắt cứng, PLC có lệnh cũng không chạy. Đèn xanh HG mắc song song cuộn contactor.</li>
-      <li><b>Tín hiệu về PLC (24V):</b> phao LS1 → X0, phao LS2 → X1, phao LS3 → X32 (nối thẳng, 24V lấy từ PLC), KP 21-24 → X2, SB0 13-14 → X3, khối 13-14 của từng công tắc (vị trí Tự động) → X4–X14 và X26, X27 (SA10, SA11), tiếp điểm phụ 13-14 của từng contactor → X15–X25 và X30, X31 (K10, K11).</li>
+      <li><b>Tín hiệu về PLC (24V):</b> phao LS1 → X0, phao LS2 → X1, phao LS3 → X32 (nối thẳng, 24V lấy từ PLC), KP 21-24 → X2, SB0 13-14 → X3, khối 13-14 của từng công tắc (vị trí Tự động) → X4–X14 và X26, X27 (SA10, SA11), tiếp điểm phụ 43-44 của từng contactor → X15–X25 và X30, X31 (K10, K11).</li>
       <li><b>Bơm hố gom:</b> phao LS1 bật thì chạy.</li>
       <li><b>2 bơm điều hòa:</b> phao LS2 bật thì chạy một bơm, đổi bơm sau mỗi HD0 phút chạy (cài trên màn). Phao phải nổi liền 3 giây mới chạy, chìm liền 5 giây mới dừng, cả 3 phao đều vậy. Bơm đang tới phiên mà lỗi hoặc không để Tự động thì bơm kia chạy thay. Vẫn có khóa chéo cứng K2 – K3.</li>
       <li><b>2 máy thổi khí:</b> luôn chạy một máy, đổi máy sau HD1 phút, máy lỗi thì máy kia chạy thay. Khóa chéo K5 – K6.</li>
@@ -471,7 +472,7 @@
       <li><b>Bơm bùn (tuần hoàn bùn từ bể lắng về bể aerotank) và motor khuấy bồn hóa chất 2:</b> chạy theo lịch cài trên màn, so với đồng hồ trong PLC. Không cần timer DTS-100.</li>
       <li><b>Lỗi:</b> PLC có lệnh chạy mà sau 3 giây contactor chưa hút (rơ le nhiệt nhảy, cuộn đứt) thì báo lỗi motor đó trên màn và ngừng ra lệnh, cúp điện rồi có lại vẫn khóa tới khi bấm Reset. Đang Tự động, không có lệnh mà contactor vẫn hút sau 3 giây thì báo contactor dính. Bơm hố gom chạy liền quá HD2 phút thì cảnh báo phao kẹt; bể khử trùng cao liền quá HD3 phút thì cảnh báo bơm cột lọc không bơm được hoặc cột lọc tắc. Sửa xong, bấm Reset lỗi. Đèn đỏ HR trên cửa vẫn sáng trực tiếp từ OL 97-98, không qua PLC.</li>
     </ul>
-    <p class="note">Tủ chỉ có CB tổng QF0, không có CB riêng từng motor: một motor bị chạm chập thì QF0 nhảy và cả trạm dừng. Công tắc dùng Schneider XB5AD33 (có sẵn 2 khối) gắn thêm 1 khối ZBE101 ở tầng sau, cùng vị trí với khối Tự động; đo thông mạch từng khối trước khi đấu. Chân chung ngõ ra COM0–COM6 (theo sổ tay Xinje: Y0–Y3 mỗi cái 1 COM, Y4–Y5, Y6–Y7, Y10–Y13 chung từng nhóm) và chân 24V, 0V ở hàng ngõ ra: đối chiếu nhãn in trên PLC trước khi đấu; dây 3 vào đủ mọi chân COM của các Y đang dùng là đúng với mọi cách chia nhóm. Mỗi contactor gắn 1 bộ RC chống xung song song cuộn A1–A2 (Xinje khuyên cho tải cảm 220V ngõ ra rơ le). Nút reset của rơ le nhiệt MT-32 để chế độ tay (H). Công suất 2 bơm cột lọc đang tạm để 0,75 kW như các bơm khác; bơm cột lọc áp lực thường lớn hơn, xem nhãn bơm thật rồi chọn lại dải rơ le nhiệt OL10, OL11. Mức nước là số mẫu để mô phỏng; tủ thật chỉ biết phao bật hay tắt.</p>
+    <p class="note">Tủ chỉ có CB tổng QF0, không có CB riêng từng motor: một motor bị chạm chập thì QF0 nhảy và cả trạm dừng. Công tắc dùng Schneider XB5AD33 (có sẵn 2 khối) gắn thêm 1 khối ZBE101 ở tầng sau, cùng vị trí với khối Tự động; đo thông mạch từng khối trước khi đấu. Tiếp điểm phụ có sẵn của contactor MC-9b theo catalog LS in số 43-44 (thường hở) và 31-32 (thường đóng). Chân chung ngõ ra COM0–COM6 (theo sổ tay Xinje: Y0–Y3 mỗi cái 1 COM, Y4–Y5, Y6–Y7, Y10–Y13 chung từng nhóm) và chân 24V, 0V ở hàng ngõ ra: đối chiếu nhãn in trên PLC trước khi đấu; dây 3 vào đủ mọi chân COM của các Y đang dùng là đúng với mọi cách chia nhóm. Mỗi contactor gắn 1 bộ RC chống xung song song cuộn A1–A2 (Xinje khuyên cho tải cảm 220V ngõ ra rơ le). Nút reset của rơ le nhiệt MT-32 để chế độ tay (H). Công suất 2 bơm cột lọc đang tạm để 0,75 kW như các bơm khác; bơm cột lọc áp lực thường lớn hơn, xem nhãn bơm thật rồi chọn lại dải rơ le nhiệt OL10, OL11. Mức nước là số mẫu để mô phỏng; tủ thật chỉ biết phao bật hay tắt.</p>
   </div>
 </section>
 

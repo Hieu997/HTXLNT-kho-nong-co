@@ -47,21 +47,22 @@ const CABTXT = { 'cáp motor 4 lõi': 'cáp CVV 4×1,5 mm²', 'cáp phao': 'cáp
 const SZLEG = ['Chữ xám nhỏ sau số dây là cỡ dây mm², dây VCm ruột mềm.', '2,5: L1 đỏ, L2 vàng, L3 xanh dương, PE vàng–xanh lá · 1,0: 220V đỏ, N đen, 101–103', 'Cáp ra hiện trường ghi cạnh cáp: motor CVV 4×1,5 · phao 3×0,75 (nối dài)'];
 
 /* ---------- thiết bị ---------- */
+let REAL = null;                       /* 'K2:1/L1' → [{ net, to, size }] */
 const tm = (n, s, dx, o) => Object.assign({ n, s, dx }, o || {});
 const K_ = id => () => S().K[id];
 function fKOL(m, ua) {
   const n = m.n, K = K_(m.id), OLs = () => S().ol[m.id], ol = { own: 'OL' + n };
-  const T = [tm('1/L1', 't', 20), tm('3/L2', 't', 46), tm('5/L3', 't', 72), tm('13', 't', 200),
+  const T = [tm('1/L1', 't', 20), tm('3/L2', 't', 46), tm('5/L3', 't', 72), tm('43', 't', 200),
     tm('2/T1', 'b', 20, ol), tm('4/T2', 'b', 46, ol), tm('6/T3', 'b', 72, ol), tm('95', 'b', 100, ol), tm('96', 'b', 124, ol),
-    tm('97', 'b', 148, ol), tm('98', 'b', 172, ol), tm('14', 'b', 200), tm('21', 'b', 224), tm('22', 'b', 248), tm('A1', 'b', 272), tm('A2', 'b', 296)];
+    tm('97', 'b', 148, ol), tm('98', 'b', 172, ol), tm('44', 'b', 200), tm('31', 'b', 224), tm('32', 'b', 248), tm('A1', 'b', 272), tm('A2', 'b', 296)];
   const inner = [
     { a: '1/L1', b: '2/T1', k: 'main', f: K }, { a: '3/L2', b: '4/T2', k: 'main', f: K }, { a: '5/L3', b: '6/T3', k: 'main', f: K },
-    { a: '13', b: '14', k: 'no', f: K }, { a: '21', b: '22', k: 'nc', f: () => !K() }, { a: 'A1', b: 'A2', k: 'coil', f: K },
+    { a: '43', b: '44', k: 'no', f: K }, { a: '31', b: '32', k: 'nc', f: () => !K() }, { a: 'A1', b: 'A2', k: 'coil', f: K },
     { a: '95', b: '96', k: 'nc', f: () => !OLs() }, { a: '97', b: '98', k: 'no', f: OLs }
   ];
   if (ua) {
-    T.push(tm('53', 't', 324), tm('61', 't', 348), tm('54', 'b', 324), tm('62', 'b', 348));
-    inner.push({ a: '53', b: '54', k: 'no', f: K }, { a: '61', b: '62', k: 'nc', f: () => !K() });
+    T.push(tm('13', 't', 324), tm('21', 't', 348), tm('14', 'b', 324), tm('22', 'b', 348));
+    inner.push({ a: '13', b: '14', k: 'no', f: K }, { a: '21', b: '22', k: 'nc', f: () => !K() });
   }
   return { id: 'K' + n, kind: 'kol', tag: 'K' + n, sub: 'MC-9b', w: ua ? 364 : 316, h: 130, T, inner, m, ua };
 }
@@ -98,12 +99,12 @@ function fLamp(id, sub, col, f, side) {
 function fIK(pid) {
   const p = byId(pid), K = K_(pid);
   return { id: 'IK', kind: 'box1', tag: 'K' + p.n, lines: ['tiếp điểm', 'phụ của', 'contactor', SHORT[pid]], w: 66, h: 130,
-    T: [tm('21', 'b', 20, { own: 'K' + p.n }), tm('22', 'b', 46, { own: 'K' + p.n })], inner: [{ a: '21', b: '22', k: 'nc', f: () => !K() }] };
+    T: [tm('31', 'b', 20, { own: 'K' + p.n }), tm('32', 'b', 46, { own: 'K' + p.n })], inner: [{ a: '31', b: '32', k: 'nc', f: () => !K() }] };
 }
 function fUA(pid) {
   const p = byId(pid), K = K_(pid);
   return { id: 'UA' + p.n, kind: 'box1', tag: 'K' + p.n, lines: ['khối UA-1', 'gắn trên', 'contactor', SHORT[pid]], w: 90, h: 130,
-    T: [tm('53', 't', 72, { own: 'K' + p.n }), tm('54', 'b', 72, { own: 'K' + p.n })], inner: [{ a: '53', b: '54', k: 'no', f: K }] };
+    T: [tm('13', 't', 72, { own: 'K' + p.n }), tm('14', 'b', 72, { own: 'K' + p.n })], inner: [{ a: '13', b: '14', k: 'no', f: K }] };
 }
 const fStrip = (id, tag, h, T) => ({ id, kind: 'strip', tag, w: 100, h, T });
 function fTB(id, tag, names, pins) {
@@ -144,7 +145,7 @@ function fSB() {
 }
 const fFan = () => ({ id: 'FAN', kind: 'fan', tag: 'Quạt', sub: '220V', w: 70, h: 130,
   T: [tm('L', 't', 18), tm('N', 't', 42)], inner: [{ a: 'L', b: 'N', k: 'fan', f: () => S().cb }] });
-const fBus = () => ({ id: 'BUS', kind: 'bus', tag: 'Thanh cái L1 L2 L3', w: 300, h: 84, T: [tm('L1', 't', 20), tm('L2', 't', 46), tm('L3', 't', 72)] });
+const fBus = () => ({ id: 'BUS', kind: 'bus', tag: 'Cầu đấu X0 (pha)', w: 300, h: 84, T: [tm('L1', 't', 20), tm('L2', 't', 46), tm('L3', 't', 72)] });
 const fPE = () => ({ id: 'PEB', kind: 'pebar', tag: 'Thanh PE', w: 200, h: 80, T: [tm('PE', 't', 30)] });
 
 /* ---------- bố trí từng trang ---------- */
@@ -170,11 +171,11 @@ function layoutMotor(m) {
   if (IL[id]) {
     const o = byId(IL[id]), pn = o.n, pp = o.wp;
     Object.assign(add(fIK(IL[id])), { x: 812, y: Y1 });
-    w(p + '1', `${SA}:24`, 'IK:21'); w(p + '2', 'IK:22', `${K}:95`);
-    w(pp + '1', `${K}:21`, off(`dây ${pp}1`, `↔ SA${pn}:24`)); w(pp + '2', `${K}:22`, off(`dây ${pp}2`, `→ OL${pn}:95`));
+    w(p + '1', `${SA}:24`, 'IK:31'); w(p + '2', 'IK:32', `${K}:95`);
+    w(pp + '1', `${K}:31`, off(`dây ${pp}1`, `↔ SA${pn}:24`)); w(pp + '2', `${K}:32`, off(`dây ${pp}2`, `→ OL${pn}:95`));
   } else w(p + '1', `${SA}:24`, `${K}:95`);
   if (id === 'P4A' || id === 'P4B') {
-    Object.assign(add(fRelay('KF3', () => S().kf3)), { x: 446, y: Y1 });
+    Object.assign(add(fRelay('KF3', () => S().kf3)), { x: 452, y: Y1 });
     x2 = add(fTB('X2', 'X2 · phao', ['5', '6'])); flt = add(fFloat('LS3', () => S().ls3));
     w('3', 'X0', 'KF3:9'); w('3', 'XB:3', 'X2:5');
     w('3', 'X2:5@b', 'LS3:COM', { direct: 1, cable: 'cáp phao' }); w('6', 'LS3:NO', 'X2:6@b', { direct: 1, cable: 'cáp phao' });
@@ -198,7 +199,7 @@ function layoutMotor(m) {
       w('3', 'X0', 'TT1:2'); w('N', 'TT1:7', 'XB:N');
       if (id === 'P2A') { w('24', 'TT1:5', 'SA2:13'); w('34', 'TT1:6', off('dây 34', '→ SA3:13')); }
       else { w('34', 'TT1:6', 'SA3:13'); w('24', 'TT1:5', off('dây 24', '→ SA2:13')); }
-      w('3', 'X0', `${K}:53`); w('70', `${K}:54`, off('dây 70', '→ SA7, SA8:13'));
+      w('3', 'X0', `${K}:13`); w('70', `${K}:14`, off('dây 70', '→ SA7, SA8:13'));
     }
   }
   if (id === 'P3') {
@@ -217,13 +218,13 @@ function layoutMotor(m) {
   }
   if (id === 'D1' || id === 'D2') {
     Object.assign(add(fUA('P2A')), { x: 500, y: Y1 }); Object.assign(add(fUA('P2B')), { x: 620, y: Y1 });
-    w('3', 'X0', 'UA2:53'); w('3', 'X0', 'UA3:53'); w('70', 'UA2:54', SA + ':13'); w('70', 'UA3:54', SA + ':13');
+    w('3', 'X0', 'UA2:13'); w('3', 'X0', 'UA3:13'); w('70', 'UA2:14', SA + ':13'); w('70', 'UA3:14', SA + ':13');
   }
   /* hàng dưới */
   const X1 = add(fTB('X1', 'X1 · ra motor', ['U', 'V', 'W', 'PE'], [20, 46, 72, null]));
   X1.T.forEach(t => { t.ref = t.n + n; });
   const xbNets = ['PE', '3', 'N'].filter(k => W.some(q => q.a === 'XB:' + k || q.b === 'XB:' + k));
-  const XB = add(fStrip('XB', 'XB · thanh N, PE, dây 3', 46, xbNets.map(k => tm(k, 't', null, { net: k }))));
+  const XB = add(fStrip('XB', 'PE · dây 3 · N', 46, xbNets.map(k => tm(k, 't', null, { net: k }))));
   const row2 = [X1, XB];
   if (x2) row2.push(x2);
   row2.push(...offs);
@@ -238,7 +239,7 @@ function layoutMotor(m) {
     const [a, b] = [x2.T[0], x2.T[1]];
     flt.T[0].dx = a.dx + 10; flt.T[1].dx = b.dx + 10; flt.T[2].dx = b.dx + 34;
   }
-  finish(L, 'X0', 'X0 · thanh cái L1 L2 L3 (sau QF0), dây 3, N, dây 105');
+  finish(L, 'X0', 'Nguồn chung: pha từ cầu đấu X0, dây 3 và N từ cầu đấu XB, dây 105 từ F5 · chữ ở chân là điểm đấu thật');
   return L;
 }
 function layoutChung() {
@@ -268,7 +269,7 @@ function layoutChung() {
   w('1', 'F4:ra', 'KP:11');
   ['DTS1', 'DTS2', 'FAN'].forEach(d => { w('105', 'F5:ra', d + ':L'); w('N', 'NB:N@b', d + ':N'); });
   w('2', 'KP:14', 'SB0:11'); w('3', 'SB0:12', 'X0:3');
-  const X0 = add(fStrip('X0', 'X0 · cầu đấu điều khiển → dây 3 đi sang các trang motor', 46, ['3'].map(k => tm(k, 't', null, { net: k }))));
+  const X0 = add(fStrip('X0', 'Cầu đấu XB: dây 3 ở chân 1–7 → các trang motor', 46, ['3'].map(k => tm(k, 't', null, { net: k }))));
   const avoid = Object.values(D).filter(d => d.y === Y3c).flatMap(d => d.T.filter(t => t.s === 'b').map(t => d.x + t.dx));
   placeRow([X0], 60, Y4c, avoid);
   X0.w = Math.max(X0.w, 560);
@@ -327,7 +328,7 @@ function resolve(L, ref) {
   return { d, t, x: d.x + t.dx, y: t.s === 't' ? d.y : d.y + d.h, s: t.s };
 }
 const tkey = (d, t) => `${d.id}:${t.n}@${t.s}`;
-const endTxt = (r) => r.d.kind === 'off' ? r.d.l2.replace(/^[→↔]\s*/, '') + ' (trang khác)' : r.d.kind === 'strip' ? `${r.d.id}:${r.t.lab || r.t.n}` : `${r.t.own || r.d.id}:${r.t.ref || r.t.lab || r.t.n}`;
+const endTxt = (r) => r.t.real ? r.t.real : r.d.kind === 'off' ? r.d.l2.replace(/^[→↔]\s*/, '') + ' (trang khác)' : r.d.kind === 'strip' ? `${r.d.id}:${r.t.lab || r.t.n}` : `${r.t.own || r.d.id}:${r.t.ref || r.t.lab || r.t.n}`;
 
 /* ---------- vẽ ---------- */
 let TGT = [];
@@ -479,7 +480,7 @@ function drawDevice(g, d, netOf, stat) {
         const el = mk('path', { d: `M${x + 10} ${ly} L${x + w - 10} ${ly} M${x + tt.dx} ${y} L${x + tt.dx} ${ly}`, class: cls(p, false) + ' bar' }, gg);
         if (!stat) TGT.push(() => el.setAttribute('class', cls(p, live(p)) + ' bar'));
       });
-      tx(d.tag, x + 96, y + 15, 'wtag'); tx(`→ chân 1/L1 3/L2 5/L3 của K1…K${MOT.length}`, x + 96, y + 28, 'wsub');
+      tx(d.tag, x + 96, y + 15, 'wtag'); tx('L1 1–8 · L2 9–15 · L3 16–22 · 2 dây/pha', x + 96, y + 28, 'wsub');
       break;
     }
     case 'pebar': {
@@ -489,7 +490,7 @@ function drawDevice(g, d, netOf, stat) {
       [70, 120, 170].forEach((dx, i) => {
         LN(gg, x + dx, y + 30, x + dx, y + 52, 'wr pe');
         LN(gg, x + dx - 8, y + 52, x + dx + 8, y + 52, 'wsym'); LN(gg, x + dx - 5, y + 56, x + dx + 5, y + 56, 'wsym');
-        tx(['vỏ tủ', 'cửa tủ', '→ XB:PE'][i], x + dx, y + 70, 'wsub', { 'text-anchor': 'middle', style: 'font-size:9px' });
+        tx(['vỏ tủ', 'cửa tủ', 'ray H3, H4'][i], x + dx, y + 70, 'wsub', { 'text-anchor': 'middle', style: 'font-size:9px' });
       });
       tx(d.tag, x + 52, y + 20, 'wtag');
       break;
@@ -647,7 +648,7 @@ function netMap(L, routes) {
 }
 const LAYOUTS = {};
 function getLayout(k) {
-  if (!LAYOUTS[k]) { const L = k === 'chung' ? layoutChung() : layoutMotor(byId(k)); L.routes = routeAll(L); L.netOf = netMap(L, L.routes); LAYOUTS[k] = L; }
+  if (!LAYOUTS[k]) { const L = k === 'chung' ? layoutChung() : layoutMotor(byId(k)); L.routes = routeAll(L); L.netOf = netMap(L, L.routes); LAYOUTS[k] = L; relabel(L); }
   return LAYOUTS[k];
 }
 const TABS = [{ k: 'chung', name: 'Nguồn chung' }, ...MOT.map(m => ({ k: m.id, name: m.name }))];
@@ -719,7 +720,7 @@ function drawLayout(sv, L, V, capEl, opts) {
   }
   R(sv, L.Wd - 400, L.H - 52, 392, 44, { class: 'frame', fill: '#fff' });
   TX(sv, L.Wd - 390, L.H - 31, L.title, { class: 'tb-t' });
-  TX(sv, L.Wd - 390, L.H - 15, 'Vị trí chân xếp cho dễ nhìn · đấu theo số chân in trên thiết bị', { class: 'tb-s' });
+  TX(sv, L.Wd - 390, L.H - 15, 'Vẽ theo mạch · từng sợi thật: xem bảng đi dây', { class: 'tb-s' });
   if (opts.devClick) {
     Object.entries(devG).forEach(([id, g]) => {
       g.style.cursor = 'pointer';
@@ -835,14 +836,14 @@ function layoutAll() {
   ['1', '2', '3'].forEach(i => { w('10' + i, `F${i}:ra`, `HL${i}:X1`); w('10' + i, `F${i}:ra`, 'KP:L' + i); w('N', 'NB:N@b', `HL${i}:X2`); });
   w('1', 'F4:ra', 'KP:11'); w('2', 'KP:14', 'SB0:11');
   ['FAN', 'DTS1', 'DTS2'].forEach(d => { w('105', 'F5:ra', d + ':L'); w('N', 'NB:N@b', d + ':N'); });
-  const T3 = ['X2:1@b', 'X2:3@b', 'X2:5@b', 'KF1:9', 'KF2:9', 'KF3:9', 'TT1:2', 'TT2:2', 'TT2:8', 'DTS1:COM', 'DTS2:COM', 'K2:53', 'K3:53', ...MOT.flatMap(m => [`SA${m.n}:23`, `K${m.n}:97`])];
+  const T3 = ['X2:1@b', 'X2:3@b', 'X2:5@b', 'KF1:9', 'KF2:9', 'KF3:9', 'TT1:2', 'TT2:2', 'TT2:8', 'DTS1:COM', 'DTS2:COM', 'K2:13', 'K3:13', ...MOT.flatMap(m => [`SA${m.n}:23`, `K${m.n}:97`])];
   T3.forEach(t => w('3', 'SB0:12', t));
   ['KF1:13', 'KF2:13', 'KF3:13', 'TT1:7', 'TT2:7', ...MOT.flatMap(m => [`K${m.n}:A2`, `HG${m.n}:X2`, `HR${m.n}:X2`])].forEach(t => w('N', 'NB:N@b', t));
   w('4', 'X2:2@b', 'KF1:14'); w('5', 'X2:4@b', 'KF2:14'); w('6', 'X2:6@b', 'KF3:14');
   w('200', 'KF3:5', 'SA10:13'); w('200', 'SA10:13', 'SA11:13');
   w('10', 'KF1:5', 'SA1:13'); w('20', 'KF2:5', 'TT1:8'); w('24', 'TT1:5', 'SA2:13'); w('34', 'TT1:6', 'SA3:13');
   w('40', 'DTS1:NO', 'SA4:13'); w('90', 'DTS2:NO', 'SA9:13'); w('50', 'TT2:5', 'SA5:13'); w('60', 'TT2:6', 'SA6:13');
-  w('70', 'K2:54', 'SA7:13'); w('70', 'K3:54', 'SA7:13'); w('70', 'SA7:13', 'SA8:13');
+  w('70', 'K2:14', 'SA7:13'); w('70', 'K3:14', 'SA7:13'); w('70', 'SA7:13', 'SA8:13');
   MOT.forEach(m => {
     const n = m.n, wp = m.wp, K = 'K' + n;
     ['L1', 'L2', 'L3'].forEach((p, i) => w(p, QO[p], `${K}:${['1/L1', '3/L2', '5/L3'][i]}`));
@@ -853,7 +854,7 @@ function layoutAll() {
     w(wp + '9', `${K}:98`, `HR${n}:X1`);
     w(wp + '3', `${K}:96`, `${K}:A1`); w(wp + '3', `${K}:96`, `HG${n}:X1`);
     w(wp + '1', `SA${n}:14`, `SA${n}:24`);
-    if (IL[m.id]) { const p = byId(IL[m.id]).n; w(wp + '1', `SA${n}:24`, `K${p}:21`); w(wp + '2', `K${p}:22`, `${K}:95`); }
+    if (IL[m.id]) { const p = byId(IL[m.id]).n; w(wp + '1', `SA${n}:24`, `K${p}:31`); w(wp + '2', `K${p}:32`, `${K}:95`); }
     else w(wp + '1', `SA${n}:24`, `${K}:95`);
   });
   const L = { D, W, rows, key: 'all', title: 'Bản vẽ tổng thể · đấu dây toàn tủ' };
@@ -966,6 +967,8 @@ const GSRC = { 3: 'SB0:12', N: 'NB:N', PE: 'PEB:PE', L1: 'QF0:2/T1', L2: 'QF0:4/
 function termsOf(L, id) {
   const d = L.D[id];
   return d.T.map(t => {
+    const re = REAL && !(d.kind === 'tb' && t.s === 't') && REAL[pinId({ d, t })];
+    if (re) return { t, to: re.map(z => ({ net: z.net, to: NAMEQ(z.to), type: /lõi|cáp/.test(z.size) ? z.size : 'VCm ' + z.size })) };
     const ws = L.routes.filter(r => (r.A.d === d && r.A.t === t) || (r.B.d === d && r.B.t === t));
     const to = ws.map(r => {
       const o = r.A.d === d && r.A.t === t ? r.B : r.A, net = r.q.net, src = GSRC[net];
@@ -1005,7 +1008,7 @@ $('ovZoom').addEventListener('click', e => { const b = e.target.closest('button[
 /* ---------- dây phao, dây rơ le: từng chân đi đâu ---------- */
 const PATHS = {
   LS1: 'Dây 3 (sau dừng khẩn) vào X2:1, đi ra dây chung của phao LS1. Nước dâng, phao nổi, tiếp điểm đóng: điện về X2:2 theo dây 4, vào KF1 chân 14, qua cuộn hút, ra chân 13 về N. KF1 hút thì 9-5 đóng: dây 3 sang dây 10, vào SA1 chân 13 (vị trí Tự động), ra chân 14 thành dây 11, qua OL1 95-96, ra dây 13 vào K1 A1: bơm hố gom chạy. Đèn xanh HG1 trên cửa tủ sáng theo K1.',
-  LS2: 'Dây 3 vào X2:3, đi ra dây chung của phao LS2. Phao nổi: điện về X2:4 theo dây 5, vào KF2 chân 14, qua cuộn, ra chân 13 về N. KF2 hút thì 9-5 đóng: dây 3 sang dây 20, vào TT1 chân 8. TT1 đang ở khoảng OFF: 8-5 đóng, ra dây 24 vào SA2:13, qua K3 21-22 (khóa chéo), OL2 95-96, vào K2 A1: bơm A chạy. Khoảng ON: 8-6 đóng, ra dây 34 vào SA3:13, qua K2 21-22, OL3, vào K3 A1: bơm B chạy. K2 hoặc K3 hút thì tiếp điểm UA-1 53-54 cấp dây 70 cho SA7, SA8: 2 bơm định lượng chạy theo.',
+  LS2: 'Dây 3 vào X2:3, đi ra dây chung của phao LS2. Phao nổi: điện về X2:4 theo dây 5, vào KF2 chân 14, qua cuộn, ra chân 13 về N. KF2 hút thì 9-5 đóng: dây 3 sang dây 20, vào TT1 chân 8. TT1 đang ở khoảng OFF: 8-5 đóng, ra dây 24 vào SA2:13, qua K3 31-32 (khóa chéo), OL2 95-96, vào K2 A1: bơm A chạy. Khoảng ON: 8-6 đóng, ra dây 34 vào SA3:13, qua K2 31-32, OL3, vào K3 A1: bơm B chạy. K2 hoặc K3 hút thì tiếp điểm UA-1 13-14 cấp dây 70 cho SA7, SA8: 2 bơm định lượng chạy theo.',
   LS3: 'Phao trong bể khử trùng. Dây 3 vào X2:5, đi ra dây chung của phao LS3. Nước dâng, phao nổi: điện về X2:6 theo dây 6, vào KF3 chân 14, qua cuộn, ra chân 13 về N. KF3 hút thì 9-5 đóng: dây 3 sang dây 200, vào chân 13 của cả SA10 và SA11. SA10 ở Tự động: ra dây 201, qua OL10 95-96, dây 203 vào K10 A1: bơm cột lọc A chạy. SA11 ở Tự động: dây 211, OL11, dây 213 vào K11: bơm cột lọc B chạy cùng lúc. Không có khóa chéo, bơm này quá tải thì bơm kia vẫn chạy. Nước xuống thấp, phao chìm, KF3 nhả: cả 2 bơm dừng.',
   X2: 'Phía trên là cáp phao đi ra bể, phía dưới là dây trong tủ. Mỗi phao dùng 2 dây: dây chung và dây đóng khi phao nổi. Dây thứ ba của phao (đóng khi phao chìm) bọc cách điện, để trống. 1-2 phao hố gom, 3-4 phao bể điều hòa, 5-6 phao bể khử trùng.',
   KF3: 'Cuộn hút 13-14 nhận điện qua phao LS3 (dây 6). Cực 1 (9-5) cấp dây 200 cho chân 13 của SA10 và SA11: 2 bơm cột lọc chạy song song. Cực 2 (12-8) để trống, dùng dự phòng.',
@@ -1022,6 +1025,8 @@ const FR = [['LS1', 'Phao hố gom', 'phao cáp nghiêng 3 dây'], ['LS2', 'Phao
   ['TT1', 'Timer luân phiên bơm điều hòa', 'Omron H3CR-F8 + đế PF083A'], ['TT2', 'Timer luân phiên máy thổi khí', 'Omron H3CR-F8 + đế PF083A'],
   ['DTS1', 'Timer bơm bùn', 'DTS-100 · số chân in trên máy có thể khác (Ước đoán)'], ['DTS2', 'Timer motor khuấy hóa chất', 'DTS-100 · số chân in trên máy có thể khác (Ước đoán)'], ['KP', 'Rơ le bảo vệ pha', 'Schneider RM22TR33']];
 const frBox = $('frList');
+function drawCards() {
+frBox.innerHTML = '';
 FR.forEach(([id, name, model]) => {
   const d = LALL.D[id];
   const card = document.createElement('article');
@@ -1039,6 +1044,8 @@ FR.forEach(([id, name, model]) => {
     <div class="scroll plain"><table class="ptab"><thead><tr><th>Chân</th><th>Chức năng</th><th>Dây</th><th>Nối tới</th></tr></thead><tbody>${body}</tbody></table></div>`;
   frBox.appendChild(card);
 });
+}
+drawCards();
 frBox.addEventListener('click', e => {
   const b = e.target.closest('.frbtn'); if (!b) return;
   zoom = 1; applyZoom();
@@ -1072,16 +1079,64 @@ function fillList() {
   const f = sel.value;
   const list = rows.filter(r => !f || r.tabs.includes(f));
   $('wlT').innerHTML = list.map(r => `<tr><td><b>${esc(r.net)}</b></td><td>${esc(r.a)}</td><td>${esc(r.b)}</td><td>${esc(r.type)}</td><td>${esc(r.tabs.join(', '))}</td></tr>`).join('');
-  $('wlCount').textContent = `${list.length} sợi dây`;
+  $('wlCount').textContent = `${list.filter(r => !r.ngoai).length} sợi trong tủ, ${list.filter(r => r.ngoai).length} lõi cáp ra ngoài`;
 }
 sel.addEventListener('change', fillList);
 fillList();
+
+/* ---------- một nguồn duy nhất cho mọi bảng: danh sách từng sợi của phần đi dây trong máng (ROUTING.rows) ----------
+   Chân cầu đấu ghi theo số thật (TB:4, TC:7…), không ghi theo tên dây, để khỏi lẫn dây 3 với chân số 3. */
+const NAMEQ = q => String(q).replace(/^K(\d+):(9[5-8]|2\/T1|4\/T2|6\/T3)$/, 'OL$1:$2').replace(/^PLC:COM1$/, 'PLC:RS232').replace(/^PLC:C(\d)$/, 'PLC:COM$1');
+const pinId = p => `${p.t.own || p.d.id}:${p.t.ref || p.t.n}`.replace(/^OL(\d+:)/, 'K$1').replace(/^K(\d+):(1[34]|2[12])$/, (q, n, c) => REAL && REAL[`UA${n}:${c}`] ? `UA${n}:${c}` : q);
+const SRC = q => /^(TB|TC|TN|TF|TM|X0|XB|X1|X2):/.test(q) || q === 'F8:ra';
+const FLT = { LS1: ['P1'], LS2: ['P2A', 'P2B'], LS3: ['P4A', 'P4B'], KF1: ['P1'], KF2: ['P2A', 'P2B'], KF3: ['P4A', 'P4B'], TT1: ['P2A', 'P2B'], TT2: ['B1', 'B2'], DTS1: ['P3'], DTS2: ['MX'], X0: ['P1'], X1: ['P2A', 'P2B'], X32: ['P4A', 'P4B'] };
+/* từ chân p đi theo cùng số dây tới cầu đấu gần nhất: trả về điểm đấu kế tiếp */
+function nextPoint(id, net) {
+  const start = (REAL[id] || []).filter(z => z.net === net);
+  const seen = new Set([id]);
+  let q = start.map(z => ({ first: z.to, at: z.to }));
+  while (q.length) {
+    const hit = q.find(z => SRC(z.at)); if (hit) return hit.first;
+    const nx = [];
+    q.forEach(z => { if (seen.has(z.at)) return; seen.add(z.at); (REAL[z.at] || []).forEach(o => { if (o.net === net && !seen.has(o.to)) nx.push({ first: z.first, at: o.to }); }); });
+    q = nx;
+  }
+  return start.length ? start[0].to : null;
+}
+function relabel(L) {
+  if (!REAL || L.key === 'all') return;
+  Object.values(L.D).forEach(d => {
+    if (d.kind !== 'strip' || d.id === 'X0IN' || L.key === 'at01') return;
+    d.T.forEach(t => {
+      if (!t.net) return;
+      const o = L.routes.filter(r => (r.A.d === d && r.A.t === t) || (r.B.d === d && r.B.t === t)).map(r => nextPoint(pinId(r.A.d === d && r.A.t === t ? r.B : r.A), t.net)).filter(Boolean);
+      const uni = [...new Set(o)], st = uni.filter(SRC);
+      const pick = st.length ? st : uni;
+      t.real = pick.length ? NAMEQ(pick[0]) : t.net === 'PE' ? 'thanh PE' : null;
+      if (t.real) t.lab = t.real.replace(/^(TB|X0):/, '$1.').replace(/^(TC|TN|XB):/, '$1 ').replace(/^PLC:/, 'PLC ').replace(/^thanh PE$/, 'PE');
+    });
+  });
+}
+function sync(list) {
+  REAL = {};
+  list.forEach(r => [[r.a, r.b], [r.b, r.a]].forEach(([p, q]) => { (REAL[p] = REAL[p] || []).push({ net: r.net, to: q, size: r.size }); }));
+  const ty = s => /lõi|cáp/.test(s) ? s : 'VCm ' + s, nm = id => byId(id).name;
+  const who = q => { const m = /^(?:K|OL|SA|HG|HR|M)(\d+):/.exec(q) || /^(?:TM|X1):[UVWPE]+(\d+)$/.exec(q); if (m) return [MOT[m[1] - 1].name];
+    const f = /^(LS\d|KF\d|TT\d|DTS\d)/.exec(q) || /^PLC:(X\d+)$/.exec(q); if (f && FLT[f[1]]) return FLT[f[1]].map(nm);
+    const t = /^(?:TF|X2):(\d)$/.exec(q); return t ? FLT['LS' + Math.ceil(t[1] / 2)].map(nm) : []; };
+  const old = rows.filter(r => r.type === 'cáp motor 4 lõi' || r.type === 'cáp phao' || (r.tabs.every(t => /AT-01/.test(t)) && !/^(TB|X0):/.test(r.a) && !/^(TB|X0):/.test(r.b)));
+  const real = list.map(r => { const t = [...new Set([...who(r.a), ...who(r.b)])]; return { net: String(r.net), a: NAMEQ(r.a), b: NAMEQ(r.b), type: ty(r.size), tabs: t.length ? t : [TABS[0].name] }; });
+  rows.length = 0; rows.push(...real, ...old.map(r => Object.assign(r, { ngoai: 1 })));
+  rows.sort((p, q) => ord(p.net) - ord(q.net) || String(p.net).localeCompare(String(q.net)) || p.a.localeCompare(q.a, 'vi', { numeric: true }));
+  Object.values(LAYOUTS).forEach(relabel);
+  fillList(); drawCards(); drawTab(cur);
+}
 
 /* ---------- sơ đồ chân từng thiết bị ---------- */
 const m2 = byId('P2A');
 const CARDS = [
   { t: 'CB tổng QF0', s: 'LS ABN53c 3P 30A · bảo vệ ngắn mạch duy nhất của tủ', dev: () => fCB(), rows: [
-    ['1/L1 3/L2 5/L3', 'Đầu vào', 'Cáp nguồn L1 L2 L3'], ['2/T1 4/T2 6/T3', 'Đầu ra', `Thanh cái L1 L2 L3 → K1…K${MOT.length}, F1…F5`]] },
+    ['1/L1 3/L2 5/L3', 'Đầu vào', 'Cáp nguồn L1 L2 L3'], ['2/T1 4/T2 6/T3', 'Đầu ra', `Mỗi pha 2 dây 2,5 mm² → cầu đấu X0 → K1…K${MOT.length}, F1…F5`]] },
   { t: 'Cầu chì F1–F5', s: 'Ống 10×38 mm + đế', dev: () => fFuse('F4', '6A'), rows: [
     ['vào', 'Đầu trên', 'F1, F4, F5: L1 · F2: L2 · F3: L3'], ['ra', 'Đầu dưới', 'F1–F3 (2A): dây 101–103 → đèn pha, KP · F4 (6A): dây 1 → KP 11 · F5 (2A): dây 105 → DTS1, DTS2, quạt']] },
   { t: 'Rơ le bảo vệ pha KP', s: 'Schneider RM22TR33 · tự lấy nguồn từ 3 pha', dev: () => fKP(), rows: [
@@ -1090,11 +1145,11 @@ const CARDS = [
   { t: 'Nút dừng khẩn SB0', s: 'Nấm đỏ phi 22, 1NC + 1NO', dev: () => fSB(), rows: [
     ['11-12', 'Thường đóng, mở khi nhấn', 'Dây 2 → dây 3 (nguồn mạch điều khiển)'], ['13-14', 'Thường mở, đóng khi nhấn', 'Để trống (có thể mua loại chỉ 1NC)']] },
   { t: `Contactor K1–K${MOT.length} + rơ le nhiệt OL1–OL${MOT.length}`, s: 'LS MC-9b (cuộn 220V, 1NO+1NC) + MT-32 cắm thẳng dưới contactor', dev: () => fKOL(m2, true), rows: [
-    ['1/L1 3/L2 5/L3', 'Tiếp điểm chính vào', 'Thanh cái L1 L2 L3'], ['2/T1 4/T2 6/T3 (OL)', 'Ra motor', 'X1 U V W'],
+    ['1/L1 3/L2 5/L3', 'Tiếp điểm chính vào', 'Cầu đấu X0, mỗi contactor 3 sợi riêng'], ['2/T1 4/T2 6/T3 (OL)', 'Ra motor', 'X1 U V W'],
     ['A1', 'Cuộn hút', 'Dây n3 từ OL 96 (n = số motor 1–9; motor 10, 11 dùng 20x, 21x: dây 203, 213)'], ['A2', 'Cuộn hút', 'N'],
-    ['13-14', 'Phụ thường mở', 'Để trống (dự phòng)'], ['21-22', 'Phụ thường đóng', 'Khóa chéo: K2↔K3, K5↔K6; motor khác (kể cả 2 bơm cột lọc chạy song song) để trống'],
+    ['43-44', 'Phụ thường mở', 'Để trống (dự phòng)'], ['31-32', 'Phụ thường đóng', 'Khóa chéo: K2↔K3, K5↔K6; motor khác (kể cả 2 bơm cột lọc chạy song song) để trống'],
     ['95-96 (OL)', 'Thường đóng, mở khi quá tải', 'Nối tiếp trước cuộn: dây n1/n2 → n3'], ['97-98 (OL)', 'Thường mở, đóng khi quá tải', '97 ← dây 3 · 98 → dây n9 → đèn đỏ HR'],
-    ['53-54 (UA-1)', 'Phụ thường mở, chỉ K2, K3', 'Dây 3 → dây 70 cho 2 bơm định lượng'], ['61-62 (UA-1)', 'Phụ thường đóng', 'Để trống']] },
+    ['13-14 (UA-1)', 'Phụ thường mở, chỉ K2, K3', 'Dây 3 → dây 70 cho 2 bơm định lượng'], ['21-22 (UA-1)', 'Phụ thường đóng', 'Để trống'], ['Số chân phụ', 'Theo catalog LS', 'MC-9b in 43-44 (NO), 31-32 (NC); khối UA-1 gắn hông trái in 13-14, 21-22. Đối chiếu số in trên thiết bị thật']] },
   { t: 'Rơ le trung gian KF1, KF2, KF3', s: 'Omron MY2N 220VAC + đế PYF08A', dev: () => fRelay('KF2', () => false), rows: [
     ['13-14', 'Cuộn hút 220VAC', '14 ← dây sau phao (4, 5 hoặc 6), 13 → N'], ['9', 'Chung cực 1', 'Dây 3'],
     ['5', 'Thường mở cực 1', 'KF1 → dây 10 (SA1 13) · KF2 → dây 20 (TT1 chân 8) · KF3 → dây 200 (SA10, SA11 chân 13)'], ['1', 'Thường đóng cực 1', 'Để trống'],
@@ -1114,7 +1169,7 @@ const CARDS = [
   { t: 'Phao điện LS1, LS2, LS3', s: 'Phao cáp nghiêng có quả đối trọng, 3 dây (thường đen = chung, nâu = đóng khi phao nổi, xanh = đóng khi phao chìm; Ước đoán). Đo trước khi đấu: kẹp đồng hồ vào 2 dây, nâng phao lên, cặp nào thông là chung + đóng khi nổi. Dùng cặp này, dây còn lại bọc cách điện. Khoảng bật–tắt chỉnh bằng đoạn cáp từ đối trọng tới phao.', dev: () => fFloat('LS2', () => false), rows: [
     ['COM', 'Dây chung', 'X2:1 (LS1), X2:3 (LS2), X2:5 (LS3) ← dây 3'], ['NO', 'Đóng khi phao nổi lên', 'X2:2 (LS1, dây 4), X2:4 (LS2, dây 5), X2:6 (LS3, dây 6)'], ['NC', 'Đóng khi phao chìm', 'Bọc cách điện, để trống']] },
   { t: 'Cầu đấu X0, XB, X1, X2', s: 'Cầu đấu gắn ray 2,5 mm² + thanh nối', dev: () => fTB('X1', 'X1 · ra motor', ['U', 'V', 'W', 'PE'], [20, 46, 72, 100]), rows: [
-    ['X0 / XB', 'Thanh cái và cầu đấu chung', 'L1 L2 L3, dây 3, N, PE'], ['X1', 'Ra motor', 'U V W PE cho từng motor (U1…U11, …)'], ['X2', 'Ra phao', '1-2 phao LS1 · 3-4 phao LS2 · 5-6 phao LS3']] },
+    ['X0', 'Cầu đấu pha', 'L1 chân 1–8, L2 chân 9–15, L3 chân 16–22 (mỗi pha 2 đoạn răng lược)'], ['XB', 'Cầu đấu điều khiển', 'Dây 3 (220V) chân 1–7 · N chân 8–13, chân 8 nhận lõi N 6 mm² của cáp nguồn. X0 3 là pha L1, không phải dây 3'], ['X1', 'Ra motor', 'U V W PE cho từng motor (U1…U11, …)'], ['X2', 'Ra phao', '1-2 phao LS1 · 3-4 phao LS2 · 5-6 phao LS3']] },
   { t: 'Quạt hút tủ (có lọc, chụp mưa)', s: '150 × 150 mm, 220VAC, lưu lượng ghi ≥ 120 m³/h · đặt hông trên, cửa gió lọc ở hông dưới · nên nối thermostat 35 °C nối tiếp dây L (105 → thermostat → quạt)', dev: () => fFan(), rows: [['L, N', 'Nguồn', 'Dây 105 (F5), N · qua thermostat nếu có']] }
 ];
 const grid = $('pinGrid');
@@ -1149,5 +1204,5 @@ drawTab('chung');
 drawAll(); applyZoom();
 let acc = 0;
 SM.hooks.push(() => { if (++acc % 2 === 0) update(); });
-window.WIRING = { getLayout, drawTab, rows, LALL, focusDev, endTxt, TABS, WTXT };
+window.WIRING = { sync, getLayout, drawTab, rows, LALL, focusDev, endTxt, TABS, WTXT };
 })();

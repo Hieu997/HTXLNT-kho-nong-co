@@ -95,7 +95,7 @@
   const TEMP = { amb: 38, sun: 200, rl: { max: 50, why: 'timer tuần, timer đôi chịu tới khoảng 50–55 °C' }, plc: { max: 45, why: 'màn TG765 chịu tới 50 °C, chừa 5 °C' } };
 
   /* dải kẹp ghi theo đường kính cáp thường gặp (Có khả năng cao): đo cáp thật trước khi mua ốc, đường kính cáp phải nằm trong dải kẹp */
-  const DUCT = { glands: [['M25', 1, 'Cáp nguồn vào 4×6 mm² · kẹp 13–18 mm'], ['M20', 11, 'Cáp 11 motor CVV 4×2,5 mm² · loại kẹp 10–14 mm'], ['M16', 3, 'Cáp 3 phao · kẹp 5–10 mm'], ['M16', 1, 'Dây tiếp địa · kẹp 4–8 mm'], ['M20', 1, 'Cáp nguồn tủ đo AT-01 CVV 3×1,5 mm² · kẹp 6–12 mm'], ['M20', 1, 'Cáp tín hiệu AT-01 6 cặp chống nhiễu · kẹp 6–12 mm'], ['M20', 1, 'Dự phòng (nút bịt)']] };
+  const DUCT = { glands: [['M25', 1, 'Cáp nguồn vào 5×6 mm² · kẹp 13–18 mm'], ['M20', 11, 'Cáp 11 motor CVV 4×2,5 mm² · loại kẹp 10–14 mm'], ['M16', 3, 'Cáp 3 phao · kẹp 5–10 mm'], ['M16', 1, 'Dây tiếp địa · kẹp 4–8 mm'], ['M20', 1, 'Cáp nguồn tủ đo AT-01 CVV 3×1,5 mm² · kẹp 6–12 mm'], ['M20', 1, 'Cáp tín hiệu AT-01 6 cặp chống nhiễu · kẹp 6–12 mm'], ['M20', 1, 'Dự phòng (nút bịt)']] };
 
   /* phần lắp sau: trạm đo AT-01 (3 module XD-E4AD, cầu đấu TA, F10, cáp tủ đo) chưa lắp đợt này, chỉ chừa chỗ trên ray */
   const LATER = { at01: true };

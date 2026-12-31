@@ -7,6 +7,10 @@ Tủ điều khiển trạm xử lý nước thải 50 m3/ngày (11 motor, màn 
 - Bản vẽ 20/12 thêm cầu chì F8 (chung ngõ ra), F10 (lắp sau), dây FG, sửa nhóm chân COM ngõ ra:
   địa chỉ X, Y không đổi (phao vẫn nối thẳng X0, X1, X32).
 
+GHI CHÚ 01/01/2027: CHƯƠNG TRÌNH KHÔNG ĐỔI, KHÔNG PHẢI NẠP LẠI
+- Bảng địa chỉ: tiếp điểm phụ contactor LS MC-9b in số 43-44 (bản cũ ghi 13-14). Địa chỉ X15-X25, X30, X31 giữ nguyên.
+- PLC: giữa chân 0V và COM0 còn chân A, B (RS485), để trống. Tìm chân theo nhãn in, không đếm vị trí.
+
 CHỌN THƯ MỤC NÀO
 1-chuong-trinh-chinh            : nạp ngay, chưa cần module cảm biến.
                                   1219 dòng lệnh + END (dòng 0 đến 1219 trong XDPPro).

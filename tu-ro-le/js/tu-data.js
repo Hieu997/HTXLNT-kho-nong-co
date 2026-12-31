@@ -88,7 +88,7 @@
   };
   const TEMP = { amb: 38, sun: 200, rl: { max: 50, why: 'timer tuần, timer đôi chịu tới khoảng 50–55 °C' }, plc: { max: 45, why: 'màn TG765 chịu tới 50 °C, chừa 5 °C' } };
 
-  const DUCT = { glands: [['M25', 1, 'Cáp nguồn vào 4×6 mm²'], ['M20', 11, 'Cáp 11 motor 4×1,5–2,5 mm²'], ['M16', 3, 'Cáp 3 phao'], ['M16', 1, 'Dây tiếp địa'], ['M20', 3, 'Dự phòng']] };
+  const DUCT = { glands: [['M25', 1, 'Cáp nguồn vào 5×6 mm²'], ['M20', 11, 'Cáp 11 motor 4×1,5–2,5 mm²'], ['M16', 3, 'Cáp 3 phao'], ['M16', 1, 'Dây tiếp địa'], ['M20', 3, 'Dự phòng']] };
 
   G.TU = { DEV, MOT, VER, RULE, CANDS, HEAT, TEMP, DUCT };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -372,13 +372,13 @@ const COL = { L1: '#d9480f', L2: '#f2b705', L3: '#1864ab', N: '#212529', C: '#e0
     const I = {
       plate: ['Tấm gắn thiết bị', `${p.pw} × ${p.ph} mm, tôn mạ kẽm 2,5 mm`, 'Bắt trên 4 bát cách vách sau 20 mm. Toàn bộ thiết bị gắn trên ray DIN 35, dây đi trong máng răng lược.'],
       duct: ['Máng răng lược', 'Đứng 40 × 60 hai bên, ngang 60 × 60 giữa các hàng', 'Dây ra vào qua khe răng lược, đậy nắp sau khi đấu. Chừa trống khoảng 30 % máng để sau này thêm dây.'],
-      QF0: ['QF0 · CB tổng 3 pha 30A', 'LS ABN53c · 75 × 130 × 60 mm', 'Cáp nguồn 4 × 6 mm² vào từ đáy, đi trong máng đứng bên trái lên, đấu thẳng vào 3 đầu trên. Đầu dưới ra cầu đấu chung L1 L2 L3.'],
+      QF0: ['QF0 · CB tổng 3 pha 30A', 'LS ABN53c · 75 × 130 × 60 mm', 'Cáp nguồn 5 × 6 mm² vào từ đáy, đi trong máng đứng bên trái lên, đấu thẳng vào 3 đầu trên. Đầu dưới mỗi pha 2 dây 2,5 mm² ra cầu đấu chung L1 L2 L3, mỗi dây nuôi một nửa.'],
       F1: ['F1 · cầu chì 2A', 'Đế 10 × 38, rộng 18 mm', 'Pha L1 cho đèn HL1 và cho KP đo pha.'],
       F2: ['F2 · cầu chì 2A', 'Đế 10 × 38', 'Pha L2 cho đèn HL2 và KP.'],
       F3: ['F3 · cầu chì 2A', 'Đế 10 × 38', 'Pha L3 cho đèn HL3 và KP.'],
       F4: ['F4 · cầu chì 6A', 'Đế 10 × 38', 'Mạch điều khiển 220V: dây 1 → KP 11-14 → dừng khẩn SB0 → dây 3 nuôi các contactor.'],
       F7: ['F7 · cầu chì 2A', 'Đế 10 × 38, loại gG', 'Dây 107: cầu chì riêng cho quạt qua thermostat TH1. Quạt hoặc dây quạt chập chỉ đứt F7, PLC và màn vẫn chạy.'],
-      F5: ['F5 · cầu chì 2A', 'Đế 10 × 38, loại gG', plc ? 'Cấp PLC và nguồn 24V của màn. Lấy trước dừng khẩn nên nhấn dừng khẩn PLC và màn vẫn chạy, vẫn báo lỗi.' : 'Cấp 2 timer tuần và quạt. Lấy trước dừng khẩn nên đồng hồ timer không mất giờ.'],
+      F5: [plc ? 'F5 · cầu chì 4A' : 'F5 · cầu chì 2A', 'Đế 10 × 38, loại gG', plc ? 'Cấp PLC và nguồn 24V của màn. Lấy trước dừng khẩn nên nhấn dừng khẩn PLC và màn vẫn chạy, vẫn báo lỗi.' : 'Cấp 2 timer tuần và quạt. Lấy trước dừng khẩn nên đồng hồ timer không mất giờ.'],
       F6: ['F6 · cầu chì 2A', 'Đế 10 × 38', 'Dây 106: nguồn 220V sang tủ đo AT-01 qua cầu đấu TA:1. Lấy trước dừng khẩn nên nhấn dừng khẩn đầu dò vẫn đo.'],
       TH1: ['TH1 · thermostat làm mát', 'KTS 011 · 33 × 60 × 43 mm, tiếp điểm thường hở', 'Dây 107 từ F7 vào; nối tiếp dây L của quạt: tủ nóng tới 35 °C thì đóng cho quạt chạy, nguội khoảng 28 °C thì mở. Vặn núm đặt 35 °C.'],
       AD1: ['AD1 · module analog XD-E4AD · LẮP SAU (đợt này chừa chỗ)', '63 × 108 × 89,9 mm · 4 kênh', 'Kênh 0–3: pH, nhiệt độ, clo dư, độ màu từ tủ đo AT-01 (TA:4–11). Nguồn 24V lấy từ chân 24V của PLC; cáp mở rộng cắm từ PLC sang.'],
@@ -396,20 +396,20 @@ const COL = { L1: '#d9480f', L2: '#f2b705', L3: '#1864ab', N: '#212529', C: '#e0
       TT2: ['TT2 · timer đôi', 'H3CR-F8 + đế P2CF-08', 'Luân phiên máy thổi khí 1 và 2.'],
       DTS1: ['DTS1 · timer tuần', 'DTS-100 (kích thước ước đoán)', 'Lịch chạy bơm bùn.'],
       DTS2: ['DTS2 · timer tuần', 'DTS-100 (kích thước ước đoán)', 'Lịch chạy motor khuấy hóa chất.'],
-      PLC: ['PLC Xinje XD3-48R-E', 'Dài 177,2 mm · 28 vào, 20 ra rơ le', 'Hàng ốc trên: L, N, FG (dây vàng–xanh về thanh PE), ngõ vào X và 2 chân COM (dây trắng, 0V nội của PLC). Ngõ vào chỉ nhận tiếp điểm khô nối về COM, không bao giờ đưa 220V hay 24V ngoài vào. Hàng dưới: 24V, 0V nguồn cảm biến (qua F10 ra 3 module), các chân COM0–COM6 (cùng nhận dây 3Y sau F8) và ngõ ra Y (dây đỏ 220V) tới công tắc từng motor. Cổng RS232 (COM1) nối màn TG765, chỉ cắm khi đã tắt nguồn.'],
+      PLC: ['PLC Xinje XD3-48R-E', 'Dài 177,2 mm · 28 vào, 20 ra rơ le', 'Hàng ốc trên: L, N, FG (dây vàng–xanh về thanh PE), ngõ vào X và 2 chân COM (dây trắng, 0V nội của PLC). Ngõ vào chỉ nhận tiếp điểm khô nối về COM, không bao giờ đưa 220V hay 24V ngoài vào. Hàng dưới: 24V, 0V nguồn cảm biến (qua F10 ra 3 module), A, B là cổng RS485 (để trống), rồi tới các chân COM0–COM6 (cùng nhận dây 3Y sau F8) và ngõ ra Y (dây đỏ 220V) tới công tắc từng motor. Cổng RS232 (COM1) nối màn TG765, chỉ cắm khi đã tắt nguồn.'],
       PS1: ['PS1 · nguồn 24VDC', 'HDR-30-24 · 35 × 90 mm', 'Nguồn riêng cho màn TG765.'],
       TSa: ['Cầu đấu trạm đo TA · LẮP SAU (đợt này chừa chỗ)', '16 cái 2,5 mm² (cái số 3 là PE kẹp ray)', '1 = dây 106, 2 = N, 3 = PE, 4–13 = 5 tín hiệu 4–20 mA, 14–15 dự phòng, SH = lưới chống nhiễu nối thanh PE. Hai cáp AT-01 vào từ đáy bên phải, đi máng đứng phải.'],
       cblA: ['2 cáp tủ đo AT-01 (lắp sau)', 'W1 CVV 3 × 1,5 mm² · W2 6 cặp xoắn 0,5 mm² có lưới · ốc siết M20', 'Đi riêng máng đứng phải, không bó chung dây động lực. Lưới chống nhiễu chỉ nối đất ở đầu tủ PLC.'],
-      UA: ['UA-1 · tiếp điểm phụ gắn hông K2, K3', 'Rộng khoảng 9,5 mm', 'Bơm điều hòa A hoặc B chạy thì 53-54 đóng, cấp điện cho 2 bơm định lượng chạy theo.'],
-      TSc: [plc ? 'Cầu đấu TB · TN, TC, TF' : 'Cầu đấu X0 · XB · X2', '2,5 mm², bước 5,2 mm', plc ? 'TB · TN (hàng dưới cùng): L1 L2 L3 sau QF0 và N, nối bằng thanh nối răng lược; 1 cầu đấu 6 mm² nhận lõi N cáp nguồn, 1 cầu đấu PE, 1 dự phòng. TC (hàng 4): dây 3 (5 cái) và COM (5 cái). TF (hàng 4): 6 cầu đấu phao.' : 'Cầu đấu chung L1 L2 L3, dây 3, N (nối bằng thanh nối), 6 cầu đấu phao X2 ở cuối dải và 2 cầu đấu PE.'],
+      UA: ['UA-1 · tiếp điểm phụ gắn hông K2, K3', 'Rộng khoảng 9,5 mm', 'Bơm điều hòa A hoặc B chạy thì 13-14 của UA-1 đóng, cấp điện cho 2 bơm định lượng chạy theo.'],
+      TSc: [plc ? 'Cầu đấu TB · TN, TC, TF' : 'Cầu đấu X0 · XB · X2', '2,5 mm², bước 5,2 mm', plc ? 'TB · TN (hàng dưới cùng): L1 L2 L3 sau QF0 và N, nối bằng thanh nối răng lược, mỗi pha cắt 2 đoạn (3 và 4 chân), mỗi đoạn 1 dây riêng từ QF0; 1 cầu đấu 6 mm² nhận lõi N cáp nguồn, 1 cầu đấu PE, 1 dự phòng. TC (hàng 4): dây 3 (chân 1–4), COM (chân 5–9), 1 dự phòng. TF (hàng 4): 6 cầu đấu phao.' : 'Cầu đấu chung L1 L2 L3 (mỗi pha cắt 2 đoạn, mỗi đoạn 1 dây riêng từ QF0), dây 3, N (nối bằng thanh nối), 6 cầu đấu phao X2 ở cuối dải và 2 cầu đấu PE.'],
       TSm: [plc ? 'Cầu đấu ra motor TM' : 'Cầu đấu ra motor X1', '11 nhóm U V W PE, bước 5,2 mm', 'Dây trên từ rơ le nhiệt xuống; cáp motor từ đáy đi thẳng lên, tuốt vỏ cách cầu đấu khoảng 5 cm.'],
       cblM: ['11 cáp motor', plc ? 'CVV 4 × 2,5 mm², ốc siết M20' : '4 × 1,5–2,5 mm², ốc siết M20', 'Vào ở hàng lỗ phía sau của đáy tủ, ngay dưới cầu đấu motor.' + (plc ? ' Dùng 2,5 mm² vì không có CB riêng từng motor: chỉ CB tổng 30A bảo vệ ngắn mạch.' : '')],
-      cblP: ['Cáp nguồn vào', '4 × 6 mm², ốc siết M25', 'Đi trong máng đứng bên trái lên tới CB tổng QF0.'],
+      cblP: ['Cáp nguồn vào', '5 × 6 mm² (3 pha, N, PE), ốc siết M25', 'Cáp 4 lõi thì kéo thêm 1 dây PE 6 mm² riêng. Đi trong máng đứng bên trái lên tới CB tổng QF0.'],
       cblF: ['3 cáp phao', '2 lõi, ốc siết M16', 'Chui vào máng ngang, lõi lên 6 cầu đấu phao ở cuối dải cầu đấu điều khiển.'],
       PEbar: ['Thanh tiếp địa PE', 'Thanh đồng 120 × 14 mm', 'Dây đất từ cọc nối đất vào đây; nối sang dải cầu đấu PE, tấm gắn, thân tủ và 2 cánh.'],
       gland: ['Ốc siết cáp', 'Nhựa IP68: 1 × M25, 14 × M20, 4 × M16', plc ? 'Hàng sau cho 11 cáp motor; hàng trước cho nguồn, 3 phao, tiếp địa, 2 cáp tủ đo AT-01. 1 lỗ dự phòng bịt nắp.' : 'Hàng sau cho cáp motor; hàng trước cho nguồn, phao, tiếp địa. 3 lỗ dự phòng bịt nắp.'],
       rLamp: ['Đèn báo Φ22 (mặt sau)', 'Đuôi sâu khoảng 50 mm sau cánh', 'Mỗi đèn 2 dây: đỏ (220V) và xanh dương (N). Đèn pha HL1–HL3 lấy sau F1–F3.'],
-      rSel: ['Công tắc Tự động – 0 – Tay (mặt sau)', '2 khối tiếp điểm, sâu khoảng 70 mm', plc ? 'Khối 13-14: Tay, đấu cứng không qua PLC. Khối 33-34: Tự động, nhận lệnh từ ngõ ra Y; 1 dây xanh đậm báo vị trí Tự động về PLC.' : 'Khối 13-14 nhận lệnh Tự động từ rơ le phao, timer; khối 23-24 cho chạy Tay.'],
+      rSel: ['Công tắc Tự động – 0 – Tay (mặt sau)', plc ? '3 khối tiếp điểm (2 khối chồng 2 tầng), sâu khoảng 70 mm' : '2 khối tiếp điểm, sâu khoảng 70 mm', plc ? 'Khối 13-14: 24V, báo vị trí Tự động về PLC (dây xanh đậm). Khối 23-24: Tay, 220V, đấu cứng không qua PLC. Khối 33-34: Tự động, 220V, nhận lệnh từ ngõ ra Y.' : 'Khối 13-14 nhận lệnh Tự động từ rơ le phao, timer; khối 23-24 cho chạy Tay.'],
       HMI: ['Màn Xinje TG765 (mặt sau)', '200,4 × 146,9 × 48,5 mm, lỗ khoét 192 × 138,5', '2 dây 24V từ PS1, cáp COM sang PLC. Kẹp 4 vấu giữ màn, siết vừa tay để gioăng kín nước.'],
       dduct: ['Máng dây trên cánh trong', 'Rộng 25 mm', 'Gom dây các đèn, công tắc' + (plc ? ', màn' : '') + ' về phía bản lề.'],
       harn: ['Bó dây sang cánh', 'Bọc ống ruột gà xoắn', 'Đi qua phía bản lề, chừa vòng dư để mở cánh hết cỡ không kéo căng dây.'],
@@ -417,7 +417,7 @@ const COL = { L1: '#d9480f', L2: '#f2b705', L3: '#1864ab', N: '#212529', C: '#e0
     };
     MOT.forEach(m => {
       I['K' + m.n] = ['K' + m.n + ' · ' + m.name, 'Contactor MC-9b (45 × 73,5 × 87,4) + rơ le nhiệt MT-32 (45 × 75 × 90)',
-        'Trên: 3 pha từ cầu đấu chung, dây cuộn hút A1 (đỏ)' + (plc ? ', tiếp điểm phụ 13-14 báo về PLC (xanh đậm)' : '') + '. Dưới: U V W ra cầu đấu motor. Núm xanh dương trên rơ le nhiệt chỉnh dòng theo nhãn motor.'];
+        'Trên: 3 pha từ cầu đấu chung, dây cuộn hút A1 (đỏ)' + (plc ? ', tiếp điểm phụ 43-44 báo về PLC (xanh đậm)' : '') + '. Dưới: U V W ra cầu đấu motor. Núm xanh dương trên rơ le nhiệt chỉnh dòng theo nhãn motor.'];
     });
     return I;
   }

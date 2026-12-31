@@ -13,7 +13,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 /* mỗi chặng: [chỗ dòng đi qua, số dây sau chặng, điều kiện thông, lý do khi hở] */
 const st = (where, wire, ok, why) => ({ where, wire, ok, why });
 const feed = () => [
-  st('Lưới 3 pha → cáp nguồn 4×6 mm² → CB tổng QF0', 'L1 L2 L3', () => S().cb, 'QF0 đang cắt'),
+  st('Lưới 3 pha → cáp nguồn 6 mm² → CB tổng QF0', 'L1 L2 L3', () => S().cb, 'QF0 đang cắt'),
 ];
 const CIRC = {
   dk: m => {
@@ -32,17 +32,17 @@ const CIRC = {
         !SM.plcOn() ? 'PLC mất nguồn (F5 đứt hoặc CB cắt)' : `PLC chưa đóng ${m.y}: chưa đủ điều kiện chạy (phao, lịch, phiên luân phiên, lỗi đang chốt)`));
       out.push(st(`SA${m.n} khối 33-34 (Tự động)`, p + '1', () => true, ''));
     }
-    if (IL[id]) { const o = byId(IL[id]); out.push(st(`K${o.n} tiếp điểm phụ 21-22 (khóa chéo với ${o.name})`, p + '2', () => !s.K[IL[id]], `${o.name} đang chạy: K${o.n} mở 21-22, 2 máy không chạy cùng lúc`)); }
+    if (IL[id]) { const o = byId(IL[id]); out.push(st(`K${o.n} tiếp điểm phụ 31-32 (khóa chéo với ${o.name})`, p + '2', () => !s.K[IL[id]], `${o.name} đang chạy: K${o.n} mở 31-32, 2 máy không chạy cùng lúc`)); }
     out.push(st(`Rơ le nhiệt OL${m.n} 95-96`, p + '3', () => !s.ol[id], `OL${m.n} nhảy (quá tải): 95-96 mở, đèn đỏ HR${m.n} sáng qua 97-98`));
     out.push(st(`Cuộn hút K${m.n} A1 → A2 → thanh N`, 'N', () => !s.coil[id], `cuộn K${m.n} bị đứt: có điện tới A1 nhưng không hút`));
-    out.push(st(`K${m.n} hút: đèn xanh HG${m.n} sáng, tiếp điểm phụ 13-14 báo ${m.xf} về PLC`, '', () => !!s.K[id], 'contactor chưa hút'));
+    out.push(st(`K${m.n} hút: đèn xanh HG${m.n} sáng, tiếp điểm phụ 43-44 báo ${m.xf} về PLC`, '', () => !!s.K[id], 'contactor chưa hút'));
     return out;
   },
   dl: m => {
     const s = S(), id = m.id, p = m.wp;
     return [
       ...feed(),
-      st('QF0 → cầu đấu TB L1 L2 L3 (dây 2,5 mm²)', 'L1 L2 L3', () => true, ''),
+      st('QF0 → cầu đấu TB L1 L2 L3 (mỗi pha 2 dây 2,5 mm², mỗi dây nuôi một nửa)', 'L1 L2 L3', () => true, ''),
       st(`K${m.n} tiếp điểm chính 1-2, 3-4, 5-6`, `${p}U ${p}V ${p}W`, () => !!s.K[id], s.weld[id] ? '' : `K${m.n} không hút (xem mạch điều khiển)`),
       st(`Rơ le nhiệt OL${m.n} (3 phần tử nhiệt)`, '', () => true, ''),
       st(`Cầu đấu TM U${m.n} V${m.n} W${m.n} → cáp CVV 4×2,5 → hộp cực motor`, '', () => !s.lossL3, 'mất pha L3: motor chỉ còn 2 pha (KP sẽ cắt mạch điều khiển)'),
@@ -51,7 +51,7 @@ const CIRC = {
   },
   plc: () => [
     ...feed(),
-    st('QF0 → cầu đấu TB (L1) → cầu chì F5 2A', '105', () => S().f5ok, 'F5 đứt'),
+    st('QF0 → cầu đấu TB (L1) → cầu chì F5 4A', '105', () => S().f5ok, 'F5 đứt'),
     st('PLC chân L, N (nguồn 220V, lấy trước dừng khẩn)', '', () => SM.plcOn(), ''),
     st('Nguồn PS1 HDR-30-24: L, N → +24V, 0V', '+24V', () => SM.plcOn(), ''),
     st('Màn TG765 chân 24V+, 0V; cổng PLC ↔ COM1 của PLC', 'RS232', () => SM.plcOn() && S().comm, S().comm ? '' : 'đứt cáp màn – PLC: màn báo mất kết nối')
@@ -61,7 +61,7 @@ const CIRC = {
     const P = { 1: ['LS1', 'hố gom', 'X0', '1', '2', s.ls1], 2: ['LS2', 'bể điều hòa', 'X1', '3', '4', s.ls2], 3: ['LS3', 'bể khử trùng', 'X32', '5', '6', s.ls3] }[k];
     return [
       ...feed(),
-      st('QF0 → TB (L1) → F5 2A → PLC lên nguồn (24V ngõ vào lấy trong PLC)', '105', () => SM.plcOn(), 'F5 đứt hoặc CB cắt'),
+      st('QF0 → TB (L1) → F5 4A → PLC lên nguồn (24V ngõ vào lấy trong PLC)', '105', () => SM.plcOn(), 'F5 đứt hoặc CB cắt'),
       st(`Chân COM của PLC (0V) → cầu đấu TF:${P[3]} → cáp phao ra bể → dây chung phao ${P[0]}`, 'COM', () => true, ''),
       st(`Phao ${P[0]} (${P[1]}) nổi: dây chung → dây đóng khi nổi`, P[2], () => !!P[5], `phao ${P[0]} đang chìm: nước chưa lên, hở là đúng`),
       st(`Cáp phao về TF:${P[4]} → chân ${P[2]} của PLC`, P[2], () => SM.plcOn() && !!P[5], 'PLC mất nguồn'),

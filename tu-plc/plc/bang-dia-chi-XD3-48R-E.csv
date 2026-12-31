@@ -12,19 +12,19 @@ X11,Vào,Công tắc SA6 · Máy thổi khí 2 (13-14) · bật khi: Ở vị tr
 X12,Vào,Công tắc SA7 · Định lượng 1 (13-14) · bật khi: Ở vị trí Tự động,Thiết bị
 X13,Vào,Công tắc SA8 · Định lượng 2 (13-14) · bật khi: Ở vị trí Tự động,Thiết bị
 X14,Vào,Công tắc SA9 · Khuấy hóa chất (13-14) · bật khi: Ở vị trí Tự động,Thiết bị
-X15,Vào,Contactor K1 · Bơm hố gom (13-14) · bật khi: Contactor đã hút,Thiết bị
-X16,Vào,Contactor K2 · Bơm điều hòa A (13-14) · bật khi: Contactor đã hút,Thiết bị
-X17,Vào,Contactor K3 · Bơm điều hòa B (13-14) · bật khi: Contactor đã hút,Thiết bị
-X20,Vào,Contactor K4 · Bơm bùn (13-14) · bật khi: Contactor đã hút,Thiết bị
-X21,Vào,Contactor K5 · Máy thổi khí 1 (13-14) · bật khi: Contactor đã hút,Thiết bị
-X22,Vào,Contactor K6 · Máy thổi khí 2 (13-14) · bật khi: Contactor đã hút,Thiết bị
-X23,Vào,Contactor K7 · Định lượng 1 (13-14) · bật khi: Contactor đã hút,Thiết bị
-X24,Vào,Contactor K8 · Định lượng 2 (13-14) · bật khi: Contactor đã hút,Thiết bị
-X25,Vào,Contactor K9 · Khuấy hóa chất (13-14) · bật khi: Contactor đã hút,Thiết bị
+X15,Vào,Contactor K1 · Bơm hố gom (43-44) · bật khi: Contactor đã hút,Thiết bị
+X16,Vào,Contactor K2 · Bơm điều hòa A (43-44) · bật khi: Contactor đã hút,Thiết bị
+X17,Vào,Contactor K3 · Bơm điều hòa B (43-44) · bật khi: Contactor đã hút,Thiết bị
+X20,Vào,Contactor K4 · Bơm bùn (43-44) · bật khi: Contactor đã hút,Thiết bị
+X21,Vào,Contactor K5 · Máy thổi khí 1 (43-44) · bật khi: Contactor đã hút,Thiết bị
+X22,Vào,Contactor K6 · Máy thổi khí 2 (43-44) · bật khi: Contactor đã hút,Thiết bị
+X23,Vào,Contactor K7 · Định lượng 1 (43-44) · bật khi: Contactor đã hút,Thiết bị
+X24,Vào,Contactor K8 · Định lượng 2 (43-44) · bật khi: Contactor đã hút,Thiết bị
+X25,Vào,Contactor K9 · Khuấy hóa chất (43-44) · bật khi: Contactor đã hút,Thiết bị
 X26,Vào,Công tắc SA10 · Bơm cột lọc A (13-14) · bật khi: Ở vị trí Tự động,Thiết bị
 X27,Vào,Công tắc SA11 · Bơm cột lọc B (13-14) · bật khi: Ở vị trí Tự động,Thiết bị
-X30,Vào,Contactor K10 · Bơm cột lọc A (13-14) · bật khi: Contactor đã hút,Thiết bị
-X31,Vào,Contactor K11 · Bơm cột lọc B (13-14) · bật khi: Contactor đã hút,Thiết bị
+X30,Vào,Contactor K10 · Bơm cột lọc A (43-44) · bật khi: Contactor đã hút,Thiết bị
+X31,Vào,Contactor K11 · Bơm cột lọc B (43-44) · bật khi: Contactor đã hút,Thiết bị
 X32,Vào,Phao LS3 (bể khử trùng) (TF:5-6) · bật khi: Nước bể khử trùng cao,Thiết bị
 Y0,Ra,K1 · Bơm hố gom · dây 10 → SA1:33,PLC
 Y1,Ra,K2 · Bơm điều hòa A · dây 20 → SA2:33,PLC

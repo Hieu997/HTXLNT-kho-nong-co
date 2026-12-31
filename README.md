@@ -2,7 +2,7 @@
 
 ## 👉 [Mở trang web: hieu997.github.io/HTXLNT-kho-nong-co](https://hieu997.github.io/HTXLNT-kho-nong-co/)
 
-Trạm 50 m³/ngày, 11 motor. Bản 30/12/2026.
+Trạm 50 m³/ngày, 11 motor. Bản 01/01/2027.
 
 Mở `index.html` (trang chính) để vào mọi phần: trang tủ PLC, tủ rơ le, SCADA, vỏ tủ, bản vẽ PDF, tài liệu Word/Excel, chương trình PLC.
 

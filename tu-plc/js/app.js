@@ -48,7 +48,7 @@ const IN = [
   { a: 'X3', dev: 'Nút dừng khẩn SB0', via: '13-14', w: 'X3', f: () => S.estop, txt: 'Đang nhấn dừng khẩn' },
   { a: 'X32', dev: 'Phao LS3 (bể khử trùng)', via: 'TF:5-6', w: 'X32', f: () => S.ls3, txt: 'Nước bể khử trùng cao' },
   ...MOT.map(m => ({ a: m.xa, dev: `Công tắc SA${m.n} · ${m.name}`, via: '13-14', w: m.xa, f: () => S.sel[m.id] === 'auto', txt: 'Ở vị trí Tự động', m, g: 'a' })),
-  ...MOT.map(m => ({ a: m.xf, dev: `Contactor K${m.n} · ${m.name}`, via: '13-14', w: m.xf, f: () => S.K[m.id], txt: 'Contactor đã hút', m, g: 'k' }))
+  ...MOT.map(m => ({ a: m.xf, dev: `Contactor K${m.n} · ${m.name}`, via: '43-44', w: m.xf, f: () => S.K[m.id], txt: 'Contactor đã hút', m, g: 'k' }))
 ];
 const addrN = a => parseInt(a.slice(1), 8);
 const OUT = MOT.map(m => ({ a: m.y, dev: `K${m.n} · ${m.name}`, w: m.wp + '0', m }));
@@ -430,7 +430,7 @@ function vContact(p, x, y, nc, f) {
   /* F5: PLC, nguồn 24V, quạt qua thermostat (lấy trước dừng khẩn để PLC và màn vẫn chạy) */
   dot(g, 640, 40);
   wire(g, [[640, 40], [640, 110]], () => S.cb, 'v220');
-  fuse(640, 110, 'F5', '2A');
+  fuse(640, 110, 'F5', '4A');
   wire(g, [[640, 140], [640, 160], [830, 160]], () => plcOn(), 'v220');
   TX(g, 646, 156, '105', { class: 'd-wn' });
   dot(g, 640, 160); dot(g, 830, 160);
@@ -637,7 +637,7 @@ const MR = id => {
     [NO(`SA${n} Tay`, '23-24', () => S.sel[id] === 'tay')]
   )];
   const IL = { P2A: 'P2B', P2B: 'P2A', B1: 'B2', B2: 'B1' }[id];
-  if (IL) { const p = byId(IL); ser.push(NC(`K${p.n}`, '21-22', () => !S.K[IL], `${w}2`)); }
+  if (IL) { const p = byId(IL); ser.push(NC(`K${p.n}`, '31-32', () => !S.K[IL], `${w}2`)); }
   ser.push(NC(`OL${n}`, '95-96', () => !S.ol[id], `${w}3`));
   return { title: `${m.name} (M${n}) · PLC ${m.y} → SA${n} 33-34 · Tay: SA${n} 23-24`, ser,
     end: [{ t: 'coil', tag: `K${n}`, terms: 'A1-A2' }, { t: 'lamp', tag: `HG${n}`, terms: 'đèn xanh' }] };
@@ -652,7 +652,7 @@ ladder('dLad', [
 {
   const s = $('dIn'), gb = G(s), g = G(s);
   const RH = 50, XC = 470, XP = 880;
-  const groups = [{ t: 'Phao, bảo vệ pha, dừng khẩn', list: IN.filter(i => !i.g) }, { t: 'Công tắc SA ở vị trí Tự động (khối 13-14)', list: IN.filter(i => i.g === 'a') }, { t: 'Phản hồi contactor đã hút (tiếp điểm phụ 13-14)', list: IN.filter(i => i.g === 'k') }];
+  const groups = [{ t: 'Phao, bảo vệ pha, dừng khẩn', list: IN.filter(i => !i.g) }, { t: 'Công tắc SA ở vị trí Tự động (khối 13-14)', list: IN.filter(i => i.g === 'a') }, { t: 'Phản hồi contactor đã hút (tiếp điểm phụ 43-44)', list: IN.filter(i => i.g === 'k') }];
   let y = 84;
   const rowsY = [];
   groups.forEach(gr => {

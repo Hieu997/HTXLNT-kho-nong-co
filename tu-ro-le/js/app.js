@@ -310,13 +310,13 @@ const RUNGS = [
   { title: 'Timer đôi TT2 (H3CR-F8) – luân phiên máy thổi khí', ser: [], end: [{ t: 'tmr', tag: 'TT2', terms: '2-7' }] },
   { title: 'Cấp dây 20 vào chân chung 8 của TT1', ser: [NO('KF2', '9-5', () => S.kf2, '20')], out: 'dây 20 → TT1 chân 8' },
   { title: 'Cấp dây 200 cho 2 bơm cột lọc (chạy song song)', ser: [NO('KF3', '9-5', () => S.kf3, '200')], out: 'dây 200 → SA10, SA11 chân 13' },
-  { title: 'Cấp dây 70 cho 2 bơm định lượng', ser: [PAR([NO('K2', '53-54', () => S.K.P2A)], [NO('K3', '53-54', () => S.K.P2B)])], out: 'dây 70 → SA7, SA8 chân 13' },
+  { title: 'Cấp dây 70 cho 2 bơm định lượng', ser: [PAR([NO('K2', '13-14', () => S.K.P2A)], [NO('K3', '13-14', () => S.K.P2B)])], out: 'dây 70 → SA7, SA8 chân 13' },
   MR('P1', [NO('KF1', '9-5', () => S.kf1, '10')]),
-  MR('P2A', [LINK('20', () => ctrl() && S.kf2), NC('TT1', '8-5', () => !S.o1, '24')], NC('K3', '21-22', () => !S.K.P2B, '22')),
-  MR('P2B', [LINK('20', () => ctrl() && S.kf2), NO('TT1', '8-6', () => S.o1, '34')], NC('K2', '21-22', () => !S.K.P2A, '32')),
+  MR('P2A', [LINK('20', () => ctrl() && S.kf2), NC('TT1', '8-5', () => !S.o1, '24')], NC('K3', '31-32', () => !S.K.P2B, '22')),
+  MR('P2B', [LINK('20', () => ctrl() && S.kf2), NO('TT1', '8-6', () => S.o1, '34')], NC('K2', '31-32', () => !S.K.P2A, '32')),
   MR('P3', [NO('DTS1', 'tiếp điểm ra', () => S.dts, '40')]),
-  MR('B1', [NC('TT2', '8-5', () => !S.o2, '50')], NC('K6', '21-22', () => !S.K.B2, '52')),
-  MR('B2', [NO('TT2', '8-6', () => S.o2, '60')], NC('K5', '21-22', () => !S.K.B1, '62')),
+  MR('B1', [NC('TT2', '8-5', () => !S.o2, '50')], NC('K6', '31-32', () => !S.K.B2, '52')),
+  MR('B2', [NO('TT2', '8-6', () => S.o2, '60')], NC('K5', '31-32', () => !S.K.B1, '62')),
   MR('D1', [LINK('70', () => ctrl() && (S.K.P2A || S.K.P2B))]),
   MR('D2', [LINK('70', () => ctrl() && (S.K.P2A || S.K.P2B))]),
   MR('MX', [NO('DTS2', 'tiếp điểm ra', () => S.dts2, '90')]),
@@ -506,7 +506,7 @@ MOT.forEach((m, i) => {
   lab(cx, 458, m.name, 'i-n ext', { 'text-anchor': 'middle', style: 'font-size:12px' });
   inM[m.id] = { coil, olB, olTx };
 });
-lab(600, 500, 'Không có PLC, không có CB riêng từng motor · X1 – cầu đấu ra motor · K2, K3 có khối tiếp điểm phụ UA-1 (53-54) cấp cho 2 bơm định lượng', 'i-s ext', { 'text-anchor': 'middle', style: 'font-size:13px' });
+lab(600, 500, 'Không có PLC, không có CB riêng từng motor · X1 – cầu đấu ra motor · K2, K3 có khối tiếp điểm phụ UA-1 (13-14) cấp cho 2 bơm định lượng', 'i-s ext', { 'text-anchor': 'middle', style: 'font-size:13px' });
 
 /* ---------- render ---------- */
 const HOOKS = [];

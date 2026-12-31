@@ -138,9 +138,9 @@
   <h3>Trình tự đi dây</h3>
   <ol class="rt-steps" id="rtSteps">
     <li><b>Cắt và đánh số trước.</b> Cắt từng sợi theo cột "Dài cắt" trong bảng đi dây bên dưới, xỏ ống lồng số dây vào cả 2 đầu, bó theo mạch.</li>
-    <li><b>Lắp phần cứng.</b> Gắn ray, máng, thiết bị, cầu đấu theo tờ tấm gắn. Lắp cầu nối răng lược cho các nhóm X0 (L1 L2 L3), XB (dây 3, N) đúng số cầu đấu trong bảng cầu đấu. Ray có cầu đấu PE bắt chặt vào tấm gắn, nối về thanh PE.</li>
+    <li><b>Lắp phần cứng.</b> Gắn ray, máng, thiết bị, cầu đấu theo tờ tấm gắn. Lắp cầu nối răng lược cho các nhóm X0 (L1 L2 L3, <b>mỗi pha cắt 2 đoạn</b>), XB (dây 3, N) đúng số cầu đấu trong bảng cầu đấu. Ray có cầu đấu PE bắt chặt vào tấm gắn, nối về thanh PE.</li>
     <li><b>Cáp nguồn.</b> Luồn cáp nguồn qua ốc siết M25, lõi L1 L2 L3 lên máng đứng trái, máng trên, vào đầu trên QF0; lõi N vào đầu dưới cầu đấu đầu nhóm N (đổi cái này sang loại 6 mm², thêm 1 cái so với bảng vật tư); lõi PE thẳng vào thanh PE.</li>
-    <li><b>Dây động lực 2,5 mm² trước.</b> QF0 xuống nhóm L1 L2 L3, nhóm lên từng contactor và cầu chì; rơ le nhiệt xuống cầu đấu X1. Dây động lực nằm sát đáy máng.</li>
+    <li><b>Dây động lực 2,5 mm² trước.</b> Mỗi pha đi <b>2 dây</b> từ QF0 xuống X0, mỗi dây nuôi một nửa (X0:1–4 và X0:5–8, tương tự L2, L3): 1 dây 2,5 mm² không gánh nổi 17–19 A của cả tủ. Mỗi ốc QF0 kẹp 2 đầu cos. Từ X0 lên từng contactor và cầu chì; rơ le nhiệt xuống cầu đấu X1. Dây động lực nằm sát đáy máng.</li>
     <li><b>Dây điều khiển 1,0 mm².</b> Đi dây 3 và N trước, rồi từng mạch motor. Mỗi lỗ chân thiết bị tối đa 2 dây; 2 dây chung 1 lỗ cầu đấu thì bấm cos pin đôi.</li>
     <li><b>Bó dây sang cánh trong.</b> Các dây ra cửa đi lên máng đứng trái tới điểm ra cửa, luồn ống ruột gà, chừa vòng đủ mở cánh hết cỡ, kẹp chặt 2 đầu ống. Trên cánh, dây 3, N nối tiếp từ công tắc, đèn này sang cái kế như hình, chỉ 1 sợi mỗi số đi qua bản lề.</li>
     <li><b>Dừng khẩn trên cánh ngoài.</b> Dây SB0 đi ống mềm riêng qua bản lề cánh ngoài.</li>
@@ -173,7 +173,7 @@
       <li><b>Bơm bùn (tuần hoàn bùn từ bể lắng về bể aerotank):</b> tiếp điểm ra của DTS1 cho chạy.</li>
       <li><b>Motor khuấy bồn hóa chất 2:</b> tiếp điểm ra của DTS2 (một DTS-100 riêng) cho chạy theo lịch khuấy. Đủ bộ như các motor khác: K9, OL9, SA9, HG9, HR9.</li>
       <li><b>2 máy thổi khí:</b> TT2 luôn có điện, 8-5 là phiên máy 1, 8-6 là phiên máy 2. Khóa chéo K5 – K6.</li>
-      <li><b>2 bơm định lượng:</b> định lượng 1 bơm hóa chất 1 vào bể anoxic, định lượng 2 bơm hóa chất 2 vào bể khử trùng. Tiếp điểm phụ 53-54 của K2 song song K3 cấp dây 70; bơm điều hòa nào chạy thì định lượng ở Tự động chạy theo.</li>
+      <li><b>2 bơm định lượng:</b> định lượng 1 bơm hóa chất 1 vào bể anoxic, định lượng 2 bơm hóa chất 2 vào bể khử trùng. Tiếp điểm phụ 13-14 (khối UA-1) của K2 song song K3 cấp dây 70; bơm điều hòa nào chạy thì định lượng ở Tự động chạy theo.</li>
       <li><b>Đèn đỏ báo lỗi HR (220V):</b> dây 3 → tiếp điểm 97-98 của rơ le nhiệt → đèn HR → N. Rơ le nhiệt nhảy thì đèn đỏ của motor đó sáng. Khi đang nhấn dừng khẩn hoặc mất pha thì dây 3 mất điện nên đèn đỏ cũng tắt.</li>
       <li><b>Xem trạng thái:</b> 3 đèn pha HL1–HL3, đèn xanh HG (đang chạy) và đèn đỏ HR (quá tải) của từng motor trên cửa tủ, đèn LED trên rơ le bảo vệ pha KP, rơ le phao và timer trong tủ.</li>
     </ul>
